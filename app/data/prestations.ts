@@ -128,3 +128,17 @@ export function getPrestation(id: string): Prestation {
     if (!prestation) throw new Error(`Prestation inconnue : ${id}`);
     return prestation;
 }
+
+export const prestationsPage = {
+    overline: 'Carte des prestations',
+    title: 'Nos gestes',
+    intro: 'Les durées indiquées incluent le diagnostic et le shampooing rituel. Les tarifs couleur varient selon la longueur — le devis est confirmé en salon avant le geste.',
+    introShort: 'Durées avec diagnostic et shampooing rituel. Devis couleur confirmé en salon.',
+    help: {
+        title: 'Vous hésitez sur le geste ?',
+        text: 'Le diagnostic du cuir chevelu est offert, sans engagement — 20 minutes en salon.',
+        textShort: 'Diagnostic du cuir chevelu offert, 20 minutes en salon.',
+        cta: 'Réserver un diagnostic',
+        prestation: 'diagnostic-cuir-chevelu',
+    },
+};

@@ -1,12 +1,13 @@
 <template>
-    <header class="page-header">
+    <header class="page-header" :class="{ 'page-header--bordered': bordered }">
         <div class="page-header-titles">
-            <span class="overline">{{ overline }}</span>
+            <p class="overline page-header-overline">{{ overline }}</p>
             <h1 class="page-header-title">{{ title }}</h1>
         </div>
-        <p v-if="$slots.default" class="page-header-intro">
+        <p v-if="$slots.default" class="page-header-intro" :class="{ 'hide-mobile': introShort }">
             <slot />
         </p>
+        <p v-if="introShort" class="page-header-intro only-mobile">{{ introShort }}</p>
     </header>
 </template>
 
@@ -14,70 +15,88 @@
 defineProps<{
     overline: string
     title: string
-}>()
+    /** Variante courte de l'introduction sous 640 px */
+    introShort?: string
+    /** Filet bas et espacement serré (carte des prestations) */
+    bordered?: boolean
+}>();
 </script>
 
-<style lang="css" scoped>
+<style scoped>
 .page-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    align-items: end;
-    gap: 48px;
-    padding: 64px var(--gutter) 56px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 34px 22px 18px;
 }
 
 .page-header-titles {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
+}
+
+.page-header-overline {
+    font-size: var(--fs-micro);
 }
 
 .page-header-title {
-    font-size: clamp(44px, 5vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.01em;
+    font-size: 48px;
+    line-height: 1.02;
+    letter-spacing: -.015em;
 }
 
 .page-header-intro {
-    justify-self: end;
-    max-width: 460px;
-    font-size: 15px;
+    font-size: var(--fs-body-s);
     line-height: 1.7;
+    color: var(--color-text-soft);
+    text-wrap: pretty;
 }
 
-.overline,
-.page-header-title,
-.page-header-intro {
-    animation: page-header-fade-up 0.9s var(--ease) both;
-}
-
-.page-header-title { animation-delay: 0.1s; }
-.page-header-intro { animation-delay: 0.25s; }
-
-@keyframes page-header-fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-}
-
-@media (max-width: 899px) {
+@media (min-width: 640px) {
     .page-header {
-        grid-template-columns: 1fr;
         gap: 24px;
-        padding-block: 48px 40px;
+        padding: 64px var(--gutter) 48px;
+    }
+
+    .page-header-titles {
+        gap: 18px;
+    }
+
+    .page-header-overline {
+        font-size: var(--fs-label);
     }
 
     .page-header-intro {
-        justify-self: start;
+        max-width: 560px;
+        font-size: var(--fs-input);
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .overline,
-    .page-header-title,
+@media (min-width: 1024px) {
+    .page-header {
+        grid-template-columns: 1fr .8fr;
+        align-items: end;
+        gap: 60px;
+        padding: 84px var(--gutter) 56px;
+    }
+
+    .page-header-title {
+        font-size: 72px;
+    }
+
     .page-header-intro {
-        animation: none;
+        padding-bottom: 8px;
+    }
+
+    .page-header--bordered {
+        padding: 76px var(--gutter) 44px;
+        border-bottom: var(--line-soft);
+    }
+
+    .page-header--bordered .page-header-title {
+        font-size: 64px;
+        line-height: 1;
     }
 }
 </style>
