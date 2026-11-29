@@ -1,17 +1,7 @@
 <template>
-  <header class="site-header">
-    <Header />
-  </header>
-  <div id="smooth-wrapper">
-    <div id="smooth-content">
-      <main class="site-main">
-        <NuxtPage />
-      </main>
-      <footer>
-        <Footer />
-      </footer>
-    </div>
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">
@@ -37,11 +27,6 @@ useSeoMeta({
   twitterCard: 'summary_large_image'
 });
 
-onMounted(() => {
-  useSmoother();
-  document.fonts.ready.then(() => $ScrollTrigger.refresh());
-}); 
-
 nuxtApp.hook('page:finish', () => {
   const smoother = $ScrollSmoother.get();
   const target = route.hash ? document.getElementById(decodeURIComponent(route.hash.slice(1))) : null;
@@ -55,18 +40,3 @@ nuxtApp.hook('page:finish', () => {
   $ScrollTrigger.refresh();
 });
 </script>
-
-<style scoped lang="css">
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background-color: var(--color-bg);
-}
-
-.site-main {
-  padding-top: var(--header-h);
-}
-</style>

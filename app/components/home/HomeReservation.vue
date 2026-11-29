@@ -7,11 +7,11 @@
             </h2>
         </div>
         <div class="reservation-button" data-animate>
-                <Button
+                <BaseButton
                     to="/reservation"
                     variant="light"
                     size="lg"
-                >Prendre rendez-vous</Button>
+                >Prendre rendez-vous</BaseButton>
             </div>
     </section>
 </template>

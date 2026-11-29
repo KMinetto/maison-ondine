@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#E6DED2;font-family:Jost,-apple-system,Helvetica,sans-serif;color:#241F1B;-webkit-font-smoothing:antialiased}
+  a{color:#1D5B63;text-decoration:none}
+  a:hover{color:#12414A;text-decoration:underline;text-underline-offset:3px}
+  input,textarea,select,button{font-family:inherit;font-size:inherit;color:inherit;outline:none}
+  input:focus,textarea:focus{border-color:var(--accent,#1D5B63)!important}
+</style>
+</helmet>
+
+<section style="--accent:{{ accent }};--display:{{ displayFont }};display:flex;flex-direction:column;gap:96px;padding:80px 90px 140px;background:#E6DED2">
+
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:820px">
+    <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Projet — Maison Ondine · plateforme de réservation</div>
+    <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:52px;font-weight:400;line-height:1.05;letter-spacing:-.01em">Système d'interface &amp; maquettes</div>
+    <div style="font-size:15px;line-height:1.6;color:#4A4238;max-width:640px">Six écrans desktop et deux écrans mobile, construits sur un jeu de composants réutilisables : carte de service, ligne de prestation, sélecteur de créneau, formulaire, carte de rendez-vous, bloc de planning.</div>
+  </div>
+
+  <!-- ══════════ 01 · IDENTITÉ ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">01 — Identité visuelle</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;letter-spacing:.08em;color:#A0958A;font-family:ui-monospace,monospace">tokens.css</span></div>
+
+    <div style="width:1440px;background:#FFFDF9;border:1px solid #DDD2C2;box-shadow:0 30px 70px rgba(36,31,27,.09);padding:64px 72px;display:flex;flex-direction:column;gap:56px">
+
+      <div style="display:flex;gap:64px;align-items:flex-end;border-bottom:1px solid #E2D9CC;padding-bottom:40px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:38px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;line-height:1">Ondine</div>
+          <div style="font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#8C8074;padding-left:4px">Maison de coiffure</div>
+        </div>
+        <div style="flex:1;font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-style:italic;font-size:24px;line-height:1.4;color:#4A4238;max-width:520px">« Le geste juste, dans une maison calme. »</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Palette</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:14px">
+          <sc-for list="{{ palette }}" as="c" hint-placeholder-count="7">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="height:96px;border-radius:3px;border:1px solid rgba(36,31,27,.10);{{ c.swatch }}"></div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <div style="font-size:13px;letter-spacing:.01em">{{ c.name }}</div>
+                <div style="font-size:11px;font-family:ui-monospace,monospace;color:#A0958A">{{ c.hex }}</div>
+                <div style="font-size:11px;color:#8C8074">{{ c.use }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;border-top:1px solid #E2D9CC;padding-top:44px">
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Typographie</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">Display — Cormorant Garamond 400 · titres, chiffres, citations</div>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:64px;line-height:1.02;font-weight:400;letter-spacing:-.015em">Balayage Lumière</div>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:30px;line-height:1.2;font-weight:400;color:#4A4238">Aa Bb Cc — 0123456789 — 180 €</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #E2D9CC;padding-top:20px">
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">Texte — Jost 300/400 · corps, interface</div>
+            <div style="font-size:16px;line-height:1.65;color:#4A4238;max-width:520px;text-wrap:pretty">Chaque rendez-vous commence par un diagnostic. Nos coiffeurs prennent le temps d'observer la matière avant de choisir le geste — une méthode maison, apprise en atelier.</div>
+            <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074;margin-top:6px">Sur-titre · 11px / .22em</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #E2D9CC;padding-top:20px">
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">Règles — rayon, filets, transitions</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:12px;color:#4A4238;line-height:1.6">
+              <div style="border:1px solid #E2D9CC;border-radius:3px;padding:14px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">radius</span><br>3 px boutons · 4 px cartes</div>
+              <div style="border:1px solid #E2D9CC;border-radius:3px;padding:14px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">filets</span><br>1 px #E2D9CC, jamais d'ombre au repos</div>
+              <div style="border:1px solid #E2D9CC;border-radius:3px;padding:14px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">transition</span><br>350 ms cubic-bezier(.2,.7,.3,1)</div>
+            </div>
+            <div style="font-size:13px;line-height:1.6;color:#8C8074;margin-top:4px">Au survol : bordure accent, translation de 2 à 4 px, ombre douce. Aucune animation au chargement dans les maquettes — réservée à l'intégration.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:26px">
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Composants</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:1px solid var(--accent,#1D5B63);border-radius:3px;padding:15px 30px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .35s cubic-bezier(.2,.7,.3,1)" style-hover="background:#12414A;border-color:#12414A">Prendre rendez-vous</button>
+            <button style="background:transparent;color:#241F1B;border:1px solid #241F1B;border-radius:3px;padding:15px 30px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .35s cubic-bezier(.2,.7,.3,1)" style-hover="background:#241F1B;color:#FFFDF9">Découvrir la maison</button>
+            <span style="font-size:13px;letter-spacing:.06em;border-bottom:1px solid #C4BAAD;padding-bottom:3px;cursor:pointer;transition:border-color .3s" style-hover="border-color:var(--accent,#1D5B63)">Voir les prestations →</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">ServiceCard.vue</div>
+            <div style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:340px;transition:all .4s cubic-bezier(.2,.7,.3,1)" style-hover="border-color:var(--accent,#1D5B63);transform:translateY(-3px);box-shadow:0 14px 34px rgba(36,31,27,.08)">
+              <div style="height:88px;border-radius:2px;background:repeating-linear-gradient(135deg,#E7DFD3 0 7px,#EFE8DE 7px 14px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:10px;color:#8C8074;letter-spacing:.08em">photo 4:3</div>
+              <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:26px;line-height:1.1">Rituel Ondine</div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#8C8074"><span>1 h</span><span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:21px;color:#241F1B">65 €</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;max-width:340px">
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:#A0958A">FormField.vue · SlotButton.vue</div>
+            <label style="display:flex;flex-direction:column;gap:7px">
+              <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8C8074">Téléphone</span>
+              <input value="06 12 34 56 78" style="border:1px solid #E2D9CC;background:#FBF7F1;border-radius:3px;padding:13px 14px;font-size:15px;transition:border-color .3s">
+            </label>
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <span style="flex:1;text-align:center;padding:12px 0;border-radius:3px;font-size:14px;background:var(--accent,#1D5B63);color:#FFFDF9">14:30</span>
+              <span style="flex:1;text-align:center;padding:12px 0;border-radius:3px;font-size:14px;background:#FFFDF9;border:1px solid #E2D9CC">15:45</span>
+              <span style="flex:1;text-align:center;padding:12px 0;border-radius:3px;font-size:14px;border:1px dashed #E2D9CC;color:#C4BAAD;text-decoration:line-through">16:30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 02 · ACCUEIL ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">02 — Accueil · desktop 1440</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;color:#A0958A;font-family:ui-monospace,monospace">pages/index.vue</span></div>
+
+    <div style="width:1440px;background:#FBF7F1;border:1px solid #DDD2C2;box-shadow:0 30px 70px rgba(36,31,27,.09);overflow:hidden">
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 56px;border-bottom:1px solid #E7DFD3;background:#FBF7F1">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:22px;letter-spacing:.26em;text-transform:uppercase">Ondine</div>
+          <div style="font-size:8px;letter-spacing:.36em;text-transform:uppercase;color:#8C8074;padding-left:2px">Maison de coiffure</div>
+        </div>
+        <div style="display:flex;gap:34px;font-size:13px;letter-spacing:.08em">
+          <span style="border-bottom:1px solid transparent;padding-bottom:2px;cursor:pointer;transition:border-color .3s" style-hover="border-color:#241F1B">Le salon</span>
+          <span style="border-bottom:1px solid transparent;padding-bottom:2px;cursor:pointer;transition:border-color .3s" style-hover="border-color:#241F1B">Prestations</span>
+          <span style="border-bottom:1px solid transparent;padding-bottom:2px;cursor:pointer;transition:border-color .3s" style-hover="border-color:#241F1B">L'équipe</span>
+          <span style="border-bottom:1px solid transparent;padding-bottom:2px;cursor:pointer;transition:border-color .3s" style-hover="border-color:#241F1B">Contact</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:22px">
+          <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4A4238;cursor:pointer">Espace client</span>
+          <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:none;border-radius:3px;padding:13px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .35s" style-hover="background:#12414A">Prendre rendez-vous</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.02fr .98fr">
+        <div style="padding:104px 64px 96px 56px;display:flex;flex-direction:column;gap:30px;background:#FBF7F1">
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Paris 3ᵉ — rue de Saintonge</div>
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:82px;line-height:.98;font-weight:400;letter-spacing:-.02em">Le calme,<br>puis le<br><span style="font-style:italic;color:var(--accent,#1D5B63)">geste juste.</span></div>
+          <div style="font-size:16px;line-height:1.7;color:#4A4238;max-width:420px;text-wrap:pretty">Une maison de coiffure de dix places, où l'on prend le temps du diagnostic avant la coupe. Couleurs végétales, balayages main levée, rituels de soin.</div>
+          <div style="display:flex;gap:12px;margin-top:6px">
+            <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:1px solid var(--accent,#1D5B63);border-radius:3px;padding:16px 32px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .35s" style-hover="background:#12414A;border-color:#12414A">Prendre rendez-vous</button>
+            <button style="background:transparent;border:1px solid #241F1B;border-radius:3px;padding:16px 32px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .35s" style-hover="background:#241F1B;color:#FFFDF9">Voir les prestations</button>
+          </div>
+          <div style="display:flex;gap:26px;align-items:center;font-size:13px;color:#8C8074;margin-top:14px;border-top:1px solid #E7DFD3;padding-top:22px">
+            <span>Mar — Sam · 9h — 19h</span><span style="width:1px;height:12px;background:#D3C8B9"></span><span>01 84 22 09 17</span>
+          </div>
+        </div>
+        <div style="min-height:660px;background:repeating-linear-gradient(135deg,#E7DFD3 0 9px,#EFE8DE 9px 18px);display:flex;align-items:flex-end;justify-content:center;padding:28px">
+          <span style="font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:#8C8074;background:#FBF7F1;padding:7px 12px;border-radius:2px">photo salon — vertical 3:4</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #E7DFD3;background:#F4EDE3">
+        <sc-for list="{{ promesses }}" as="p" hint-placeholder-count="3">
+          <div style="padding:44px 40px;border-right:1px solid #E7DFD3;display:flex;flex-direction:column;gap:10px">
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,#1D5B63)">{{ p.num }}</div>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:27px;line-height:1.15">{{ p.title }}</div>
+            <div style="font-size:14px;line-height:1.6;color:#4A4238">{{ p.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="padding:96px 56px;display:flex;flex-direction:column;gap:38px;background:#FBF7F1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Services phares</div>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:46px;line-height:1.05;font-weight:400">Trois gestes de la maison</div>
+          </div>
+          <span style="font-size:13px;letter-spacing:.06em;border-bottom:1px solid #C4BAAD;padding-bottom:3px;cursor:pointer;transition:border-color .3s" style-hover="border-color:var(--accent,#1D5B63)">Toutes les prestations →</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+          <sc-for list="{{ featured }}" as="f" hint-placeholder-count="3">
+            <div style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:all .4s cubic-bezier(.2,.7,.3,1);cursor:pointer" style-hover="border-color:var(--accent,#1D5B63);transform:translateY(-4px);box-shadow:0 18px 40px rgba(36,31,27,.09)">
+              <div style="height:230px;background:repeating-linear-gradient(135deg,#E7DFD3 0 8px,#EFE8DE 8px 16px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:10px;color:#8C8074;letter-spacing:.08em">{{ f.ph }}</div>
+              <div style="padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1">
+                <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent,#1D5B63)">{{ f.cat }}</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:30px;line-height:1.08">{{ f.name }}</div>
+                <div style="font-size:14px;line-height:1.6;color:#4A4238;flex:1">{{ f.desc }}</div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #E7DFD3;padding-top:16px;margin-top:6px">
+                  <span style="font-size:13px;color:#8C8074">{{ f.duration }}</span>
+                  <span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:23px">{{ f.price }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:.9fr 1.1fr;background:#F4EDE3;border-top:1px solid #E7DFD3">
+        <div style="min-height:520px;background:repeating-linear-gradient(135deg,#E4DACC 0 9px,#ECE3D6 9px 18px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11px;color:#8C8074;letter-spacing:.08em">portrait équipe — 4:5</div>
+        <div style="padding:96px 72px;display:flex;flex-direction:column;gap:24px;justify-content:center">
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">La maison</div>
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:44px;line-height:1.08;font-weight:400;max-width:460px">Un atelier, six paires de mains, aucune précipitation</div>
+          <div style="font-size:16px;line-height:1.75;color:#4A4238;max-width:520px;text-wrap:pretty">Maison Ondine est née en 2019 dans un ancien atelier de passementerie. Nous travaillons sur rendez-vous uniquement, avec un créneau de trente minutes entre chaque client — le temps de ranger, d'aérer, et de vous accueillir sans file d'attente.</div>
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-style:italic;font-size:24px;line-height:1.45;color:var(--accent,#1D5B63);border-left:1px solid var(--accent,#1D5B63);padding-left:22px;max-width:460px;margin-top:8px">« On ne coupe jamais avant d'avoir compris la matière. »</div>
+          <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8C8074">Léa Vanneau — fondatrice</div>
+        </div>
+      </div>
+
+      <div style="padding:88px 56px;background:var(--accent,#1D5B63);color:#FBF7F1;display:flex;align-items:center;justify-content:space-between;gap:60px">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.7">Réservation en ligne</div>
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:50px;line-height:1.05;font-weight:400;max-width:640px">Choisissez votre geste, votre coiffeur et votre créneau en moins d'une minute.</div>
+        </div>
+        <button style="background:#FBF7F1;color:#241F1B;border:none;border-radius:3px;padding:19px 38px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:transform .35s,box-shadow .35s" style-hover="transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.18)">Prendre rendez-vous</button>
+      </div>
+
+      <div style="padding:56px;background:#241F1B;color:#CFC5B7;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;font-size:13px;line-height:1.9">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:20px;letter-spacing:.26em;text-transform:uppercase;color:#FBF7F1">Ondine</div>
+          <div style="max-width:260px;color:#A0958A">14 rue de Saintonge<br>75003 Paris</div>
+        </div>
+        <div style="display:flex;flex-direction:column"><span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074;margin-bottom:8px">Maison</span><span>Le salon</span><span>L'équipe</span><span>Prestations</span></div>
+        <div style="display:flex;flex-direction:column"><span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074;margin-bottom:8px">Rendez-vous</span><span>Réserver en ligne</span><span>Espace client</span><span>Cartes cadeaux</span></div>
+        <div style="display:flex;flex-direction:column"><span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074;margin-bottom:8px">Contact</span><span>01 84 22 09 17</span><span>bonjour@maison-ondine.fr</span><span>Instagram</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 03 · SERVICES ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">03 — Prestations · desktop 1440</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;color:#A0958A;font-family:ui-monospace,monospace">pages/services.vue · ServiceRow.vue</span></div>
+
+    <div style="width:1440px;background:#FBF7F1;border:1px solid #DDD2C2;box-shadow:0 30px 70px rgba(36,31,27,.09);overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 56px;border-bottom:1px solid #E7DFD3">
+        <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:22px;letter-spacing:.26em;text-transform:uppercase">Ondine</div>
+        <div style="display:flex;gap:34px;font-size:13px;letter-spacing:.08em"><span>Le salon</span><span style="border-bottom:1px solid #241F1B;padding-bottom:2px">Prestations</span><span>L'équipe</span><span>Contact</span></div>
+        <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:none;border-radius:3px;padding:13px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer">Prendre rendez-vous</button>
+      </div>
+
+      <div style="padding:76px 56px 44px;display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:end;border-bottom:1px solid #E7DFD3">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Carte des prestations</div>
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:64px;line-height:1;font-weight:400;letter-spacing:-.015em">Nos gestes</div>
+        </div>
+        <div style="font-size:15px;line-height:1.7;color:#4A4238;padding-bottom:8px">Les durées indiquées incluent le diagnostic et le shampooing rituel. Les tarifs couleur varient selon la longueur — le devis est confirmé en salon avant le geste.</div>
+      </div>
+
+      <div style="display:flex;gap:10px;padding:24px 56px;border-bottom:1px solid #E7DFD3;background:#F4EDE3">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+          <span style="padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;cursor:pointer;transition:all .3s;{{ c.style }}">{{ c.label }}</span>
+        </sc-for>
+      </div>
+
+      <div style="padding:20px 56px 80px;display:flex;flex-direction:column;gap:56px">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:baseline;gap:18px;padding:36px 0 14px">
+              <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:36px;font-weight:400">{{ g.title }}</div>
+              <div style="font-size:13px;color:#8C8074">{{ g.note }}</div>
+            </div>
+            <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:1.5fr .5fr .4fr auto;gap:24px;align-items:center;padding:22px 20px 22px 0;border-top:1px solid #E7DFD3;cursor:pointer;transition:all .35s cubic-bezier(.2,.7,.3,1)" style-hover="background:#F4EDE3;padding-left:20px">
+                <div style="display:flex;flex-direction:column;gap:5px">
+                  <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:25px;line-height:1.1">{{ s.name }}</div>
+                  <div style="font-size:14px;color:#8C8074;line-height:1.5">{{ s.desc }}</div>
+                </div>
+                <div style="font-size:14px;color:#4A4238;letter-spacing:.04em">{{ s.duration }}</div>
+                <sc-if value="{{ showPrices }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:25px;text-align:right">{{ s.price }}</div>
+                </sc-if>
+                <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#1D5B63);border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-color:var(--accent,#1D5B63)">Réserver</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+
+        <div style="border:1px solid #E2D9CC;background:#F4EDE3;border-radius:4px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:40px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:30px">Vous hésitez sur le geste ?</div>
+            <div style="font-size:15px;color:#4A4238">Le diagnostic du cuir chevelu est offert, sans engagement — 20 minutes en salon.</div>
+          </div>
+          <button style="background:transparent;border:1px solid #241F1B;border-radius:3px;padding:15px 30px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:all .35s" style-hover="background:#241F1B;color:#FFFDF9">Réserver un diagnostic</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 04 · TUNNEL ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">04 — Tunnel de réservation · interactif (3 étapes)</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;color:#A0958A;font-family:ui-monospace,monospace">BookingStepper.vue · SlotPicker.vue</span></div>
+
+    <div style="width:1440px;background:#FBF7F1;border:1px solid #DDD2C2;box-shadow:0 30px 70px rgba(36,31,27,.09);overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 56px;border-bottom:1px solid #E7DFD3">
+        <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:20px;letter-spacing:.26em;text-transform:uppercase">Ondine</div>
+        <div style="display:flex;align-items:center;gap:28px">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ st.onClick }}">
+              <span style="width:26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .35s;{{ st.dot }}">{{ st.n }}</span>
+              <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;{{ st.txt }}">{{ st.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8C8074;cursor:pointer">Quitter ✕</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 380px;min-height:760px">
+        <div style="padding:56px;display:flex;flex-direction:column;gap:34px;border-right:1px solid #E7DFD3">
+
+          <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:30px">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Étape 1 sur 3</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:46px;line-height:1.05;font-weight:400">Quel geste souhaitez-vous ?</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <sc-for list="{{ bookServices }}" as="b" hint-placeholder-count="6">
+                  <div onClick="{{ b.onClick }}" style="border-radius:4px;padding:22px 24px;display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:all .35s cubic-bezier(.2,.7,.3,1);{{ b.style }}">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                      <span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:25px;line-height:1.1">{{ b.name }}</span>
+                      <span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:21px;white-space:nowrap">{{ b.price }}</span>
+                    </div>
+                    <div style="font-size:14px;color:#8C8074;line-height:1.5">{{ b.desc }}</div>
+                    <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8C8074;margin-top:2px">{{ b.duration }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #E7DFD3;padding-top:26px">
+                <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Avec quel coiffeur ?</div>
+                <div style="display:flex;gap:10px">
+                  <sc-for list="{{ stylists }}" as="p" hint-placeholder-count="4">
+                    <div onClick="{{ p.onClick }}" style="display:flex;align-items:center;gap:11px;padding:11px 18px 11px 12px;border-radius:999px;cursor:pointer;transition:all .3s;{{ p.style }}">
+                      <span style="width:30px;height:30px;border-radius:999px;background:repeating-linear-gradient(135deg,#E7DFD3 0 5px,#EFE8DE 5px 10px)"></span>
+                      <span style="font-size:13px">{{ p.name }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:30px">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Étape 2 sur 3</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:46px;line-height:1.05;font-weight:400">Choisissez votre créneau</div>
+                <div style="font-size:15px;color:#4A4238">Septembre 2026 · disponibilités de {{ stylistName }}</div>
+              </div>
+              <div style="display:flex;gap:10px">
+                <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+                  <div onClick="{{ d.onClick }}" style="flex:1;border-radius:4px;padding:16px 10px;text-align:center;cursor:pointer;transition:all .3s;{{ d.style }}">
+                    <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7">{{ d.dow }}</div>
+                    <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:28px;line-height:1.3">{{ d.num }}</div>
+                    <div style="font-size:11px;opacity:.7">{{ d.count }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Matin</div>
+                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+                  <sc-for list="{{ slotsAm }}" as="s" hint-placeholder-count="6">
+                    <div onClick="{{ s.onClick }}" style="text-align:center;padding:14px 0;border-radius:3px;font-size:15px;cursor:pointer;transition:all .3s;{{ s.style }}">{{ s.t }}</div>
+                  </sc-for>
+                </div>
+                <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074;margin-top:12px">Après-midi</div>
+                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+                  <sc-for list="{{ slotsPm }}" as="s" hint-placeholder-count="6">
+                    <div onClick="{{ s.onClick }}" style="text-align:center;padding:14px 0;border-radius:3px;font-size:15px;cursor:pointer;transition:all .3s;{{ s.style }}">{{ s.t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="font-size:13px;color:#8C8074;border-top:1px solid #E7DFD3;padding-top:20px">Les créneaux barrés sont déjà réservés. Un délai de 30 minutes est conservé entre chaque client.</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:28px">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Étape 3 sur 3</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:46px;line-height:1.05;font-weight:400">Vos coordonnées</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                <label style="display:flex;flex-direction:column;gap:7px">
+                  <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8C8074">Prénom &amp; nom</span>
+                  <input value="{{ fName }}" onChange="{{ onName }}" placeholder="Camille Réault" style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:3px;padding:14px;font-size:15px;transition:border-color .3s">
+                </label>
+                <label style="display:flex;flex-direction:column;gap:7px">
+                  <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8C8074">Téléphone</span>
+                  <input value="{{ fPhone }}" onChange="{{ onPhone }}" placeholder="06 00 00 00 00" style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:3px;padding:14px;font-size:15px;transition:border-color .3s">
+                </label>
+                <label style="display:flex;flex-direction:column;gap:7px;grid-column:span 2">
+                  <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8C8074">E-mail</span>
+                  <input value="{{ fMail }}" onChange="{{ onMail }}" placeholder="camille@exemple.fr" style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:3px;padding:14px;font-size:15px;transition:border-color .3s">
+                </label>
+                <label style="display:flex;flex-direction:column;gap:7px;grid-column:span 2">
+                  <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8C8074">Une précision pour votre coiffeur ? <span style="text-transform:none;letter-spacing:0;color:#A0958A">(facultatif)</span></span>
+                  <textarea onChange="{{ onNotes }}" rows="3" placeholder="Cheveux colorés il y a trois mois, envie de garder la longueur…" style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:3px;padding:14px;font-size:15px;resize:vertical;transition:border-color .3s"></textarea>
+                </label>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #E7DFD3;padding-top:24px">
+                <label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:#4A4238;cursor:pointer">
+                  <input type="checkbox" style="margin-top:3px;width:16px;height:16px;accent-color:#1D5B63">
+                  <span>J'accepte les conditions d'annulation : gratuite jusqu'à 24 h avant le rendez-vous.</span>
+                </label>
+                <label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:#4A4238;cursor:pointer">
+                  <input type="checkbox" style="margin-top:3px;width:16px;height:16px;accent-color:#1D5B63">
+                  <span>Recevoir un rappel par SMS la veille.</span>
+                </label>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:30px;border-top:1px solid #E7DFD3">
+            <span onClick="{{ prev }}" style="font-size:13px;letter-spacing:.06em;color:#8C8074;cursor:pointer;border-bottom:1px solid transparent;transition:all .3s" style-hover="color:#241F1B;border-color:#C4BAAD">← Retour</span>
+            <button onClick="{{ next }}" style="background:var(--accent,#1D5B63);color:#FFFDF9;border:none;border-radius:3px;padding:17px 36px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .35s" style-hover="background:#12414A;transform:translateY(-1px)">{{ nextLabel }}</button>
+          </div>
+        </div>
+
+        <div style="padding:48px 36px;background:#F4EDE3;display:flex;flex-direction:column;gap:26px">
+          <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Votre rendez-vous</div>
+          <div style="height:140px;border-radius:3px;background:repeating-linear-gradient(135deg,#E4DACC 0 8px,#ECE3D6 8px 16px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:10px;color:#8C8074">photo prestation</div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8C8074">Prestation</span>
+              <span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:27px;line-height:1.15">{{ svcName }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;border-top:1px solid #E2D9CC;padding-top:14px"><span style="color:#8C8074">Durée</span><span>{{ svcDuration }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#8C8074">Coiffeur</span><span>{{ stylistName }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#8C8074">Date</span><span>{{ dateLabel }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#8C8074">Heure</span><span>{{ slotLabel }}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #241F1B;padding-top:16px;margin-top:6px">
+              <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">Total</span>
+              <span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:32px">{{ svcPrice }}</span>
+            </div>
+            <div style="font-size:12px;color:#8C8074;line-height:1.6">Aucun paiement en ligne. Règlement en salon, à la fin du rendez-vous.</div>
+          </div>
+          <div style="margin-top:auto;border-top:1px solid #E2D9CC;padding-top:20px;font-size:13px;line-height:1.7;color:#4A4238">
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:19px;margin-bottom:6px">Maison Ondine</div>
+            14 rue de Saintonge, Paris 3ᵉ<br>Métro Filles du Calvaire
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 05 · ESPACE CLIENT ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">05 — Espace client · Mes rendez-vous</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;color:#A0958A;font-family:ui-monospace,monospace">AppointmentCard.vue</span></div>
+
+    <div style="width:1440px;background:#FBF7F1;border:1px solid #DDD2C2;box-shadow:0 30px 70px rgba(36,31,27,.09);overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 56px;border-bottom:1px solid #E7DFD3">
+        <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:20px;letter-spacing:.26em;text-transform:uppercase">Ondine</div>
+        <div style="display:flex;gap:30px;font-size:13px;letter-spacing:.08em">
+          <span style="border-bottom:1px solid #241F1B;padding-bottom:2px">Mes rendez-vous</span><span style="color:#8C8074">Mes informations</span><span style="color:#8C8074">Mes préférences</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:32px;height:32px;border-radius:999px;background:var(--accent,#1D5B63);color:#FBF7F1;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.04em">CR</span>
+          <span style="font-size:13px">Camille R.</span>
+        </div>
+      </div>
+
+      <div style="padding:64px 56px 72px;display:grid;grid-template-columns:1fr 340px;gap:44px">
+        <div style="display:flex;flex-direction:column;gap:44px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C8074">Espace client</div>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:52px;line-height:1;font-weight:400">Bonjour Camille</div>
+          </div>
+
+          <div style="border:1px solid var(--accent,#1D5B63);background:#EAF1F0;border-radius:4px;padding:34px 36px;display:flex;gap:36px;align-items:center">
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid rgba(29,91,99,.25);padding-right:36px;min-width:110px">
+              <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,#1D5B63)">Mercredi</div>
+              <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:56px;line-height:1.05">09</div>
+              <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4A4238">Sept. · 14:30</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,#1D5B63)">Prochain rendez-vous</div>
+              <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:32px;line-height:1.1">Balayage Lumière</div>
+              <div style="font-size:14px;color:#4A4238">3 h · avec Léa · 180 € — réglé en salon</div>
+              <div style="display:flex;gap:18px;margin-top:12px;align-items:center">
+                <button style="background:var(--accent,#1D5B63);color:#FBF7F1;border:none;border-radius:3px;padding:12px 22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s" style-hover="background:#12414A">Déplacer</button>
+                <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4A4238;border-bottom:1px solid #C4BAAD;padding-bottom:2px;cursor:pointer">Ajouter au calendrier</span>
+                <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8C8074;cursor:pointer">Annuler</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:12px">
+              <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:32px">Historique</div>
+              <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8C8074">14 rendez-vous depuis 2023</span>
+            </div>
+            <sc-for list="{{ history }}" as="h" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:150px 1fr 130px 80px auto;gap:22px;align-items:center;padding:20px 16px 20px 0;border-top:1px solid #E7DFD3;transition:all .35s" style-hover="background:#F4EDE3;padding-left:16px">
+                <div style="font-size:14px;color:#8C8074;letter-spacing:.02em">{{ h.date }}</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:22px">{{ h.svc }}</div>
+                <div style="font-size:13px;color:#8C8074">avec {{ h.who }}</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:20px;text-align:right">{{ h.price }}</div>
+                <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#1D5B63);border-bottom:1px solid transparent;transition:border-color .3s;cursor:pointer" style-hover="border-color:var(--accent,#1D5B63)">Réserver à nouveau</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="border:1px solid #E2D9CC;background:#F4EDE3;border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:18px">
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074">Votre fiche</div>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+              <div style="display:flex;justify-content:space-between"><span style="color:#8C8074">Coiffeur</span><span>Léa</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #E2D9CC;padding-top:12px"><span style="color:#8C8074">Formule couleur</span><span>7.3 + patine</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #E2D9CC;padding-top:12px"><span style="color:#8C8074">Nature</span><span>Fin, ondulé</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #E2D9CC;padding-top:12px"><span style="color:#8C8074">Rythme moyen</span><span>9 semaines</span></div>
+            </div>
+            <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#1D5B63);cursor:pointer">Modifier mes informations</span>
+          </div>
+          <div style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:12px">
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:24px;line-height:1.15">Votre retouche racines arrive</div>
+            <div style="font-size:14px;line-height:1.6;color:#4A4238">D'après votre rythme habituel, un créneau autour du 21 octobre serait juste.</div>
+            <button style="background:transparent;border:1px solid #241F1B;border-radius:3px;padding:13px 20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-top:6px;transition:all .35s" style-hover="background:#241F1B;color:#FFFDF9">Voir les disponibilités</button>
+          </div>
+          <div style="border:1px solid #E2D9CC;background:#FFFDF9;border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074">Carte cadeau</div>
+            <div style="font-size:14px;line-height:1.6;color:#4A4238">Solde disponible</div>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:34px">40 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 06 · ADMIN ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">06 — Dashboard admin · planning de la semaine</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;color:#A0958A;font-family:ui-monospace,monospace">WeekCalendar.vue · BookingBlock.vue</span></div>
+
+    <div style="width:1440px;background:#FBF7F1;border:1px solid #DDD2C2;box-shadow:0 30px 70px rgba(36,31,27,.09);display:grid;grid-template-columns:224px 1fr;overflow:hidden">
+      <div style="background:#241F1B;color:#CFC5B7;padding:26px 22px;display:flex;flex-direction:column;gap:34px">
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:19px;letter-spacing:.24em;text-transform:uppercase;color:#FBF7F1">Ondine</div>
+          <div style="font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#8C8074">Administration</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;font-size:13px">
+          <sc-for list="{{ adminNav }}" as="n" hint-placeholder-count="6">
+            <div style="padding:11px 14px;border-radius:3px;cursor:pointer;letter-spacing:.04em;transition:all .3s;{{ n.style }}">{{ n.label }}</div>
+          </sc-for>
+        </div>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;border-top:1px solid #3B342D;padding-top:20px">
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074">Équipe présente</div>
+          <sc-for list="{{ teamToday }}" as="t" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:9px;font-size:13px"><span style="width:8px;height:8px;border-radius:999px;{{ t.dot }}"></span>{{ t.name }} <span style="color:#8C8074;font-size:12px">{{ t.hours }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 34px;border-bottom:1px solid #E7DFD3">
+          <div style="display:flex;align-items:center;gap:18px">
+            <span style="width:32px;height:32px;border:1px solid #E2D9CC;border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:#8C8074;transition:all .3s" style-hover="border-color:#241F1B;color:#241F1B">←</span>
+            <span style="width:32px;height:32px;border:1px solid #E2D9CC;border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:#8C8074;transition:all .3s" style-hover="border-color:#241F1B;color:#241F1B">→</span>
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:30px">Semaine du 7 au 12 septembre</div>
+            <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1D5B63);border:1px solid var(--accent,#1D5B63);border-radius:999px;padding:5px 12px">Aujourd'hui</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="display:flex;border:1px solid #E2D9CC;border-radius:3px;overflow:hidden;font-size:12px;letter-spacing:.08em">
+              <span style="padding:9px 16px;color:#8C8074;cursor:pointer">Jour</span>
+              <span style="padding:9px 16px;background:#241F1B;color:#FBF7F1">Semaine</span>
+              <span style="padding:9px 16px;color:#8C8074;cursor:pointer">Mois</span>
+            </div>
+            <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:none;border-radius:3px;padding:11px 20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s" style-hover="background:#12414A">+ Nouveau rendez-vous</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #E7DFD3;background:#F4EDE3">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div style="padding:22px 28px;border-right:1px solid #E7DFD3;display:flex;flex-direction:column;gap:5px">
+              <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074">{{ k.label }}</div>
+              <div style="display:flex;align-items:baseline;gap:9px">
+                <span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:34px;line-height:1">{{ k.value }}</span>
+                <span style="font-size:12px;color:#8C8074">{{ k.note }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="padding:18px 34px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E7DFD3">
+          <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8C8074;margin-right:6px">Filtrer</span>
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+            <span style="padding:7px 15px;border-radius:999px;font-size:12px;cursor:pointer;transition:all .3s;{{ f.style }}">{{ f.label }}</span>
+          </sc-for>
+        </div>
+
+        <div style="padding:0 34px 34px;display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:64px repeat(6,1fr);border-bottom:1px solid #E2D9CC">
+            <div></div>
+            <sc-for list="{{ weekHead }}" as="h" hint-placeholder-count="6">
+              <div style="padding:16px 10px;text-align:center;border-left:1px solid #E7DFD3;{{ h.style }}">
+                <div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8C8074">{{ h.dow }}</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:24px;line-height:1.3">{{ h.num }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:64px repeat(6,1fr)">
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ hours }}" as="h" hint-placeholder-count="11">
+                <div style="height:78px;font-size:11px;color:#A0958A;font-family:ui-monospace,monospace;padding-top:4px;text-align:right;padding-right:10px">{{ h }}</div>
+              </sc-for>
+            </div>
+            <sc-for list="{{ weekCols }}" as="col" hint-placeholder-count="6">
+              <div style="position:relative;border-left:1px solid #E7DFD3;background:{{ col.bg }}">
+                <sc-for list="{{ hours }}" as="h" hint-placeholder-count="11">
+                  <div style="height:78px;border-bottom:1px solid #F0E9DE"></div>
+                </sc-for>
+                <sc-for list="{{ col.appts }}" as="a" hint-placeholder-count="3">
+                  <div style="position:absolute;left:4px;right:4px;border-radius:3px;padding:7px 9px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;{{ a.style }}" style-hover="transform:scale(1.02);box-shadow:0 8px 20px rgba(36,31,27,.14);z-index:5">
+                    <div style="font-size:11px;font-family:ui-monospace,monospace;opacity:.75">{{ a.time }}</div>
+                    <div style="font-size:13px;line-height:1.25;margin-top:2px">{{ a.client }}</div>
+                    <div style="font-size:11px;opacity:.8;line-height:1.3">{{ a.svc }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 07 · MOBILE ══════════ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">07 — Mobile 390 · accueil &amp; tunnel</span><span style="flex:1;height:1px;background:#D3C8B9"></span><span style="font-size:11px;color:#A0958A;font-family:ui-monospace,monospace">breakpoint sm</span></div>
+
+    <div style="display:flex;gap:40px;align-items:flex-start">
+
+      <div style="width:390px;background:#FBF7F1;border:1px solid #DDD2C2;border-radius:10px;box-shadow:0 30px 70px rgba(36,31,27,.09);overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #E7DFD3">
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:17px;letter-spacing:.24em;text-transform:uppercase">Ondine</div>
+          <div style="display:flex;flex-direction:column;gap:4px;padding:4px"><span style="width:20px;height:1px;background:#241F1B"></span><span style="width:20px;height:1px;background:#241F1B"></span></div>
+        </div>
+        <div style="padding:36px 22px 30px;display:flex;flex-direction:column;gap:20px">
+          <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Paris 3ᵉ</div>
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:48px;line-height:1;font-weight:400">Le calme,<br>puis le<br><span style="font-style:italic;color:var(--accent,#1D5B63)">geste juste.</span></div>
+          <div style="font-size:15px;line-height:1.65;color:#4A4238">Maison de coiffure de dix places. Diagnostic, couleur végétale, balayage main levée.</div>
+          <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:none;border-radius:3px;padding:17px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;width:100%;cursor:pointer">Prendre rendez-vous</button>
+          <div style="font-size:12px;color:#8C8074;text-align:center">Mar — Sam · 9h — 19h</div>
+        </div>
+        <div style="height:300px;background:repeating-linear-gradient(135deg,#E7DFD3 0 9px,#EFE8DE 9px 18px);display:flex;align-items:flex-end;padding:18px"><span style="font-family:ui-monospace,monospace;font-size:10px;color:#8C8074;background:#FBF7F1;padding:6px 10px">photo salon 4:3</span></div>
+        <div style="padding:34px 22px;display:flex;flex-direction:column;gap:18px;background:#F4EDE3;border-top:1px solid #E7DFD3">
+          <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Services phares</div>
+          <sc-for list="{{ featured }}" as="f" hint-placeholder-count="3">
+            <div style="background:#FFFDF9;border:1px solid #E2D9CC;border-radius:4px;padding:18px;display:flex;gap:16px;align-items:center">
+              <div style="width:68px;height:68px;flex:none;border-radius:2px;background:repeating-linear-gradient(135deg,#E7DFD3 0 6px,#EFE8DE 6px 12px)"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;flex:1">
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:22px;line-height:1.1">{{ f.name }}</div>
+                <div style="font-size:12px;color:#8C8074">{{ f.duration }} · {{ f.price }}</div>
+              </div>
+              <span style="font-size:16px;color:var(--accent,#1D5B63)">→</span>
+            </div>
+          </sc-for>
+          <span style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#1D5B63);text-align:center;padding-top:6px">Toutes les prestations</span>
+        </div>
+        <div style="padding:34px 22px;background:var(--accent,#1D5B63);color:#FBF7F1;display:flex;flex-direction:column;gap:16px">
+          <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:30px;line-height:1.1">Réservez en moins d'une minute.</div>
+          <button style="background:#FBF7F1;color:#241F1B;border:none;border-radius:3px;padding:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;width:100%">Voir les disponibilités</button>
+        </div>
+      </div>
+
+      <div style="width:390px;background:#FBF7F1;border:1px solid #DDD2C2;border-radius:10px;box-shadow:0 30px 70px rgba(36,31,27,.09);overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #E7DFD3">
+          <span style="font-size:13px;color:#8C8074">←</span>
+          <span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase">Étape 2 / 3</span>
+          <span style="font-size:13px;color:#8C8074">✕</span>
+        </div>
+        <div style="display:flex;height:2px"><span style="flex:2;background:var(--accent,#1D5B63)"></span><span style="flex:1;background:#E7DFD3"></span></div>
+        <div style="padding:28px 22px;display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:34px;line-height:1.05">Choisissez votre créneau</div>
+            <div style="font-size:13px;color:#8C8074">Balayage Lumière · 3 h · avec Léa</div>
+          </div>
+          <div style="display:flex;gap:8px;overflow:hidden">
+            <sc-for list="{{ mDays }}" as="d" hint-placeholder-count="4">
+              <div style="flex:1;border-radius:4px;padding:12px 6px;text-align:center;{{ d.style }}">
+                <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7">{{ d.dow }}</div>
+                <div style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:24px;line-height:1.3">{{ d.num }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074">Matin</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <sc-for list="{{ mAm }}" as="s" hint-placeholder-count="3">
+                <div style="text-align:center;padding:15px 0;border-radius:3px;font-size:15px;{{ s.style }}">{{ s.t }}</div>
+              </sc-for>
+            </div>
+            <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8C8074;margin-top:8px">Après-midi</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <sc-for list="{{ mPm }}" as="s" hint-placeholder-count="6">
+                <div style="text-align:center;padding:15px 0;border-radius:3px;font-size:15px;{{ s.style }}">{{ s.t }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:auto;border-top:1px solid #E7DFD3;background:#F4EDE3;padding:18px 22px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8C8074">Mer. 9 sept · 14:30</span><span style="font-family:var(--display,'Cormorant Garamond'),Georgia,serif;font-size:20px">180 €</span></div>
+          <button style="background:var(--accent,#1D5B63);color:#FFFDF9;border:none;border-radius:3px;padding:17px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;width:100%">Continuer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1D5B63&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#1D5B63&quot;,&quot;#7A5C3E&quot;,&quot;#6B4E5E&quot;,&quot;#3F5A3A&quot;],&quot;section&quot;:&quot;Identité&quot;},&quot;displayFont&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Cormorant Garamond&quot;,&quot;options&quot;:[&quot;Cormorant Garamond&quot;,&quot;Marcellus&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identité&quot;},&quot;showPrices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prestations&quot;}}">
+class Component extends DCLogic {
+  state = { step: 1, svc: 'balayage', stylist: 'lea', day: 'mer9', slot: '14:30', name: '', phone: '', mail: '', notes: '' };
+
+  get catalog() {
+    return [
+      { id: 'coupe', name: 'Coupe Ondine', desc: 'Diagnostic, shampooing rituel, coupe et coiffage', duration: '1 h 15', price: '75 €' },
+      { id: 'signature', name: 'Coupe Signature', desc: 'Coupe aux ciseaux, contours à la tondeuse', duration: '45 min', price: '45 €' },
+      { id: 'balayage', name: 'Balayage Lumière', desc: 'Éclaircissement main levée, patine sur mesure', duration: '3 h', price: '180 €' },
+      { id: 'vegetale', name: 'Couleur Végétale', desc: 'Henné et plantes, sans ammoniaque', duration: '2 h', price: '110 €' },
+      { id: 'rituel', name: 'Rituel Ondine', desc: 'Bain de vapeur, masque botanique, massage crânien', duration: '1 h', price: '65 €' },
+      { id: 'brushing', name: 'Coiffage & Brushing', desc: 'Mise en forme, boucles ou lisse', duration: '40 min', price: '38 €' }
+    ];
+  }
+
+  sel(active, opts) {
+    if (active) return 'background:var(--accent,#1D5B63);border:1px solid var(--accent,#1D5B63);color:#FBF7F1;' + (opts || '');
+    return 'background:#FFFDF9;border:1px solid #E2D9CC;color:#241F1B;' + (opts || '');
+  }
+
+  renderVals() {
+    const s = this.state;
+    const set = (k, v) => () => this.setState({ [k]: v });
+    const svc = this.catalog.find(x => x.id === s.svc) || this.catalog[0];
+    const stylists = [
+      { id: 'lea', name: 'Léa' }, { id: 'nour', name: 'Nour' }, { id: 'basile', name: 'Basile' }, { id: 'any', name: 'Peu importe' }
+    ];
+    const days = [
+      { id: 'mar8', dow: 'Mar', num: '8', count: '2 créneaux' },
+      { id: 'mer9', dow: 'Mer', num: '9', count: '5 créneaux' },
+      { id: 'jeu10', dow: 'Jeu', num: '10', count: '1 créneau' },
+      { id: 'ven11', dow: 'Ven', num: '11', count: '4 créneaux' },
+      { id: 'sam12', dow: 'Sam', num: '12', count: 'complet' },
+      { id: 'mar15', dow: 'Mar', num: '15', count: '6 créneaux' },
+      { id: 'mer16', dow: 'Mer', num: '16', count: '3 créneaux' }
+    ];
+    const am = [['9:00', 1], ['9:30', 1], ['10:00', 0], ['10:30', 0], ['11:15', 1], ['11:45', 0]];
+    const pm = [['14:00', 1], ['14:30', 1], ['15:00', 0], ['15:45', 1], ['16:30', 0], ['18:15', 1]];
+    const slotStyle = (t, free) => {
+      if (s.slot === t && free) return 'background:var(--accent,#1D5B63);border:1px solid var(--accent,#1D5B63);color:#FBF7F1';
+      if (!free) return 'background:transparent;border:1px dashed #E2D9CC;color:#C4BAAD;text-decoration:line-through;cursor:default';
+      return 'background:#FFFDF9;border:1px solid #E2D9CC;color:#241F1B';
+    };
+    const mkSlots = arr => arr.map(([t, f]) => ({ t, style: slotStyle(t, f), onClick: f ? set('slot', t) : () => {} }));
+    const day = days.find(d => d.id === s.day) || days[1];
+    const stylistName = (stylists.find(p => p.id === s.stylist) || stylists[0]).name;
+
+    const appt = (time, client, svcName, start, dur, kind) => {
+      const tints = {
+        lea: 'background:#E4EEEE;border-left:2px solid #1D5B63;color:#123C42',
+        nour: 'background:#F1E7DA;border-left:2px solid #7A5C3E;color:#4A3520',
+        basile: 'background:#EFE4E8;border-left:2px solid #6B4E5E;color:#463240',
+        pause: 'background:repeating-linear-gradient(135deg,#EDE6DB 0 6px,#F5F0E7 6px 12px);border-left:2px solid #C4BAAD;color:#8C8074'
+      };
+      return { time, client, svc: svcName, style: 'top:' + ((start - 9) * 78) + 'px;height:' + (dur * 78 - 4) + 'px;' + tints[kind] };
+    };
+
+    return {
+      accent: this.props.accentColor ?? '#1D5B63',
+      displayFont: this.props.displayFont === 'Marcellus' ? "'Marcellus'" : "'Cormorant Garamond'",
+      showPrices: this.props.showPrices ?? true,
+
+      palette: [
+        { name: 'Ivoire', hex: '#FBF7F1', use: 'fond principal', swatch: 'background:#FBF7F1' },
+        { name: 'Sable', hex: '#F4EDE3', use: 'sections, panneaux', swatch: 'background:#F4EDE3' },
+        { name: 'Lin', hex: '#E2D9CC', use: 'filets, bordures', swatch: 'background:#E2D9CC' },
+        { name: 'Grès', hex: '#8C8074', use: 'texte secondaire', swatch: 'background:#8C8074' },
+        { name: 'Encre', hex: '#241F1B', use: 'texte, footer, admin', swatch: 'background:#241F1B' },
+        { name: 'Ondine', hex: '#1D5B63', use: 'accent, actions', swatch: 'background:var(--accent,#1D5B63)' },
+        { name: 'Ondine clair', hex: '#EAF1F0', use: 'états sélectionnés', swatch: 'background:#EAF1F0' }
+      ],
+      promesses: [
+        { num: 'I', title: 'Sur rendez-vous', text: 'Dix places, trente minutes entre chaque client. Jamais d\'attente en salon.' },
+        { num: 'II', title: 'Diagnostic inclus', text: 'Vingt minutes d\'observation avant tout geste — matière, cuir chevelu, historique.' },
+        { num: 'III', title: 'Couleurs végétales', text: 'Henné, indigo et plantes tinctoriales, formulés en atelier chaque semaine.' }
+      ],
+      featured: [
+        { cat: 'Couleur', name: 'Balayage Lumière', desc: 'Éclaircissement main levée et patine composée devant vous.', duration: '3 h', price: '180 €', ph: 'photo balayage 4:3' },
+        { cat: 'Soin', name: 'Rituel Ondine', desc: 'Vapeur, masque botanique et massage crânien de quinze minutes.', duration: '1 h', price: '65 €', ph: 'photo rituel 4:3' },
+        { cat: 'Coupe', name: 'Coupe Ondine', desc: 'Diagnostic, shampooing rituel, coupe aux ciseaux et coiffage.', duration: '1 h 15', price: '75 €', ph: 'photo coupe 4:3' }
+      ],
+      cats: ['Tout voir', 'Coupe & coiffage', 'Couleur & balayage', 'Soins & rituels', 'Occasions'].map((label, i) => ({
+        label,
+        style: i === 0 ? 'background:#241F1B;color:#FBF7F1;border:1px solid #241F1B' : 'background:transparent;color:#4A4238;border:1px solid #D3C8B9'
+      })),
+      groups: [
+        {
+          title: 'Coupe & coiffage', note: 'diagnostic et shampooing rituel inclus', items: [
+            { name: 'Coupe Ondine', desc: 'Femme — diagnostic, coupe aux ciseaux, coiffage', duration: '1 h 15', price: '75 €' },
+            { name: 'Coupe Signature', desc: 'Homme — ciseaux, contours à la tondeuse', duration: '45 min', price: '45 €' },
+            { name: 'Coiffage & Brushing', desc: 'Mise en forme, boucles ou lisse', duration: '40 min', price: '38 €' },
+            { name: 'Frange', desc: 'Retouche entre deux rendez-vous', duration: '15 min', price: '15 €' }
+          ]
+        },
+        {
+          title: 'Couleur & balayage', note: 'tarifs selon la longueur, devis confirmé en salon', items: [
+            { name: 'Balayage Lumière', desc: 'Main levée, patine sur mesure', duration: '3 h', price: '180 €' },
+            { name: 'Couleur Végétale', desc: 'Henné, indigo, plantes tinctoriales', duration: '2 h', price: '110 €' },
+            { name: 'Retouche racines', desc: 'Couleur d\'entretien, patine incluse', duration: '1 h 30', price: '70 €' },
+            { name: 'Patine & Gloss', desc: 'Ravive le reflet et referme la fibre', duration: '45 min', price: '55 €' }
+          ]
+        },
+        {
+          title: 'Soins & occasions', note: 'sur rendez-vous, essai possible en amont', items: [
+            { name: 'Rituel Ondine', desc: 'Vapeur, masque botanique, massage crânien', duration: '1 h', price: '65 €' },
+            { name: 'Soin reconstructeur', desc: 'Fibre abîmée ou décolorée', duration: '45 min', price: '48 €' },
+            { name: 'Chignon d\'occasion', desc: 'Mariage, cérémonie — essai à 60 €', duration: '1 h', price: '95 €' },
+            { name: 'Diagnostic du cuir chevelu', desc: 'Sans engagement, en salon', duration: '20 min', price: 'offert' }
+          ]
+        }
+      ],
+
+      steps: [1, 2, 3].map(n => ({
+        n, label: ['Prestation', 'Créneau', 'Confirmation'][n - 1],
+        onClick: set('step', n),
+        dot: n === s.step ? 'background:var(--accent,#1D5B63);color:#FBF7F1' : (n < s.step ? 'background:#241F1B;color:#FBF7F1' : 'background:transparent;border:1px solid #D3C8B9;color:#8C8074'),
+        txt: n === s.step ? 'color:#241F1B' : 'color:#8C8074'
+      })),
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3,
+      nextLabel: s.step === 3 ? 'Confirmer le rendez-vous' : 'Continuer',
+      next: () => this.setState({ step: Math.min(3, s.step + 1) }),
+      prev: () => this.setState({ step: Math.max(1, s.step - 1) }),
+      bookServices: this.catalog.map(x => ({
+        ...x,
+        onClick: set('svc', x.id),
+        style: this.sel(x.id === s.svc, x.id === s.svc ? '' : 'background:#FFFDF9')
+      })),
+      stylists: stylists.map(p => ({ ...p, onClick: set('stylist', p.id), style: this.sel(p.id === s.stylist) })),
+      days: days.map(d => ({ ...d, onClick: set('day', d.id), style: this.sel(d.id === s.day) })),
+      slotsAm: mkSlots(am), slotsPm: mkSlots(pm),
+      svcName: svc.name, svcDuration: svc.duration, svcPrice: svc.price,
+      stylistName,
+      dateLabel: day.dow + '. ' + day.num + ' sept.',
+      slotLabel: s.slot,
+      fName: s.name, fPhone: s.phone, fMail: s.mail,
+      onName: e => this.setState({ name: e.target.value }),
+      onPhone: e => this.setState({ phone: e.target.value }),
+      onMail: e => this.setState({ mail: e.target.value }),
+      onNotes: e => this.setState({ notes: e.target.value }),
+
+      history: [
+        { date: '2 juillet 2026', svc: 'Retouche racines', who: 'Léa', price: '70 €' },
+        { date: '14 mai 2026', svc: 'Balayage Lumière', who: 'Léa', price: '180 €' },
+        { date: '9 avril 2026', svc: 'Rituel Ondine', who: 'Nour', price: '65 €' },
+        { date: '26 février 2026', svc: 'Coupe Ondine', who: 'Léa', price: '75 €' },
+        { date: '11 janvier 2026', svc: 'Chignon d\'occasion', who: 'Basile', price: '95 €' }
+      ],
+
+      adminNav: ['Planning', 'Réservations', 'Clients', 'Prestations', 'Équipe', 'Réglages'].map((label, i) => ({
+        label, style: i === 0 ? 'background:#3B342D;color:#FBF7F1' : 'color:#A0958A'
+      })),
+      teamToday: [
+        { name: 'Léa', hours: '9h–19h', dot: 'background:#1D5B63' },
+        { name: 'Nour', hours: '10h–18h', dot: 'background:#7A5C3E' },
+        { name: 'Basile', hours: '12h–20h', dot: 'background:#6B4E5E' },
+        { name: 'Inès', hours: 'repos', dot: 'background:#5A5148' }
+      ],
+      kpis: [
+        { label: 'Rendez-vous cette semaine', value: '68', note: '+7 vs. n-1' },
+        { label: 'Taux de remplissage', value: '84 %', note: 'objectif 80 %' },
+        { label: 'Chiffre prévisionnel', value: '7 240 €', note: 'ticket moyen 106 €' },
+        { label: 'Annulations', value: '3', note: 'dont 1 < 24 h' }
+      ],
+      filters: [
+        { label: 'Toute l\'équipe', style: 'background:#241F1B;color:#FBF7F1' },
+        { label: 'Léa', style: 'background:#E4EEEE;color:#123C42' },
+        { label: 'Nour', style: 'background:#F1E7DA;color:#4A3520' },
+        { label: 'Basile', style: 'background:#EFE4E8;color:#463240' },
+        { label: 'Couleur uniquement', style: 'border:1px solid #D3C8B9;color:#8C8074' }
+      ],
+      hours: ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'],
+      weekHead: [
+        { dow: 'Lun', num: '7', style: 'color:#A0958A' },
+        { dow: 'Mar', num: '8', style: '' },
+        { dow: 'Mer', num: '9', style: 'background:#F4EDE3' },
+        { dow: 'Jeu', num: '10', style: '' },
+        { dow: 'Ven', num: '11', style: '' },
+        { dow: 'Sam', num: '12', style: '' }
+      ],
+      weekCols: [
+        { bg: '#F7F2EA', appts: [appt('fermé', 'Salon fermé', 'lundi', 9, 11, 'pause')] },
+        {
+          bg: 'transparent', appts: [
+            appt('9:00 – 10:15', 'Hélène Barrault', 'Coupe Ondine', 9, 1.25, 'lea'),
+            appt('10:30 – 12:30', 'Marc Sylvain', 'Couleur végétale', 10.5, 2, 'nour'),
+            appt('13:00 – 14:00', 'Pause', 'équipe', 13, 1, 'pause'),
+            appt('14:00 – 14:45', 'Théo Grandin', 'Coupe Signature', 14, .75, 'basile'),
+            appt('15:00 – 16:30', 'Awa Diallo', 'Retouche racines', 15, 1.5, 'lea')
+          ]
+        },
+        {
+          bg: '#FCF9F4', appts: [
+            appt('9:30 – 10:30', 'Juliette Pons', 'Rituel Ondine', 9.5, 1, 'nour'),
+            appt('11:00 – 12:00', 'Sofia Merchant', 'Brushing', 11, 1, 'basile'),
+            appt('13:00 – 14:00', 'Pause', 'équipe', 13, 1, 'pause'),
+            appt('14:30 – 17:30', 'Camille Réault', 'Balayage Lumière', 14.5, 3, 'lea'),
+            appt('18:00 – 18:45', 'Yann Ferrer', 'Patine & Gloss', 18, .75, 'nour')
+          ]
+        },
+        {
+          bg: 'transparent', appts: [
+            appt('10:00 – 12:00', 'Inès Mahé', 'Couleur végétale', 10, 2, 'lea'),
+            appt('13:00 – 14:00', 'Pause', 'équipe', 13, 1, 'pause'),
+            appt('14:00 – 15:15', 'Léonard Kim', 'Coupe Ondine', 14, 1.25, 'basile'),
+            appt('16:00 – 16:45', 'Nadia Roux', 'Soin reconstructeur', 16, .75, 'nour')
+          ]
+        },
+        {
+          bg: 'transparent', appts: [
+            appt('9:00 – 12:00', 'Clara Vasseur', 'Balayage Lumière', 9, 3, 'lea'),
+            appt('13:00 – 14:00', 'Pause', 'équipe', 13, 1, 'pause'),
+            appt('14:00 – 15:00', 'Paul Rimbert', 'Rituel Ondine', 14, 1, 'nour'),
+            appt('15:30 – 16:15', 'Elsa Neveu', 'Frange + coiffage', 15.5, .75, 'basile'),
+            appt('17:00 – 18:30', 'Diane Aubry', 'Retouche racines', 17, 1.5, 'lea')
+          ]
+        },
+        {
+          bg: 'transparent', appts: [
+            appt('9:00 – 10:00', 'Manon Ostier', 'Chignon — essai', 9, 1, 'basile'),
+            appt('10:15 – 11:15', 'Rita Chaumel', 'Chignon mariage', 10.25, 1, 'basile'),
+            appt('11:30 – 12:45', 'Sami Belkacem', 'Coupe Signature', 11.5, 1.25, 'nour'),
+            appt('13:00 – 14:00', 'Pause', 'équipe', 13, 1, 'pause'),
+            appt('14:00 – 17:00', 'Anne-Lise Ferry', 'Balayage Lumière', 14, 3, 'lea')
+          ]
+        }
+      ],
+      mDays: [{ dow: 'Mar', num: '8' }, { dow: 'Mer', num: '9', on: 1 }, { dow: 'Jeu', num: '10' }, { dow: 'Ven', num: '11' }].map(d => ({
+        ...d, style: d.on ? 'background:var(--accent,#1D5B63);color:#FBF7F1' : 'background:#FFFDF9;border:1px solid #E2D9CC'
+      })),
+      mAm: [['9:00', 1], ['10:00', 0], ['11:15', 1]].map(([t, f]) => ({ t, style: slotStyle(t, f) })),
+      mPm: [['14:00', 1], ['14:30', 1], ['15:00', 0], ['15:45', 1], ['16:30', 0], ['18:15', 1]].map(([t, f]) => ({ t, style: slotStyle(t, f) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

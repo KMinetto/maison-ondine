@@ -12,11 +12,15 @@ const revealFallback = `
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/tokens.css', '~/assets/css/base.css', '~/assets/css/utilities.css'],
   modules: ['@nuxt/fonts', '@nuxt/image', '@nuxtjs/sitemap'],
+  components: [{ path: '~/components', pathPrefix: false }],
   site: {
     url: 'https://maison-ondine.fr',
     name: 'Maison Ondine'
+  },
+  sitemap: {
+    exclude: ['/styleguide']
   },
   app: {
     head: {
@@ -35,7 +39,7 @@ export default defineNuxtConfig({
     defaults: { subsets: ['latin'], styles: ['normal'] },
     families: [
       { name: 'Cormorant Garamond', provider: 'google', weights: [400], styles: ['normal', 'italic'] },
-      { name: 'Jost', provider: 'google', weights: [300, 400] }
+      { name: 'Jost', provider: 'google', weights: [400, 500] }
     ]
   },
   image: {
@@ -43,6 +47,6 @@ export default defineNuxtConfig({
     quality: 80
   },
   routeRules: {
-    '/_ipx/**': { headers: { 'cache-control': 'publix, max-age=2592000' } }
+    '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } }
   }
 });
