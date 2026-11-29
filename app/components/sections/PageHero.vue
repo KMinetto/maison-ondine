@@ -1,12 +1,12 @@
 <template>
-    <header class="page-hero">
+    <header ref="root" class="page-hero">
         <div class="page-hero-text">
-            <p class="overline">{{ overline }}</p>
-            <h1 class="page-hero-title">
+            <p class="overline" data-animate>{{ overline }}</p>
+            <h1 class="page-hero-title" data-animate>
                 {{ title }} <em v-if="titleAccent" class="page-hero-accent">{{ titleAccent }}</em>
             </h1>
-            <p class="page-hero-lead">{{ text }}</p>
-            <div v-if="$slots.actions" class="page-hero-actions">
+            <p class="page-hero-lead" data-animate>{{ text }}</p>
+            <div v-if="$slots.actions" class="page-hero-actions" data-animate>
                 <slot name="actions" />
             </div>
         </div>
@@ -32,6 +32,9 @@ defineProps<{
     imageLabel?: string
     alt?: string
 }>();
+
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root, (_el, { parallax }) => parallax('.page-hero-media', 'top top'));
 </script>
 
 <style scoped>

@@ -2,10 +2,10 @@
     <section ref="root" class="house" aria-labelledby="house-title">
         <ImagePlaceholder class="house-media" :src="content.image" :alt="content.alt" sizes="100vw lg:45vw" />
         <div class="house-content">
-            <p class="overline">{{ content.overline }}</p>
-            <h2 id="house-title" class="house-title">{{ content.title }}</h2>
-            <p class="house-text">{{ content.text }}</p>
-            <figure class="house-quote">
+            <p class="overline" data-animate>{{ content.overline }}</p>
+            <h2 id="house-title" class="house-title" data-animate>{{ content.title }}</h2>
+            <p class="house-text" data-animate>{{ content.text }}</p>
+            <figure class="house-quote" data-animate>
                 <blockquote>
                     <p>{{ content.quote }}</p>
                 </blockquote>
@@ -27,6 +27,9 @@ defineProps<{
         alt?: string
     }
 }>();
+
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root, (_el, { parallax }) => parallax('.house-media'));
 </script>
 
 <style scoped>

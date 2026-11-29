@@ -1,13 +1,13 @@
 <template>
-    <div class="page">
+    <div ref="root" class="page">
         <div class="gift-page">
             <div class="gift-main">
-                <div class="gift-intro">
+                <div class="gift-intro" data-animate>
                     <p class="overline">{{ giftCardPage.overline }}</p>
                     <h1 class="gift-title">{{ giftCardPage.title }}</h1>
                     <p class="gift-lead">{{ giftCardPage.intro }}</p>
                 </div>
-                <GiftCardPicker v-model="state" />
+                <GiftCardPicker v-model="state" data-animate />
             </div>
             <div class="gift-aside">
                 <GiftCardPreview
@@ -22,7 +22,7 @@
 
         <section class="gift-steps" aria-label="Comment ça marche">
             <ol class="gift-steps-list">
-                <li v-for="step in giftCardPage.steps" :key="step.number" class="gift-step">
+                <li v-for="step in giftCardPage.steps" :key="step.number" class="gift-step" data-animate>
                     <span class="gift-step-number" aria-hidden="true">{{ step.number }}</span>
                     <h2 class="gift-step-title">{{ step.title }}</h2>
                     <p class="gift-step-text">{{ step.text }}</p>
@@ -36,6 +36,32 @@
 import { giftCardPage } from '~/data/cartes-cadeaux';
 
 const { state, prestation, total, delivery, message } = useGiftCard();
+const { $gsap, $ScrollTrigger, $ScrollSmoother } = useNuxtApp();
+const root = ref<HTMLElement | null>(null);
+
+/* Avec ScrollSmoother, position: sticky est sans effet : l'aperçu est épinglé par GSAP */
+useSectionAnimation(root, (el) => {
+    if (!$ScrollSmoother.get()) return;
+    const aside = el.querySelector<HTMLElement>('.gift-aside');
+    const container = el.querySelector<HTMLElement>('.gift-page');
+    if (!aside || !container) return;
+
+    const mm = $gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+        const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) + 24;
+        $gsap.set(aside, { position: 'relative', top: 'auto' });
+        $ScrollTrigger.create({
+            trigger: aside,
+            pin: true,
+            pinSpacing: false,
+            start: `top ${offset}px`,
+            endTrigger: container,
+            end: () => `bottom ${offset + aside.offsetHeight + 96}px`,
+            invalidateOnRefresh: true,
+        });
+    });
+    return () => mm.revert();
+});
 
 useSeoMeta({
     title: 'Cartes cadeaux',

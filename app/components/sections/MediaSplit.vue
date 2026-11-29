@@ -1,5 +1,5 @@
 <template>
-    <section class="split" :aria-labelledby="titleId">
+    <section ref="root" class="split" :aria-labelledby="titleId">
         <ImagePlaceholder
             class="split-media"
             :src="image"
@@ -8,10 +8,10 @@
             sizes="100vw lg:45vw"
         />
         <div class="split-content">
-            <p class="overline">{{ overline }}</p>
-            <h2 :id="titleId" class="split-title">{{ title }}</h2>
-            <p class="split-text">{{ text }}</p>
-            <ul v-if="points?.length" class="split-points">
+            <p class="overline" data-animate>{{ overline }}</p>
+            <h2 :id="titleId" class="split-title" data-animate>{{ title }}</h2>
+            <p class="split-text" data-animate>{{ text }}</p>
+            <ul v-if="points?.length" class="split-points" data-animate>
                 <li v-for="point in points" :key="point">{{ point }}</li>
             </ul>
         </div>
@@ -31,6 +31,8 @@ defineProps<{
 }>();
 
 const titleId = useId();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root, (_el, { parallax }) => parallax('.split-media'));
 </script>
 
 <style scoped>

@@ -1,6 +1,6 @@
 <template>
     <section ref="root" class="cta" :aria-labelledby="titleId">
-        <div class="cta-text">
+        <div class="cta-text" data-animate>
             <p class="cta-overline hide-mobile">{{ overline }}</p>
             <h2 :id="titleId" class="cta-title">
                 <span class="hide-mobile">{{ title }}</span>
@@ -28,6 +28,8 @@ withDefaults(
 );
 
 const titleId = useId();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
 </script>
 
 <style scoped>

@@ -1,13 +1,13 @@
 <template>
-    <header class="page-header" :class="{ 'page-header--bordered': bordered }">
-        <div class="page-header-titles">
+    <header ref="root" class="page-header" :class="{ 'page-header--bordered': bordered }">
+        <div class="page-header-titles" data-animate>
             <p class="overline page-header-overline">{{ overline }}</p>
             <h1 class="page-header-title">{{ title }}</h1>
         </div>
-        <p v-if="$slots.default" class="page-header-intro" :class="{ 'hide-mobile': introShort }">
+        <p v-if="$slots.default" data-animate class="page-header-intro" :class="{ 'hide-mobile': introShort }">
             <slot />
         </p>
-        <p v-if="introShort" class="page-header-intro only-mobile">{{ introShort }}</p>
+        <p v-if="introShort" data-animate class="page-header-intro only-mobile">{{ introShort }}</p>
     </header>
 </template>
 
@@ -20,6 +20,9 @@ defineProps<{
     /** Filet bas et espacement serré (carte des prestations) */
     bordered?: boolean
 }>();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

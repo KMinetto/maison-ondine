@@ -1,6 +1,6 @@
 <template>
-    <section class="gallery" :aria-labelledby="titleId">
-        <div class="gallery-head">
+    <section ref="root" class="gallery" :aria-labelledby="titleId">
+        <div class="gallery-head" data-animate>
             <div class="gallery-titles">
                 <p class="overline">{{ overline }}</p>
                 <h2 :id="titleId" class="gallery-title">{{ title }}</h2>
@@ -8,7 +8,7 @@
             <p class="gallery-text">{{ text }}</p>
         </div>
         <ul class="gallery-grid">
-            <li v-for="photo in photos" :key="photo.label" class="gallery-item">
+            <li v-for="photo in photos" :key="photo.label" class="gallery-item" data-animate>
                 <ImagePlaceholder
                     class="gallery-media"
                     :src="photo.image"
@@ -32,6 +32,9 @@ defineProps<{
 }>();
 
 const titleId = useId();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

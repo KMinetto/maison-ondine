@@ -1,10 +1,10 @@
 <template>
     <NuxtLayout>
-        <div class="error-page">
-            <p class="error-code" aria-hidden="true">{{ is404 ? '404' : error?.statusCode ?? '500' }}</p>
-            <h1 class="error-title">{{ content.title }}</h1>
-            <p class="error-text">{{ content.text }}</p>
-            <div class="error-actions">
+        <div ref="root" class="error-page">
+            <p class="error-code" aria-hidden="true" data-animate>{{ is404 ? '404' : error?.statusCode ?? '500' }}</p>
+            <h1 class="error-title" data-animate>{{ content.title }}</h1>
+            <p class="error-text" data-animate>{{ content.text }}</p>
+            <div class="error-actions" data-animate>
                 <BaseButton variant="outline" @click="goHome">Retour à l'accueil</BaseButton>
                 <BaseButton :to="bookingLink.to" @click="clearError()">{{ bookingLink.label }}</BaseButton>
             </div>
@@ -20,6 +20,9 @@ import { bookingLink } from '~/data/site';
 const props = defineProps<{
     error: NuxtError
 }>();
+
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
 
 const is404 = computed(() => props.error?.statusCode === 404);
 const content = computed(() => (is404.value ? errorPages.notFound : errorPages.generic));

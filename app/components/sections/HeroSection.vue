@@ -1,23 +1,23 @@
 <template>
     <section ref="root" class="hero">
         <div class="hero-text">
-            <p class="overline hero-overline">
+            <p class="overline hero-overline" data-animate>
                 <span class="only-mobile">{{ hero.overlineShort }}</span>
                 <span class="hide-mobile">{{ hero.overline }}</span>
             </p>
-            <h1 class="hero-title">
+            <h1 class="hero-title" data-animate>
                 <span v-for="line in hero.titleLines" :key="line" class="hero-line"><span>{{ line }}</span></span>
                 <span class="hero-line"><em class="hero-accent">{{ hero.titleAccent }}</em></span>
             </h1>
-            <p class="hero-lead">
+            <p class="hero-lead" data-animate>
                 <span class="only-mobile">{{ hero.textShort }}</span>
                 <span class="hide-mobile">{{ hero.text }}</span>
             </p>
-            <div class="hero-actions">
+            <div class="hero-actions" data-animate>
                 <BaseButton :to="bookingLink.to" class="hero-button">{{ bookingLink.label }}</BaseButton>
                 <BaseButton to="/prestations" variant="outline" class="hide-mobile">Voir les prestations</BaseButton>
             </div>
-            <p class="hero-info">
+            <p class="hero-info" data-animate>
                 <span>{{ site.hours }}</span>
                 <span class="hero-info-rule hide-mobile" aria-hidden="true" />
                 <a :href="site.phone.href" class="hide-mobile">{{ site.phone.label }}</a>
@@ -25,6 +25,7 @@
         </div>
         <ImagePlaceholder
             class="hero-media"
+            data-animate
             :src="hero.image"
             :alt="hero.alt"
             sizes="100vw lg:50vw"
@@ -37,8 +38,21 @@
 import { hero } from '~/data/home';
 import { bookingLink, site } from '~/data/site';
 
+const { $gsap } = useNuxtApp();
 const root = ref<HTMLElement | null>(null);
-defineExpose({ root });
+
+useSectionAnimation(root, (el, { claim, parallax }) => {
+    claim('[data-animate]');
+    const media = el.querySelector<HTMLElement>('.hero-media');
+
+    $gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.hero-overline', { autoAlpha: 0, y: 16, duration: .8 })
+        .from('.hero-line > *', { yPercent: 105, duration: 1, stagger: .1 }, '<.1')
+        .from('.hero-lead, .hero-actions > *, .hero-info', { autoAlpha: 0, y: 16, duration: .9, stagger: .1 }, '-=.6')
+        .from(media ?? [], { autoAlpha: 0, duration: 1.4, ease: 'power2.out' }, 0);
+
+    parallax('.hero-media', 'top top');
+});
 </script>
 
 <style scoped>

@@ -1,5 +1,5 @@
 <template>
-    <div class="page legal">
+    <div ref="root" class="page legal">
         <nav class="legal-nav" aria-label="Pages légales">
             <a
                 v-for="chapter in legalChapters"
@@ -12,14 +12,14 @@
         </nav>
 
         <article class="legal-article">
-            <header class="legal-head">
+            <header class="legal-head" data-animate>
                 <p class="overline">{{ legalPage.overline }}</p>
                 <h1 class="legal-title">{{ legalPage.title }}</h1>
                 <p class="legal-notice">{{ legalPage.notice }}</p>
             </header>
 
             <div v-for="chapter in legalChapters" :id="chapter.id" :key="chapter.id" class="legal-chapter">
-                <section v-for="section in chapter.sections" :key="section.title" class="legal-section">
+                <section v-for="section in chapter.sections" :key="section.title" class="legal-section" data-animate>
                     <h2 class="legal-h2" tabindex="-1">{{ section.title }}</h2>
                     <p v-if="section.intro" class="legal-intro">{{ section.intro }}</p>
                     <dl class="legal-rows">
@@ -44,11 +44,48 @@
 import { legalChapters, legalPage } from '~/data/legal';
 
 const { openPreferences } = useConsent();
-const { $ScrollSmoother } = useNuxtApp();
+const { $gsap, $ScrollTrigger, $ScrollSmoother } = useNuxtApp();
+const root = ref<HTMLElement | null>(null);
 const route = useRoute();
 const router = useRouter();
 
 const current = ref(route.hash.slice(1) || legalChapters[0]!.id);
+
+const headerOffset = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) + 24;
+
+/* Rubrique en cours de lecture, quel que soit le réglage de mouvement */
+onMounted(() => {
+    const triggers = legalChapters.map((chapter) => $ScrollTrigger.create({
+        trigger: `#${chapter.id}`,
+        start: () => `top ${headerOffset() + 40}px`,
+        end: () => `bottom ${headerOffset() + 40}px`,
+        onToggle: (self) => { if (self.isActive) current.value = chapter.id; },
+    }));
+    onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()));
+});
+
+/* Avec ScrollSmoother, position: sticky est sans effet : la navigation est épinglée par GSAP */
+useSectionAnimation(root, (el) => {
+    if (!$ScrollSmoother.get()) return;
+    const nav = el.querySelector<HTMLElement>('.legal-nav');
+    const article = el.querySelector<HTMLElement>('.legal-article');
+    if (!nav || !article) return;
+
+    const mm = $gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+        $gsap.set(nav, { position: 'relative', top: 'auto' });
+        $ScrollTrigger.create({
+            trigger: nav,
+            pin: true,
+            pinSpacing: false,
+            start: () => `top ${headerOffset()}px`,
+            endTrigger: article,
+            end: () => `bottom ${headerOffset() + nav.offsetHeight}px`,
+            invalidateOnRefresh: true,
+        });
+    });
+    return () => mm.revert();
+});
 
 const isPlaceholder = (value: string) => value.startsWith('[');
 
@@ -56,7 +93,7 @@ function goTo(id: string) {
     current.value = id;
     router.replace({ hash: `#${id}` });
     const target = document.getElementById(id);
-    const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) + 24;
+    const offset = headerOffset();
     const smoother = $ScrollSmoother.get();
     if (smoother && target) smoother.scrollTo(target, true, `top ${offset}px`);
     else target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

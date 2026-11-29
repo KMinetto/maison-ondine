@@ -1,11 +1,11 @@
 <template>
-    <section class="visit" aria-labelledby="visit-title">
-        <div class="visit-head">
+    <section ref="root" class="visit" aria-labelledby="visit-title">
+        <div class="visit-head" data-animate>
             <h2 id="visit-title" class="visit-title">Venir à la maison</h2>
             <TextLink to="/contact">Toutes les informations de contact →</TextLink>
         </div>
         <div class="visit-cards">
-            <div class="visit-card">
+            <div class="visit-card" data-animate>
                 <h3 class="overline">Horaires</h3>
                 <dl class="visit-hours">
                     <div v-for="row in site.openingHours" :key="row.label" class="visit-hours-row">
@@ -14,7 +14,7 @@
                     </div>
                 </dl>
             </div>
-            <div class="visit-card">
+            <div class="visit-card" data-animate>
                 <h3 class="overline">Accès</h3>
                 <address class="visit-big">
                     {{ site.address.street }}<br>
@@ -25,7 +25,7 @@
                     {{ site.address.entrance }}
                 </p>
             </div>
-            <div class="visit-card">
+            <div class="visit-card" data-animate>
                 <h3 class="overline">Nous joindre</h3>
                 <a :href="site.phone.href" class="visit-big">{{ site.phone.label }}</a>
                 <p class="visit-text">
@@ -39,6 +39,9 @@
 
 <script setup lang="ts">
 import { site } from '~/data/site';
+
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
 </script>
 
 <style scoped>

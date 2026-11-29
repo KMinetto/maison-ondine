@@ -1,5 +1,5 @@
 <template>
-    <div ref="root" class="page">
+    <div class="page">
         <PageHeader
             :overline="prestationsPage.overline"
             :title="prestationsPage.title"
@@ -13,23 +13,25 @@
             <ChipFilter v-model="active" label="Filtrer les prestations" :options="filterOptions" @update:model-value="refresh" />
         </div>
 
-        <div class="categories">
+        <div ref="root" class="categories">
             <section
-                v-for="category in visibleCategories"
+                v-for="category in categories"
+                v-show="!active || active === category.id"
                 :key="category.id"
                 class="category"
                 :aria-labelledby="`categorie-${category.id}`"
             >
-                <div class="category-head">
+                <div class="category-head" data-animate>
                     <h2 :id="`categorie-${category.id}`" class="category-title">{{ category.title }}</h2>
                     <p class="category-note hide-mobile">{{ category.note }}</p>
                 </div>
                 <ul class="category-list">
-                    <ServiceRow v-for="prestation in category.items" :key="prestation.id" :prestation="prestation" />
+                    <ServiceRow v-for="prestation in category.items" :key="prestation.id" :prestation="prestation" data-animate />
                 </ul>
             </section>
 
             <HelpAside
+                data-animate
                 :title="prestationsPage.help.title"
                 :text="prestationsPage.help.text"
                 :text-short="prestationsPage.help.textShort"
@@ -53,9 +55,7 @@ const filterOptions: ChipOption[] = [
     ...categories.map((category) => ({ value: category.id, label: category.title })),
 ];
 
-const visibleCategories = computed(() =>
-    active.value ? categories.filter((category) => category.id === active.value) : categories,
-);
+useSectionAnimation(root);
 
 function refresh() {
     nextTick(() => $ScrollTrigger.refresh());

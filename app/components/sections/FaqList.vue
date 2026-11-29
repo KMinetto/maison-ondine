@@ -1,7 +1,7 @@
 <template>
-    <section class="faq" :aria-labelledby="titleId">
-        <h2 :id="titleId" class="faq-title">{{ title }}</h2>
-        <div class="faq-list">
+    <section ref="root" class="faq" :aria-labelledby="titleId">
+        <h2 :id="titleId" class="faq-title" data-animate>{{ title }}</h2>
+        <div class="faq-list" data-animate>
             <details v-for="(item, index) in items" :key="item.question" class="faq-item" :open="index === 0">
                 <summary class="faq-question">
                     {{ item.question }}
@@ -23,6 +23,9 @@ withDefaults(
 );
 
 const titleId = useId();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

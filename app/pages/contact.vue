@@ -1,11 +1,11 @@
 <template>
     <div class="page">
-        <div class="contact">
+        <div ref="root" class="contact">
             <div class="contact-intro">
-                <p class="overline">{{ contactPage.overline }}</p>
-                <h1 class="contact-title">{{ contactPage.title }}</h1>
-                <p class="contact-lead">{{ contactPage.intro }}</p>
-                <dl class="contact-list">
+                <p class="overline" data-animate>{{ contactPage.overline }}</p>
+                <h1 class="contact-title" data-animate>{{ contactPage.title }}</h1>
+                <p class="contact-lead" data-animate>{{ contactPage.intro }}</p>
+                <dl class="contact-list" data-animate>
                     <div class="contact-item">
                         <dt class="overline">Adresse</dt>
                         <dd>
@@ -34,7 +34,7 @@
                     </div>
                 </dl>
             </div>
-            <ContactForm />
+            <ContactForm data-animate />
         </div>
 
         <ClientOnly>
@@ -51,6 +51,9 @@
 <script setup lang="ts">
 import { contactPage, faq } from '~/data/contact';
 import { site } from '~/data/site';
+
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
 
 useSeoMeta({
     title: 'Contact',

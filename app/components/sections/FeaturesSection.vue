@@ -1,6 +1,6 @@
 <template>
     <section ref="root" class="features" aria-label="Nos engagements">
-        <div v-for="item in items" :key="item.number" class="feature">
+        <div v-for="item in items" :key="item.number" class="feature" data-animate>
             <span class="feature-number" aria-hidden="true">{{ item.number }}</span>
             <h2 class="feature-title">{{ item.title }}</h2>
             <p class="feature-text">{{ item.text }}</p>
@@ -14,6 +14,9 @@ import type { Feature } from '~/data/home';
 defineProps<{
     items: Feature[]
 }>();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

@@ -1,6 +1,6 @@
 <template>
-    <section class="info-band" :aria-labelledby="titleId">
-        <div class="info-band-text">
+    <section ref="root" class="info-band" :aria-labelledby="titleId">
+        <div class="info-band-text" data-animate>
             <h2 :id="titleId" class="info-band-title">{{ title }}</h2>
             <p class="info-band-body">{{ text }}</p>
         </div>
@@ -21,6 +21,9 @@ withDefaults(
 );
 
 const titleId = useId();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

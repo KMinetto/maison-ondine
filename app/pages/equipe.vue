@@ -3,8 +3,8 @@
         <PageHeader :overline="equipePage.overline" :title="equipePage.title">
             {{ equipePage.intro }}
         </PageHeader>
-        <ul class="team-grid" aria-label="Les membres de l'équipe">
-            <li v-for="member in team" :key="member.id">
+        <ul ref="root" class="team-grid" aria-label="Les membres de l'équipe">
+            <li v-for="member in team" :key="member.id" data-animate>
                 <TeamCard :member="member" />
             </li>
         </ul>
@@ -14,6 +14,9 @@
 
 <script setup lang="ts">
 import { equipePage, team } from '~/data/equipe';
+
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
 
 useSeoMeta({
     title: "L'équipe",

@@ -1,11 +1,11 @@
 <template>
-    <section class="method" :aria-labelledby="titleId">
-        <div class="method-head">
+    <section ref="root" class="method" :aria-labelledby="titleId">
+        <div class="method-head" data-animate>
             <p class="overline">{{ overline }}</p>
             <h2 :id="titleId" class="method-title">{{ title }}</h2>
         </div>
         <ol class="method-steps">
-            <li v-for="step in steps" :key="step.number" class="method-step">
+            <li v-for="step in steps" :key="step.number" class="method-step" data-animate>
                 <span class="method-number" aria-hidden="true">{{ step.number }}</span>
                 <h3 class="method-step-title">{{ step.title }}</h3>
                 <p class="method-text">{{ step.text }}</p>
@@ -22,6 +22,9 @@ defineProps<{
 }>();
 
 const titleId = useId();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

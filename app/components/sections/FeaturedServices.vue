@@ -1,21 +1,21 @@
 <template>
     <section ref="root" class="featured" aria-labelledby="featured-title">
         <div class="featured-head">
-            <div class="featured-titles">
+            <div class="featured-titles" data-animate>
                 <p class="overline featured-overline">Services phares</p>
                 <h2 id="featured-title" class="featured-title">Trois gestes de la maison</h2>
             </div>
-            <TextLink to="/prestations" class="hide-mobile">Toutes les prestations →</TextLink>
+            <TextLink to="/prestations" class="hide-mobile" data-animate>Toutes les prestations →</TextLink>
         </div>
 
         <!-- ≥ 640 px : cartes -->
         <div class="featured-cards hide-mobile">
-            <ServiceCard v-for="service in services" :key="service.id" v-bind="service" />
+            <ServiceCard v-for="service in services" :key="service.id" v-bind="service" data-animate />
         </div>
 
         <!-- < 640 px : liste compacte (maquette 07) -->
         <ul class="featured-list only-mobile">
-            <li v-for="service in services" :key="service.id">
+            <li v-for="service in services" :key="service.id" data-animate>
                 <NuxtLink :to="service.to" class="featured-row">
                     <ImagePlaceholder class="featured-thumb" :src="service.image" sizes="68px" />
                     <span class="featured-row-text">
@@ -26,7 +26,7 @@
                 </NuxtLink>
             </li>
         </ul>
-        <NuxtLink to="/prestations" class="featured-all only-mobile">Toutes les prestations</NuxtLink>
+        <NuxtLink to="/prestations" class="featured-all only-mobile" data-animate>Toutes les prestations</NuxtLink>
     </section>
 </template>
 
@@ -36,6 +36,9 @@ import type { FeaturedService } from '~/data/home';
 defineProps<{
     services: FeaturedService[]
 }>();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

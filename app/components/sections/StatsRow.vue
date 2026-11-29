@@ -1,7 +1,7 @@
 <template>
-    <section class="stats" aria-label="La maison en chiffres">
+    <section ref="root" class="stats" aria-label="La maison en chiffres">
         <dl class="stats-list">
-            <div v-for="stat in stats" :key="stat.value" class="stat">
+            <div v-for="stat in stats" :key="stat.value" class="stat" data-animate>
                 <dt class="stat-label">{{ stat.label }}</dt>
                 <dd class="stat-value">{{ stat.value }}</dd>
             </div>
@@ -13,6 +13,9 @@
 defineProps<{
     stats: { value: string, label: string }[]
 }>();
+const root = ref<HTMLElement | null>(null);
+useSectionAnimation(root);
+
 </script>
 
 <style scoped>

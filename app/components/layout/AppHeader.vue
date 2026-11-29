@@ -1,19 +1,19 @@
 <template>
-    <header class="header">
-        <NuxtLink to="/" class="header-brand" :aria-label="`${site.name} — accueil`">
+    <header ref="root" class="header">
+        <NuxtLink to="/" class="header-brand" data-animate :aria-label="`${site.name} — accueil`">
             <span class="brand-name">{{ site.brand }}</span>
             <span class="brand-tagline">{{ site.tagline }}</span>
         </NuxtLink>
 
         <nav class="header-nav" aria-label="Navigation principale">
             <ul>
-                <li v-for="link in mainNav" :key="link.to">
+                <li v-for="link in mainNav" :key="link.to" data-animate>
                     <NuxtLink :to="link.to" class="header-link">{{ link.label }}</NuxtLink>
                 </li>
             </ul>
         </nav>
 
-        <div class="header-actions">
+        <div class="header-actions" data-animate>
             <NuxtLink :to="accountLink.to" class="header-account">{{ accountLink.label }}</NuxtLink>
             <BaseButton :to="bookingLink.to" size="sm">{{ bookingLink.label }}</BaseButton>
         </div>
@@ -22,6 +22,7 @@
             ref="burger"
             type="button"
             class="header-burger"
+            data-animate
             aria-controls="menu-mobile"
             :aria-expanded="isOpen"
             aria-label="Ouvrir le menu"
@@ -37,9 +38,10 @@
 <script setup lang="ts">
 import { accountLink, bookingLink, mainNav, site } from '~/data/site';
 
-const { $ScrollSmoother } = useNuxtApp();
+const { $ScrollSmoother, $gsap } = useNuxtApp();
 const route = useRoute();
 
+const root = ref<HTMLElement | null>(null);
 const burger = ref<HTMLButtonElement | null>(null);
 const isOpen = ref(false);
 
@@ -56,6 +58,17 @@ function close(returnFocus = false) {
 }
 
 watch(() => route.fullPath, () => close());
+
+/* Entrée de l'en-tête au premier chargement */
+useSectionAnimation(root, (_el, { claim }) => {
+    $gsap.from(claim('[data-animate]'), {
+        autoAlpha: 0,
+        y: -16,
+        duration: .8,
+        ease: 'power3.out',
+        stagger: .08,
+    });
+});
 
 let desktop: MediaQueryList | undefined;
 const onBreakpoint = (event: MediaQueryListEvent) => {
