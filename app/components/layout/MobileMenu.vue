@@ -146,7 +146,7 @@ function onKeydown(event: KeyboardEvent) {
     padding: 20px 22px;
 }
 
-.menu-button {
+.menu-actions .menu-button {
     padding: 17px;
 }
 
