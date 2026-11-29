@@ -87,6 +87,7 @@ defineProps<{
 
     .page-header-intro {
         padding-bottom: 8px;
+        font-size: var(--fs-body);
     }
 
     .page-header--bordered {
@@ -97,6 +98,10 @@ defineProps<{
     .page-header--bordered .page-header-title {
         font-size: 64px;
         line-height: 1;
+    }
+
+    .page-header--bordered .page-header-intro {
+        font-size: var(--fs-input);
     }
 }
 </style>
