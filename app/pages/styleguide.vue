@@ -157,7 +157,7 @@
 </template>
 
 <script setup lang="ts">
-import { cards } from '~/data/home';
+import { featuredServices as cards } from '~/data/home';
 import { extraPalette, palette, slots, subjects } from '~/data/styleguide';
 
 useSeoMeta({

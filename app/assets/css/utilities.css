@@ -36,3 +36,16 @@
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/* Variantes de contenu selon la maquette mobile (< 640 px) */
+@media (max-width: 639px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 640px) {
+    .only-mobile {
+        display: none !important;
+    }
+}

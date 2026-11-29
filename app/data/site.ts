@@ -13,8 +13,16 @@ export const site = {
         city: 'Paris',
         district: 'Paris 3ᵉ',
         metro: 'Métro Filles du Calvaire (ligne 8)',
+        entrance: 'Entrée par la cour, porte de gauche.',
     },
+    openingHours: [
+        { label: 'Mardi — samedi', value: '9h — 19h' },
+        { label: 'Dimanche, lundi', value: 'fermé' },
+        { label: 'Dernier rendez-vous', value: '18h15' },
+    ],
+    responseTime: 'Réponse sous 24 h ouvrées.',
     hours: 'Mar — Sam · 9h — 19h',
+    phoneHours: 'mar — sam, 9h — 19h',
     phone: { label: '01 84 22 09 17', href: 'tel:+33184220917' },
     email: 'bonjour@maison-ondine.fr',
     instagram: { label: 'Instagram', handle: '@maison.ondine', url: 'https://www.instagram.com/' },
@@ -57,8 +65,8 @@ export const footerNav: { title: string, links: NavLink[] }[] = [
 
 export const legalNav: NavLink[] = [
     { label: 'Mentions légales', to: '/mentions-legales' },
-    { label: 'CGV', to: '/cgv' },
-    { label: 'Confidentialité', to: '/confidentialite' },
-    { label: 'Cookies', to: '/cookies' },
-    { label: 'Accessibilité', to: '/accessibilite' },
+    { label: 'CGV', to: '/mentions-legales#cgv' },
+    { label: 'Confidentialité', to: '/mentions-legales#confidentialite' },
+    { label: 'Cookies', to: '/mentions-legales#cookies' },
+    { label: 'Accessibilité', to: '/mentions-legales#accessibilite' },
 ];

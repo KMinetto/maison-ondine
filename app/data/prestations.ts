@@ -51,7 +51,7 @@ export const categories: PrestationCategory[] = [
     },
     {
         id: 'couleur',
-        title: 'Couleur & Balayage',
+        title: 'Couleur & balayage',
         note: 'tarifs selon la longueur, devis confirmé en salon',
         items: [
             {
@@ -69,8 +69,8 @@ export const categories: PrestationCategory[] = [
                 price: 110
             },
             {
-                id: 'retouches-racines',
-                name: 'Retouche Racine',
+                id: 'retouche-racines',
+                name: 'Retouche racines',
                 detail: 'Couleur d\'entretien, patine incluse',
                 duration: 90,
                 price: 70
@@ -98,7 +98,7 @@ export const categories: PrestationCategory[] = [
             },
             {
                 id: 'soin-reconstructeur',
-                name: 'Soin Reconstructeur',
+                name: 'Soin reconstructeur',
                 detail: 'Fibre abîmée ou décolorée',
                 duration: 45,
                 price: 48
@@ -106,7 +106,7 @@ export const categories: PrestationCategory[] = [
             {
                 id: 'chignon-occasion',
                 name: 'Chignon d\'occasion',
-                detail: 'Mariage, cérémonie — essai à 60€',
+                detail: 'Mariage, cérémonie — essai à 60 €',
                 duration: 60,
                 price: 95
             },
@@ -119,4 +119,26 @@ export const categories: PrestationCategory[] = [
             },
         ]
     }
-]
+];
+
+export const allPrestations: Prestation[] = categories.flatMap((category) => category.items);
+
+export function getPrestation(id: string): Prestation {
+    const prestation = allPrestations.find((item) => item.id === id);
+    if (!prestation) throw new Error(`Prestation inconnue : ${id}`);
+    return prestation;
+}
+
+export const prestationsPage = {
+    overline: 'Carte des prestations',
+    title: 'Nos gestes',
+    intro: 'Les durées indiquées incluent le diagnostic et le shampooing rituel. Les tarifs couleur varient selon la longueur — le devis est confirmé en salon avant le geste.',
+    introShort: 'Durées avec diagnostic et shampooing rituel. Devis couleur confirmé en salon.',
+    help: {
+        title: 'Vous hésitez sur le geste ?',
+        text: 'Le diagnostic du cuir chevelu est offert, sans engagement — 20 minutes en salon.',
+        textShort: 'Diagnostic du cuir chevelu offert, 20 minutes en salon.',
+        cta: 'Réserver un diagnostic',
+        prestation: 'diagnostic-cuir-chevelu',
+    },
+};

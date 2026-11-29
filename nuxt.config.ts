@@ -47,6 +47,20 @@ export default defineNuxtConfig({
     quality: 80
   },
   routeRules: {
-    '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } }
+    '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+    // Pages publiques prérendues (SSG) ; compte et admin resteront en SSR/CSR
+    '/': { prerender: true },
+    '/prestations': { prerender: true },
+    '/salon': { prerender: true },
+    '/equipe': { prerender: true },
+    '/contact': { prerender: true },
+    '/cartes-cadeaux': { prerender: true },
+    '/mentions-legales': { prerender: true },
+  },
+  nitro: {
+    prerender: {
+      // Le tunnel (/reservation) et l'espace client (/connexion) arrivent aux lots 3 et 5
+      crawlLinks: false,
+    },
   }
 });
