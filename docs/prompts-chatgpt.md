@@ -30,6 +30,43 @@ Réponds juste « Compris » ; je t'envoie les demandes une par une.
 
 ---
 
+## Accueil (`/`)
+
+À faire dans la **même conversation** que le reste de la série, pour que la salle, les fauteuils et les visages de l'équipe correspondent. Dépose les PNG aux chemins indiqués (même nom, extension `.png`) : je les convertis et je remplace les anciennes images.
+
+### A · Photo d'ouverture — `hero/salon.png`
+Format à demander : **portrait 2:3** → recadrer en 3:4 (1200 × 1600)
+> Sur mobile, la même image est affichée en bandeau paysage (≈ 4:3) : le sujet principal doit rester au **centre** de l'image.
+```
+Photo portrait (format vertical 2:3). L'intérieur du salon vu dans sa hauteur : la rangée de fauteuils de coiffure en cuir sable devant les grandes fenêtres à petits carreaux et les miroirs ronds sans cadre, suspensions en verre opalin, sol en carreaux de ciment ivoire et bleu-vert, plantes vertes. Une seule coiffeuse au travail au second plan, de dos. Le cœur de la scène (fauteuils et miroirs) doit être au centre de l'image, avec du plafond en haut et du sol en bas pour permettre un recadrage horizontal.
+```
+
+### B · L'équipe réunie — `team/team.png`
+Format à demander : **portrait 2:3** → recadrer en 4:5 (1200 × 1500)
+```
+Photo portrait (format vertical 2:3). Les six membres de l'équipe réunis dans la salle de coupe, debout ou appuyés contre les fauteuils, de façon naturelle et détendue, comme une photo de reportage : Léa (femme d'environ 45 ans, cheveux mi-longs balayés miel, tablier en lin écru), Nour (environ 30 ans, cheveux bruns bouclés en chignon bas, pull sable), Basile (environ 35 ans, barbe courte, chemise en lin bleu-vert profond), Inès (environ 28 ans, cheveux noirs courts et lisses, tablier sable), Anouk (environ 50 ans, carré gris argenté, gilet écru) et Malo (environ 24 ans, cheveux châtains ondulés, tee-shirt écru et tablier). Ils échangent entre eux, regards hors champ, sourires discrets. Mêmes personnes, mêmes tenues et même lumière que les portraits individuels.
+```
+
+### C · Carte « Balayage Lumière » — `cards/balayage.png`
+Format à demander : **paysage 3:2** → recadrer en 4:3 (1200 × 900)
+```
+Photo paysage (format horizontal 3:2). Léa, la coloriste aux cheveux balayés miel et au tablier en lin écru, réalise un balayage main levée sur une cliente assise de dos : elle applique au pinceau une décoloration sur des mèches longues châtain clair, sans papier aluminium, un bol en céramique dans l'autre main. Vue de trois-quarts arrière, devant une grande fenêtre. Gestes précis, ambiance calme.
+```
+
+### D · Carte « Rituel Ondine » — `cards/soin.png`
+Format à demander : **paysage 3:2** → recadrer en 4:3 (1200 × 900)
+```
+Photo paysage (format horizontal 3:2). Au bac à shampooing en céramique blanche du bain de vapeur, une cliente allongée les yeux fermés, une légère vapeur qui s'élève ; Anouk (carré gris argenté, gilet écru) lui masse le cuir chevelu, une serviette bleu-vert profond posée sur l'épaule de la cliente. Cadrage serré sur les mains et le visage apaisé, lumière douce de la fenêtre côté cour.
+```
+
+### E · Carte « Coupe Ondine » — `cards/coupe.png`
+Format à demander : **paysage 3:2** → recadrer en 4:3 (1200 × 900)
+```
+Photo paysage (format horizontal 3:2). Nour (cheveux bruns bouclés en chignon bas, pull sable) coupe aux ciseaux les cheveux mi-longs d'une cliente assise dans un fauteuil en cuir sable, peigne dans l'autre main, devant un miroir rond. Cadrage à hauteur des mains, de trois-quarts, cliente de dos ou de profil. Mèches qui tombent, lumière douce de fenêtre.
+```
+
+---
+
 ## Le salon (`/salon`)
 
 ### 1 · Façade et cour — `salon/facade.webp`
