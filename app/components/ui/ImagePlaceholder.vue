@@ -7,6 +7,7 @@
             :sizes="sizes"
             :loading="loading"
             class="media-img"
+            :style="focus ? { objectPosition: focus } : undefined"
         />
         <span v-else-if="label" class="media-label" aria-hidden="true">{{ label }}</span>
     </div>
@@ -27,6 +28,8 @@ withDefaults(
         ratio?: string
         sizes?: string
         loading?: 'lazy' | 'eager'
+        /** Point de cadrage CSS (object-position), ex. « center 20% » pour un portrait */
+        focus?: string
     }>(),
     { alt: '', sizes: '100vw', loading: 'lazy' },
 );

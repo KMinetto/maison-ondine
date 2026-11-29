@@ -6,6 +6,7 @@
             :alt="`Portrait de ${member.fullName ?? member.name}`"
             :label="`portrait ${member.name} — 4:5`"
             sizes="100vw md:50vw lg:33vw"
+            focus="center 15%"
         />
         <div class="team-content">
             <p class="team-role">
