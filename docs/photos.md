@@ -2,6 +2,8 @@
 
 Chaque emplacement hachuré des maquettes, avec le fichier attendu. Dépose les images dans `public/images/` au chemin indiqué : le composant `ImagePlaceholder` les affichera à la place des hachures dès que le chemin est renseigné dans `data/*.ts`.
 
+Prompts prêts pour ChatGPT : [prompts-chatgpt.md](prompts-chatgpt.md).
+
 Format : **WebP**, qualité ~80, en **double résolution** (dimensions ci-dessous). Nuxt Image produit ensuite les tailles réduites.
 
 ## Direction artistique commune
