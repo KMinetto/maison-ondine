@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :id="id" :label="label" :optional="optional" :hint="hint" :error="error">
+    <FieldShell v-bind="rootAttrs" :id="id" :label="label" :optional="optional" :hint="hint" :error="error">
         <textarea
             v-if="multiline"
             :id="id"
@@ -11,7 +11,7 @@
             :required="required"
             :aria-invalid="error ? 'true' : undefined"
             :aria-describedby="describedBy"
-            v-bind="$attrs"
+            v-bind="controlAttrs"
         />
         <input
             v-else
@@ -26,7 +26,7 @@
             :required="required"
             :aria-invalid="error ? 'true' : undefined"
             :aria-describedby="describedBy"
-            v-bind="$attrs"
+            v-bind="controlAttrs"
         >
     </FieldShell>
 </template>
@@ -55,6 +55,14 @@ const props = withDefaults(
 const model = defineModel<string>({ default: '' });
 
 const id = useId();
+
+/* class et style vont sur l'enveloppe, les autres attributs sur le contrôle */
+const attrs = useAttrs();
+const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }));
+const controlAttrs = computed(() => {
+    const { class: _class, style: _style, ...rest } = attrs;
+    return rest;
+});
 const describedBy = computed(() => {
     if (props.error) return `${id}-error`;
     if (props.hint) return `${id}-hint`;

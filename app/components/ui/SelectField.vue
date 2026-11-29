@@ -1,5 +1,5 @@
 <template>
-    <FieldShell :id="id" :label="label" :optional="optional" :hint="hint" :error="error">
+    <FieldShell v-bind="rootAttrs" :id="id" :label="label" :optional="optional" :hint="hint" :error="error">
         <span class="select">
             <select
                 :id="id"
@@ -9,7 +9,7 @@
                 :required="required"
                 :aria-invalid="error ? 'true' : undefined"
                 :aria-describedby="describedBy"
-                v-bind="$attrs"
+                v-bind="controlAttrs"
             >
                 <option v-if="placeholder" value="" disabled>{{ placeholder }}</option>
                 <option v-for="option in options" :key="option.value" :value="option.value">
@@ -43,6 +43,14 @@ const props = defineProps<{
 const model = defineModel<string>({ default: '' });
 
 const id = useId();
+
+/* class et style vont sur l'enveloppe, les autres attributs sur le contrôle */
+const attrs = useAttrs();
+const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }));
+const controlAttrs = computed(() => {
+    const { class: _class, style: _style, ...rest } = attrs;
+    return rest;
+});
 const describedBy = computed(() => {
     if (props.error) return `${id}-error`;
     if (props.hint) return `${id}-hint`;
