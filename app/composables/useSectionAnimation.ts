@@ -4,7 +4,7 @@ import { SplitText } from "gsap/SplitText";
 type SplitType = 'words' | 'chars' | 'words, chars';
 export type Split = (selector: string, type: SplitType) => SplitText;
 
-const isHeading = (el: Element) => /$H[1-6]$/.test(el.tagName);
+const isHeading = (el: Element) => /^H[1-6]$/.test(el.tagName);
 
 export function useSectionAnimation(
     root: Ref<HTMLElement | null>,
@@ -28,10 +28,10 @@ export function useSectionAnimation(
             const split: Split = (selector, type) => {
                 const targets = Array.from(el.querySelectorAll<HTMLElement>(selector));
 
-                if (targets.every(isHeading)) return new SplitText(targets, { type });
+                // Titres : SplitText pose un aria-label sur le titre et masque les fragments.
+                if (targets.every(isHeading)) return SplitText.create(targets, { type, aria: 'auto' });
 
-                SplitText.create(targets, { type });
-
+                // Autres textes : aria-label n'est pas lu partout, on garde une copie lisible.
                 for(const target of targets) {
                     const copy = document.createElement('span');
                     copy.className = 'sr-only';
@@ -40,7 +40,7 @@ export function useSectionAnimation(
                     copies.push(copy);
                 }
 
-                return new SplitText(targets, { type, aria: 'hidden' });
+                return SplitText.create(targets, { type, aria: 'hidden' });
             };
 
             const cleanup = animate(el, split);
@@ -50,7 +50,7 @@ export function useSectionAnimation(
                 copies.forEach((copy) => copy.remove());
             }
         })
-        mm.add('(prefers-reduced-motion: reduce', () => {
+        mm.add('(prefers-reduced-motion: reduce)', () => {
             $gsap.set(el.querySelectorAll('[data-animate]'), {
                 autoAlpha: 1
             });
