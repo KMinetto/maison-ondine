@@ -14,12 +14,12 @@
                 avant la coupe. Couleurs végétales, balayages main levée, rituels de soin.
             </p>
             <div class="hero-links">
-                <Button to="/reservation" size="lg">
+                <BaseButton to="/reservation">
                     Prendre rendez-vous
-                </Button>
-                <Button to="/prestations" variant="outline" size="lg">
+                </BaseButton>
+                <BaseButton to="/prestations" variant="outline">
                     Voir les prestations
-                </Button>
+                </BaseButton>
             </div>
             <hr>
             <div class="availability">

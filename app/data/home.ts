@@ -4,15 +4,16 @@ export interface Feature {
     text: string
 };
 
-export interface ServiceCardImageData {
-    id: number,
+export interface FeaturedService {
+    id: string,
     to: string,
-    src: string,
+    image: string,
     alt: string,
-    service: string,
-    title: string,
-    text: string,
-    time: string,
+    category: string,
+    name: string,
+    description: string,
+    /** minutes */
+    duration: number,
     price: number
 };
 
@@ -22,38 +23,38 @@ export const features: Feature[] = [
     { number: "III", title: "Couleurs végétales", text: "Henné, indigo et plantes tinctoriales, formulés en atelier chaque semaine." }
 ];
 
-export const cards: ServiceCardImageData[] = [
+export const cards: FeaturedService[] = [
     {
-        id: 1,
+        id: "balayage-lumiere",
         to: "/prestations#balayage-lumiere",
-        src: "/images/cards/balayage.webp",
+        image: "/images/cards/balayage.webp",
         alt: "Image d'une mise en place d'une couleur",
-        service: "Couleur",
-        title: "Balayage Lumière",
-        text: "Éclaircissement main levée et patine composée devant vous.",
-        time: "3 h",
+        category: "Couleur",
+        name: "Balayage Lumière",
+        description: "Éclaircissement main levée et patine composée devant vous.",
+        duration: 180,
         price: 180
     },
     {
-        id: 2,
+        id: "rituel-ondine",
         to: "/prestations#rituel-ondine",
-        src: "/images/cards/soin.webp",
+        image: "/images/cards/soin.webp",
         alt: "Image d'un soin",
-        service: "Soin",
-        title: "Rituel Ondine",
-        text: "Vapeur, masque botanique et massage crânien de quinze minutes.",
-        time: "1 h",
+        category: "Soin",
+        name: "Rituel Ondine",
+        description: "Vapeur, masque botanique et massage crânien de quinze minutes.",
+        duration: 60,
         price: 65
     },
     {
-        id: 3,
+        id: "coupe-ondine",
         to: "/prestations#coupe-ondine",
-        src: "/images/cards/coupe.webp",
+        image: "/images/cards/coupe.webp",
         alt: "Image d'une coupe de cheveux",
-        service: "Coupe",
-        title: "Coupe Ondine",
-        text: "Diagnostic, shampooing rituel, coupe aux ciseaux et coiffage.",
-        time: "1 h 15",
-        price: 180
+        category: "Coupe",
+        name: "Coupe Ondine",
+        description: "Diagnostic, shampooing rituel, coupe aux ciseaux et coiffage.",
+        duration: 75,
+        price: 75
     }
-]
+];

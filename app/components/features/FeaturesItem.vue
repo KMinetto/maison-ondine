@@ -28,7 +28,7 @@ defineProps<{
 
 .feature-number {
     font-size: 22px;
-    font-weight: var(--fw-light);
+    font-weight: var(--fw-regular);
     color: var(--color-accent);
 }
 

@@ -1,0 +1,115 @@
+/*
+ * Maison Ondine — jetons de design
+ * Source : CLAUDE.md (charte) et design/*.dc.html (valeurs relevées dans les maquettes).
+ * Ce fichier ne contient que des variables.
+ *
+ * Points de rupture (mobile-first, à utiliser en min-width) :
+ *   sm 640px · md 1024px · lg 1440px
+ */
+:root {
+    /* ── Charte ─────────────────────────────────────────── */
+    --ivoire: #fbf7f1;          /* fond principal */
+    --sable: #f4ede3;           /* sections, panneaux */
+    --lin: #e2d9cc;             /* filets, bordures */
+    --encre: #241f1b;           /* texte, footer, admin */
+    --gres: #6b6054;            /* texte secondaire (AA sur Ivoire) */
+    --gres-deco: #8c8074;       /* décor uniquement, ≥ 24 px ou non textuel */
+    --ondine: #1d5b63;          /* accent, actions */
+    --ondine-fonce: #12414a;    /* survol */
+    --ondine-clair: #eaf1f0;    /* états sélectionnés */
+    --terre-cuite: #9a3b2e;     /* erreur, action destructive */
+
+    /* ── Nuances relevées dans les maquettes ───────────── */
+    --papier: #fffdf9;          /* cartes, champs, texte des boutons */
+    --encre-douce: #4a4238;     /* texte courant secondaire */
+    --lin-clair: #e7dfd3;       /* filet d'en-tête, séparateurs internes */
+    --lin-fonce: #d3c8b9;       /* bordure des puces de filtre */
+    --desactive: #c4baad;       /* créneaux pris, soulignés de lien */
+
+    /* Footer et blocs sur fond Encre */
+    --footer-text: #cfc5b7;
+    --footer-muted: #a99e91;
+    --footer-rule: #3b342d;
+
+    /* États (badges, alertes) */
+    --ocre: #6b4a2a;            /* en attente, à relancer */
+    --ocre-clair: #f1e7da;
+    --prune: #5a3b4b;           /* annulé, nouvelle */
+    --prune-clair: #efe4e8;
+    --terre-cuite-fonce: #6e2a20; /* texte d'alerte */
+    --terre-cuite-clair: #f6e6e1; /* fond d'alerte */
+    --succes: #3f5a3a;
+
+    /* Emplacements d'image (hachures) */
+    --hachure-a: #e7dfd3;
+    --hachure-b: #efe8de;
+
+    /* ── Alias sémantiques ─────────────────────────────── */
+    --color-bg: var(--ivoire);
+    --color-surface: var(--sable);
+    --color-paper: var(--papier);
+    --color-border: var(--lin);
+    --color-text: var(--encre);
+    --color-text-soft: var(--encre-douce);
+    --color-text-muted: var(--gres);
+    --color-accent: var(--ondine);
+    --color-accent-hover: var(--ondine-fonce);
+    --color-selected: var(--ondine-clair);
+    --color-danger: var(--terre-cuite);
+
+    /* ── Typographie ───────────────────────────────────── */
+    --font-display: 'Cormorant Garamond', Georgia, serif; /* titres, chiffres, citations */
+    --font-text: 'Jost', system-ui, sans-serif;           /* corps, interface */
+    --font-mono: ui-monospace, monospace;                 /* légendes d'emplacement */
+    --fw-regular: 400;
+    --fw-medium: 500;
+
+    --fs-micro: 10px;
+    --fs-label: 11px;
+    --fs-small: 12px;
+    --fs-ui: 13px;
+    --fs-body-s: 14px;
+    --fs-input: 15px;
+    --fs-body: 16px;
+
+    --tracking-logo: .26em;
+    --tracking-overline: .24em;  /* sur-titres de section */
+    --tracking-label: .22em;     /* catégories, libellés */
+    --tracking-field: .16em;     /* libellés de champ */
+    --tracking-button: .1em;
+    --tracking-nav: .08em;
+    --tracking-link: .06em;
+
+    /* ── Formes ────────────────────────────────────────── */
+    --radius-button: 3px;
+    --radius-card: 4px;
+    --radius-pill: 999px;
+
+    --line-width: 1px;
+    --line: var(--line-width) solid var(--lin);
+    --line-soft: var(--line-width) solid var(--lin-clair);
+
+    /* ── Mouvement ─────────────────────────────────────── */
+    --ease: cubic-bezier(.2, .7, .3, 1);
+    --duration: 350ms;
+    --transition: var(--duration) var(--ease);
+
+    /* Survol : bordure accent, translation 2–4 px, ombre douce. Jamais d'ombre au repos. */
+    --lift-sm: -2px;
+    --lift-md: -3px;
+    --lift-lg: -4px;
+    --shadow-hover: 0 14px 34px rgb(36 31 27 / .08);
+    --shadow-hover-lg: 0 18px 40px rgb(36 31 27 / .09);
+    --shadow-hover-dark: 0 14px 30px rgb(0 0 0 / .18);
+
+    /* ── Mise en page ──────────────────────────────────── */
+    --focus-ring: 2px solid var(--ondine);
+    --header-h: 52px;
+    --gutter: clamp(20px, 3.9vw, 56px);
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --header-h: 84px;
+    }
+}
