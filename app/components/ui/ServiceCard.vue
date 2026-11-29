@@ -6,6 +6,7 @@
             :alt="alt"
             :label="imageLabel"
             sizes="100vw md:33vw"
+            focus="center 25%"
         />
         <div class="card-content">
             <span v-if="category && variant === 'featured'" class="card-category">{{ category }}</span>

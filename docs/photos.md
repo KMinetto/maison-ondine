@@ -21,9 +21,9 @@ Préfixe de prompt suggéré :
 
 | Fichier | Format | Taille | Sujet |
 |---|---|---|---|
-| `hero/salon.webp` | 3:4 vertical | 1200 × 1600 | À régénérer (prompt A) — intérieur du salon, miroirs ronds, suspensions |
-| `team/team.webp` | 4:5 | 1200 × 1500 | À régénérer (prompt B) — les six membres réunis |
-| `cards/balayage.webp` · `soin.webp` · `coupe.webp` | 4:3 | 1200 × 900 | À régénérer (prompts C à E) — balayage, rituel, coupe |
+| `hero/salon.webp` | 3:4 vertical | 1200 × 1600 | ✅ intérieur du salon, miroirs ronds, suspensions |
+| `team/team.webp` | 4:5 | 1200 × 1500 | ✅ les six membres réunis |
+| `cards/balayage.webp` · `soin.webp` · `coupe.webp` | 4:3 | 1200 × 900 | ✅ balayage, rituel, coupe |
 
 ## Le salon (`/salon`)
 
