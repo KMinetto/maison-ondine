@@ -22,6 +22,7 @@ export const site = {
     ],
     responseTime: 'Réponse sous 24 h ouvrées.',
     hours: 'Mar — Sam · 9h — 19h',
+    phoneHours: 'mar — sam, 9h — 19h',
     phone: { label: '01 84 22 09 17', href: 'tel:+33184220917' },
     email: 'bonjour@maison-ondine.fr',
     instagram: { label: 'Instagram', handle: '@maison.ondine', url: 'https://www.instagram.com/' },
