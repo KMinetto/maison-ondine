@@ -65,8 +65,8 @@ export const footerNav: { title: string, links: NavLink[] }[] = [
 
 export const legalNav: NavLink[] = [
     { label: 'Mentions légales', to: '/mentions-legales' },
-    { label: 'CGV', to: '/cgv' },
-    { label: 'Confidentialité', to: '/confidentialite' },
-    { label: 'Cookies', to: '/cookies' },
-    { label: 'Accessibilité', to: '/accessibilite' },
+    { label: 'CGV', to: '/mentions-legales#cgv' },
+    { label: 'Confidentialité', to: '/mentions-legales#confidentialite' },
+    { label: 'Cookies', to: '/mentions-legales#cookies' },
+    { label: 'Accessibilité', to: '/mentions-legales#accessibilite' },
 ];

@@ -11,6 +11,9 @@
                 <AppFooter />
             </div>
         </div>
+        <ClientOnly>
+            <CookieBanner />
+        </ClientOnly>
     </div>
 </template>
 
