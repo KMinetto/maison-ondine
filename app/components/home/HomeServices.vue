@@ -6,7 +6,7 @@
         <div class="services-title">
             <h2 data-animate>Trois gestes de la maison</h2>
             <NuxtLink
-                to=".prestations"
+                to="/prestations"
                 class="services-link"
                 data-animate
             >Toutes les prestations →</NuxtLink>
@@ -23,7 +23,6 @@
 </template>
 
 <script setup lang="ts">
-import ServiceCard from '~/components/card/ServiceCard.vue';
 import { cards } from '~/data/home';
 
 const { $gsap } = useNuxtApp();
@@ -64,7 +63,7 @@ useSectionAnimation(root, (el, split) => {
                 clearProps: 'transform',
                 onComplete: () => { card.style.transition = '' },
             }).from(
-                inner('img, .card-services, .card-title, .card-text, hr, .card-time, .card-price'),
+                inner('.card-media, .card-category, .card-title, .card-text, .card-meta'),
                 { autoAlpha: 0, y: 14, duration: 0.5, stagger: 0.12 }, '<0.25'
             )
         ;

@@ -4,9 +4,9 @@
             <h2 class="help-title">Vous hésitez sur le geste ?</h2>
             <p>Le diagnostic du cuir chevelu est offert, sans engagement — 20 minutes en salon.</p>
         </div>
-        <Button to="/reservation?prestation=diagnostic-cuir-chevelu" variant="outline">
+        <BaseButton to="/reservation?prestation=diagnostic-cuir-chevelu" variant="outline">
             Réserver un diagnostic
-        </Button>
+        </BaseButton>
     </aside>
 </template>
 
