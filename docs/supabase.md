@@ -48,6 +48,29 @@ Un projet gratuit sans activité pendant une semaine est mis en pause. La tâche
 appelle `/api/cron/keep-alive` chaque jour à 6 h UTC pour l'éviter. Si le projet est malgré tout en pause,
 le relancer depuis le tableau de bord Supabase (*Restore project*).
 
+## 5. Authentification (lot 5)
+
+Dans le tableau de bord Supabase, **Authentication** :
+
+1. **URL Configuration**
+   - *Site URL* : l'adresse de production (ex. `https://maison-ondine.vercel.app`).
+   - *Redirect URLs* : ajouter `http://localhost:3000/**` et l'adresse des préversions Vercel (ex. `https://maison-ondine-*.vercel.app/**`).
+2. **Providers → Email** : laisser *Confirm email* activé ; longueur minimale du mot de passe : 12.
+3. **Emails → Templates** : traduire les gabarits (confirmation, lien magique, réinitialisation, changement d'adresse) en français. L'envoi intégré de Supabase est limité à quelques e-mails par heure ; Brevo prendra le relais au lot 6.
+
+Les liens reçus reviennent sur `/connexion/retour` (connexion, confirmation) ou `/mot-de-passe?etape=nouveau` (réinitialisation).
+
+### Donner l'accès à l'administration
+
+Créer son compte sur `/connexion?mode=inscription`, confirmer l'adresse, puis dans le **SQL Editor** :
+
+```sql
+insert into public.staff_accounts (user_id, staff_id, role)
+select id, 'lea', 'owner' from auth.users where email = 'mon-adresse@exemple.fr';
+```
+
+`role` vaut `owner` (tout) ou `staff` (planning et réservations). `staff_id` relie le compte à un membre de l'équipe (facultatif).
+
 ## Architecture
 
 - Le navigateur ne lit ni n'écrit jamais les rendez-vous ou les clients directement : tout passe par

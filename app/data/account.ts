@@ -1,0 +1,196 @@
+/*
+ * Textes de la connexion et de l'espace client (maquettes Connexion, Mes-informations,
+ * Mes-preferences, section 05 de Accueil-et-systeme, Mobile-2).
+ */
+
+export const authQuote = '« Le geste juste, dans une maison calme. »';
+export const authPhotoLabel = 'photo salon — vertical';
+
+export const accountNav = [
+    { label: 'Mes rendez-vous', short: 'Rendez-vous', to: '/compte' },
+    { label: 'Mes informations', short: 'Informations', to: '/compte/informations' },
+    { label: 'Mes préférences', short: 'Préférences', to: '/compte/preferences' },
+];
+
+export const authTexts = {
+    backToSite: '← Retour au site',
+    tabs: { login: 'Connexion', signup: 'Créer un compte' },
+    login: {
+        title: (name?: string) => (name ? `Bon retour, ${name}` : 'Bon retour'),
+        text: 'Retrouvez vos rendez-vous, votre fiche et votre carte cadeau.',
+        remember: 'Rester connecté',
+        forgot: 'Mot de passe oublié ?',
+        submit: 'Se connecter',
+        or: 'ou',
+        magic: 'Recevoir un lien de connexion par e-mail',
+        magicNote: 'Vous avez réservé sans compte ? Le lien de connexion retrouve vos rendez-vous à partir de votre e-mail.',
+    },
+    signup: {
+        title: 'Créer votre espace',
+        text: 'Suivez vos rendez-vous, reprenez un geste en un clic, gérez vos rappels.',
+        termsBefore: "J'ai lu les ",
+        termsLink: 'conditions de réservation',
+        termsAfter: ' et la politique de confidentialité.',
+        sms: 'Recevoir un rappel par SMS la veille de mes rendez-vous.',
+        submit: 'Créer mon compte',
+    },
+    fields: {
+        firstName: 'Prénom',
+        lastName: 'Nom',
+        email: 'E-mail',
+        phone: 'Téléphone',
+        password: 'Mot de passe',
+        passwordHint: '12 caractères minimum',
+        newPassword: 'Nouveau mot de passe',
+        confirm: 'Confirmation',
+        current: 'Mot de passe actuel',
+    },
+    sent: {
+        title: 'Vérifiez votre boîte mail',
+        magic: (email: string) => ({ before: 'Si un compte existe pour ', email, after: ", un lien de connexion vient d'être envoyé. Il est valable une heure." }),
+        reset: (email: string) => ({ before: 'Si un compte existe pour ', email, after: ", un lien de réinitialisation vient d'être envoyé. Il est valable une heure." }),
+        signup: (email: string) => ({ before: 'Un lien de confirmation vient de partir à ', email, after: '. Ouvrez-le pour activer votre espace.' }),
+        back: 'Retour à la connexion',
+        resend: 'Renvoyer le lien',
+        resent: 'Lien renvoyé.',
+        help: 'Rien reçu ? Vérifiez vos courriers indésirables, ou appelez-nous au 01 84 22 09 17.',
+    },
+    forgot: {
+        title: 'Mot de passe oublié',
+        text: 'Indiquez votre e-mail : nous vous envoyons un lien pour choisir un nouveau mot de passe.',
+        submit: 'Recevoir le lien',
+    },
+    reset: {
+        title: 'Nouveau mot de passe',
+        text: 'Choisissez un mot de passe de 12 caractères minimum.',
+        submit: 'Enregistrer le mot de passe',
+        expired: 'Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.',
+    },
+    callback: {
+        title: 'Connexion en cours…',
+        failed: "Ce lien n'est plus valable. Demandez-en un nouveau depuis la page de connexion.",
+    },
+    errors: {
+        firstName: 'Indiquez votre prénom.',
+        email: 'Indiquez une adresse e-mail valide.',
+        phone: 'Indiquez un numéro à 10 chiffres.',
+        password: 'Le mot de passe doit faire 12 caractères minimum.',
+        confirm: 'Les deux mots de passe ne correspondent pas.',
+        terms: 'Merci de confirmer avoir lu les conditions.',
+        credentials: 'E-mail ou mot de passe incorrect.',
+        notConfirmed: "Votre adresse n'est pas encore confirmée : ouvrez le lien reçu par e-mail.",
+        exists: 'Un compte existe déjà avec cette adresse. Connectez-vous, ou recevez un lien de connexion.',
+        rateLimit: "Trop de demandes en peu de temps. Patientez quelques minutes avant de réessayer.",
+        weak: 'Ce mot de passe est trop courant. Choisissez-en un autre.',
+        generic: 'Une erreur est survenue. Réessayez dans un instant.',
+    },
+};
+
+export const accountTexts = {
+    overline: 'Espace client',
+    logout: 'Déconnexion',
+    admin: 'Administration',
+    hello: (name: string) => (name ? `Bonjour ${name}` : 'Bonjour'),
+    next: {
+        overline: 'Prochain rendez-vous',
+        paid: 'réglé en salon',
+        move: 'Déplacer',
+        calendar: 'Ajouter au calendrier',
+        calendarShort: 'Calendrier',
+        cancel: 'Annuler',
+        locked: (hours: number) => `Moins de ${hours} h avant : appelez le salon pour tout changement.`,
+        others: 'Également prévus',
+    },
+    empty: {
+        title: 'Aucun rendez-vous prévu',
+        text: 'Choisissez une prestation et un créneau en quelques instants.',
+        cta: 'Prendre rendez-vous',
+    },
+    history: {
+        title: 'Historique',
+        count: (count: number, since: string | null) => `${count} rendez-vous${since ? ` depuis ${since}` : ''}`,
+        countShort: (count: number) => `${count} rendez-vous`,
+        with: (name: string) => `avec ${name}`,
+        again: 'Réserver à nouveau',
+        againShort: 'Réserver',
+        empty: 'Vos rendez-vous passés apparaîtront ici.',
+    },
+    profile: {
+        title: 'Votre fiche',
+        intro: 'Renseignée par vos coiffeurs après chaque rendez-vous. En lecture seule.',
+        stylist: 'Coiffeur',
+        usualStylist: 'Coiffeur habituel',
+        color: 'Formule couleur',
+        nature: 'Nature',
+        rhythm: 'Rythme moyen',
+        rhythmValue: (weeks: number) => `${weeks} semaine${weeks > 1 ? 's' : ''}`,
+        lastVisit: 'Dernière visite',
+        missing: '—',
+        edit: 'Modifier mes informations',
+        mistake: 'Une erreur ? Dites-le à votre coiffeur au prochain rendez-vous.',
+    },
+    touchUp: {
+        title: (service: string) => `Votre ${service.toLowerCase()} arrive`,
+        text: (date: string) => `D'après votre rythme habituel, un créneau autour du ${date} serait juste.`,
+        textShort: (date: string) => `D'après votre rythme, un créneau autour du ${date} serait juste.`,
+        cta: 'Voir les disponibilités',
+    },
+    giftCard: {
+        title: 'Carte cadeau',
+        balance: 'Solde disponible',
+        code: 'Ajouter un code',
+        placeholder: 'ONDN-XXXX-XXXX',
+        add: 'Ajouter',
+        added: 'Carte ajoutée à votre compte.',
+        unknown: 'Code inconnu, expiré ou déjà utilisé.',
+    },
+    cancelConfirm: (label: string) => `Annuler le rendez-vous du ${label} ? Le créneau sera libéré.`,
+    cancelled: 'Rendez-vous annulé.',
+    error: 'Une erreur est survenue. Réessayez dans un instant.',
+};
+
+export const informationsTexts = {
+    title: 'Mes informations',
+    intro: "Vos coordonnées servent à confirmer vos rendez-vous et à vous prévenir en cas d'imprévu.",
+    identity: 'Identité & coordonnées',
+    updated: (date: string) => `Modifié le ${date}`,
+    save: 'Enregistrer',
+    saved: 'Coordonnées enregistrées.',
+    emailPending: (email: string) => `Un lien de confirmation est parti à ${email}. L'adresse changera une fois le lien ouvert.`,
+    password: 'Mot de passe',
+    passwordSubmit: 'Changer le mot de passe',
+    passwordSaved: 'Mot de passe modifié.',
+    passwordWrong: 'Le mot de passe actuel est incorrect.',
+};
+
+export const preferencesTexts = {
+    title: 'Mes préférences',
+    intro: 'Choisissez comment nous vous prévenons, et qui vous accueille.',
+    notifications: 'Rappels & notifications',
+    switches: {
+        emailConfirmations: { label: 'E-mail de confirmation', description: 'Récapitulatif après chaque réservation, avec le lien pour déplacer ou annuler.' },
+        smsReminders: { label: 'Rappel par SMS la veille', description: (phone: string) => (phone ? `Un message la veille de votre rendez-vous, au ${phone}.` : 'Un message la veille de votre rendez-vous.') },
+        emailFollowups: { label: 'Suggestion de retouche', description: (weeks: number | null) => (weeks ? `Un e-mail quand votre rythme habituel (${weeks} semaines) suggère de reprendre rendez-vous.` : 'Un e-mail quand votre rythme habituel suggère de reprendre rendez-vous.') },
+        newsletter: { label: 'Actualités de la maison', description: 'Nouvelles prestations, périodes de fermeture. Au plus un e-mail par mois.' },
+    },
+    stylist: 'Coiffeur préféré',
+    stylistIntro: "Présélectionné à l'étape 1 de la réservation. Vous pouvez toujours en changer.",
+    any: 'Peu importe',
+    data: 'Mes données',
+    export: {
+        title: 'Exporter mes données',
+        text: "Un fichier avec vos coordonnées, votre fiche et l'historique de vos rendez-vous.",
+        cta: "Demander l'export",
+    },
+    remove: {
+        title: 'Supprimer mon compte',
+        text: 'Votre compte et votre fiche sont effacés. Les rendez-vous à venir sont annulés. Action irréversible.',
+        cta: 'Supprimer mon compte',
+        confirm: 'Supprimer définitivement votre compte ? Vos rendez-vous à venir seront annulés. Cette action est irréversible.',
+    },
+    privacyBefore: 'Consultez la ',
+    privacyLink: 'politique de confidentialité',
+    privacyAfter: ' pour connaître vos droits et les durées de conservation.',
+    save: 'Enregistrer mes préférences',
+    saved: 'Préférences enregistrées.',
+};
