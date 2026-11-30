@@ -18,7 +18,7 @@ export const authTexts = {
     login: {
         title: (name?: string) => (name ? `Bon retour, ${name}` : 'Bon retour'),
         text: 'Retrouvez vos rendez-vous, votre fiche et votre carte cadeau.',
-        remember: 'Rester connecté·e',
+        remember: 'Rester connecté',
         forgot: 'Mot de passe oublié ?',
         submit: 'Se connecter',
         or: 'ou',

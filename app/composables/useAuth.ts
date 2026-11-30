@@ -15,7 +15,7 @@ export interface SignUpInput {
     smsReminders: boolean
 }
 
-/** « Rester connecté·e » décoché : la session s'arrête à la fermeture du navigateur */
+/** « Rester connecté » décoché : la session s'arrête à la fermeture du navigateur */
 const SESSION_ONLY = 'ondine-session-only';
 const SESSION_ALIVE = 'ondine-session-alive';
 /** Prénom affiché sur « Bon retour, … » */
