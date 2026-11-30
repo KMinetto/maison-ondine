@@ -140,6 +140,8 @@ create table public.appointments (
     ends_at timestamptz not null,
     -- Plage bloquée pour le coiffeur : durée + battement, figée à la réservation
     blocked tstzrange not null,
+    -- Fin de la plage bloquée, lisible sans analyser le tstzrange côté serveur
+    blocked_until timestamptz generated always as (upper(blocked)) stored,
     status public.appointment_status not null default 'confirmed',
     source public.appointment_source not null default 'online',
     -- Prix au moment de la réservation
