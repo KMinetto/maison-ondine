@@ -38,3 +38,9 @@ export function parisRange(from: string, days: number) {
         end: parisInstant(addIsoDays(from, days), 0).toISOString(),
     };
 }
+
+/** Identifiant uuid (rendez-vous, clients, absences) : sinon 404 plutôt qu'une erreur de la base */
+export function requireUuid(value: unknown) {
+    if (typeof value !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) throw bookingError(404, 'not_found');
+    return value;
+}

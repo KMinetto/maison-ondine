@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
         throw bookingError(400, 'invalid_request');
     }
 
-    let customerId = typeof body.customerId === 'string' ? body.customerId : null;
+    let customerId = typeof body.customerId === 'string' ? requireUuid(body.customerId) : null;
     if (!customerId && body.customer) {
         const email = cleanText(body.customer.email, 254).toLowerCase();
         const firstName = cleanText(body.customer.firstName, 60);
@@ -25,6 +25,8 @@ export default defineEventHandler(async (event) => {
         }).select('id').single()) as { id: string }).id;
     }
     if (!customerId) throw bookingError(400, 'invalid_request');
+    const known = must(await db.from('customers').select('id').eq('id', customerId).is('deleted_at', null).maybeSingle());
+    if (!known) throw bookingError(400, 'invalid_request');
 
     const { data, error } = await db.rpc('admin_book_appointment', {
         p_token: newToken(),

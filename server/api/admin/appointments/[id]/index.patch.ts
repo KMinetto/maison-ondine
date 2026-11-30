@@ -7,7 +7,7 @@ const STATUSES: BookingStatus[] = ['pending', 'confirmed', 'completed', 'cancell
 
 export default defineEventHandler(async (event) => {
     const { db } = await requireStaff(event);
-    const id = getRouterParam(event, 'id');
+    const id = requireUuid(getRouterParam(event, 'id'));
     const body = await readBody<{ internalNote?: unknown, status?: unknown }>(event);
     const update: Record<string, unknown> = {};
 

@@ -3,7 +3,7 @@
  */
 export default defineEventHandler(async (event) => {
     const { db } = await requireStaff(event);
-    const id = getRouterParam(event, 'id');
+    const id = requireUuid(getRouterParam(event, 'id'));
     const body = await readBody<{ day?: unknown, time?: unknown, staffId?: unknown }>(event);
     if (!id || !isIsoDay(body?.day) || !isClock(body?.time) || typeof body?.staffId !== 'string') throw bookingError(400, 'invalid_request');
 

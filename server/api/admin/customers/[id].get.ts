@@ -5,7 +5,7 @@ import type { AdminCustomer } from '#shared/types/admin';
 
 export default defineEventHandler(async (event): Promise<AdminCustomer> => {
     const { db } = await requireStaff(event, ['owner']);
-    const id = getRouterParam(event, 'id');
+    const id = requireUuid(getRouterParam(event, 'id'));
 
     const customer = must(await db.from('customers').select('*').eq('id', id!).is('deleted_at', null).maybeSingle()) as CustomerRow | null;
     if (!customer) throw bookingError(404, 'not_found');

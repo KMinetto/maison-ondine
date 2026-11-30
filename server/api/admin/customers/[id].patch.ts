@@ -4,7 +4,7 @@
  */
 export default defineEventHandler(async (event) => {
     const { db } = await requireStaff(event, ['owner']);
-    const id = getRouterParam(event, 'id');
+    const id = requireUuid(getRouterParam(event, 'id'));
     const body = await readBody<Record<string, unknown>>(event);
     if (!id || !body) throw bookingError(400, 'invalid_request');
 
