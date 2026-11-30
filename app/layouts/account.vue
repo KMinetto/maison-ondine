@@ -6,7 +6,6 @@
                 <NuxtLink v-for="link in accountNav" :key="link.to" :to="link.to" class="acc-nav-link">{{ link.label }}</NuxtLink>
             </nav>
             <div class="acc-user">
-                <NuxtLink v-if="account?.role" to="/admin" class="acc-admin hide-mobile">{{ accountTexts.admin }}</NuxtLink>
                 <span class="acc-avatar" aria-hidden="true">{{ initials }}</span>
                 <span class="acc-name hide-mobile">{{ shortName }}</span>
                 <button type="button" class="acc-logout" @click="signOut">{{ accountTexts.logout }}</button>
@@ -26,7 +25,8 @@
 import { accountNav, accountTexts } from '~/data/account';
 import { site } from '~/data/site';
 
-const { account } = useAccount();
+/* Chargé ici et non dans la page : au rendu serveur, l'en-tête est écrit avant la page */
+const account = await useAccountPage();
 const { signOut } = useAuth();
 
 const initials = computed(() => {

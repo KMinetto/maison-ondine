@@ -5,8 +5,8 @@
             <NuxtLink to="/" class="auth-back">{{ authTexts.backToSite }}</NuxtLink>
         </header>
         <div class="auth-grid">
-            <div class="auth-photo placeholder-hatch" aria-hidden="true">
-                <span class="auth-photo-label">{{ authPhotoLabel }}</span>
+            <div class="auth-photo" aria-hidden="true">
+                <ImagePlaceholder class="auth-photo-media" src="/images/connexion/salon-vertical.webp" :label="authPhotoLabel" sizes="50vw" loading="eager" />
                 <p class="auth-quote">{{ authQuote }}</p>
             </div>
             <main class="auth-main">
@@ -63,7 +63,7 @@ import { site } from '~/data/site';
 .auth-grid {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .auth-photo {
@@ -91,7 +91,7 @@ import { site } from '~/data/site';
     }
 
     .auth-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
     .auth-photo {
@@ -103,19 +103,13 @@ import { site } from '~/data/site';
         padding: 48px;
     }
 
-    .auth-photo-label {
+    .auth-photo-media {
         position: absolute;
-        left: 48px;
-        top: 48px;
-        padding: 6px 10px;
-        border-radius: 2px;
-        background: var(--color-bg);
-        font-family: var(--font-mono);
-        font-size: var(--fs-label);
-        color: var(--color-text-muted);
+        inset: 0;
     }
 
     .auth-quote {
+        position: relative;
         max-width: 380px;
         margin: 0;
         padding: 26px 30px;
@@ -136,6 +130,12 @@ import { site } from '~/data/site';
 
 <style>
 /* Éléments communs aux pages de connexion et de mot de passe */
+
+/* Libellés longs (« Recevoir un lien de connexion par e-mail ») : retour à la ligne sur mobile */
+.auth-main .btn--block {
+    white-space: normal;
+}
+
 .auth-main .auth-head {
     display: flex;
     flex-direction: column;

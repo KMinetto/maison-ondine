@@ -14,6 +14,8 @@
             <p class="appt-meta">
                 {{ formatDuration(appointment.duration) }} · {{ accountTexts.history.with(appointment.stylistName) }} · {{ price }}<span class="hide-mobile"> — {{ accountTexts.next.paid }}</span>
             </p>
+        </div>
+        <div class="appt-foot">
             <div v-if="appointment.canChange" class="appt-actions">
                 <BaseButton :to="`/reservation/${appointment.token}`" size="sm" class="appt-move">{{ accountTexts.next.move }}</BaseButton>
                 <button type="button" class="appt-link appt-calendar" @click="emit('calendar')">
@@ -55,9 +57,10 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
 
 <style scoped>
 .appt {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "date body" "foot foot";
+    gap: 14px 16px;
     align-items: center;
     padding: 20px;
     border: 1px solid var(--color-accent);
@@ -66,6 +69,7 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
 }
 
 .appt-date {
+    grid-area: date;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -99,8 +103,7 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
 }
 
 .appt-body {
-    flex: 1;
-    min-width: 0;
+    grid-area: body;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -120,12 +123,15 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
     color: var(--color-text-soft);
 }
 
+.appt-foot {
+    grid-area: foot;
+}
+
 .appt-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 18px;
     align-items: center;
-    margin-top: 12px;
 }
 
 .appt-link {
@@ -166,14 +172,6 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
 
 /* Mobile : boutons pleine largeur sous la date (maquette Mobile-2) */
 @media (max-width: 639px) {
-    .appt-body {
-        flex-basis: calc(100% - 102px);
-    }
-
-    .appt-actions {
-        flex-basis: 100%;
-    }
-
     .appt-move,
     .appt-calendar {
         flex: 1;
@@ -200,8 +198,8 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
 
 @media (min-width: 640px) {
     .appt {
-        flex-wrap: nowrap;
-        gap: 36px;
+        grid-template-areas: "date body" "date foot";
+        gap: 0 36px;
         padding: 34px 36px;
     }
 
@@ -225,8 +223,18 @@ const price = computed(() => formatServicePrice({ price: props.appointment.price
         letter-spacing: .14em;
     }
 
+    .appt-date {
+        align-self: stretch;
+    }
+
     .appt-body {
         gap: 8px;
+        align-self: end;
+    }
+
+    .appt-foot {
+        align-self: start;
+        margin-top: 20px;
     }
 
     .appt-title {
