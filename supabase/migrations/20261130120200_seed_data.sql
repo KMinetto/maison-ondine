@@ -19,17 +19,16 @@ insert into public.staff_members (id, name, full_name, role, specialties, color,
     ('malo', 'Malo', null, 'Assistant coloriste', 'Préparation des couleurs, patines, shampooing.', '#8C7A5E', '/images/equipe/malo.webp', false, 6);
 
 insert into public.staff_schedules (staff_id, weekday, starts_at, ends_at, break_starts_at, break_ends_at)
-select 'lea', d, '09:00', '19:00', '13:00', '14:00' from unnest(array[2, 3, 4, 5, 6]) as d
-union all
-select 'nour', d, '10:00', '18:00', '13:00', '14:00' from unnest(array[2, 3, 4, 5, 6]) as d
-union all
-select 'basile', d, '12:00', '19:00', '15:00', '15:30' from unnest(array[2, 3, 4, 5, 6]) as d
-union all
-select 'ines', d, '09:00', '17:00', '13:00', '14:00' from unnest(array[3, 4, 5, 6]) as d
-union all
-select 'anouk', d, '09:00', '17:00', '13:00', '14:00' from unnest(array[2, 3, 4, 5, 6]) as d
-union all
-select 'malo', d, '10:00', '18:00', '13:00', '14:00' from unnest(array[2, 3, 4, 5, 6]) as d;
+select s.staff_id, d, s.starts_at::time, s.ends_at::time, s.break_starts_at::time, s.break_ends_at::time
+from (values
+    ('lea', array[2, 3, 4, 5, 6], '09:00', '19:00', '13:00', '14:00'),
+    ('nour', array[2, 3, 4, 5, 6], '10:00', '18:00', '13:00', '14:00'),
+    ('basile', array[2, 3, 4, 5, 6], '12:00', '19:00', '15:00', '15:30'),
+    ('ines', array[3, 4, 5, 6], '09:00', '17:00', '13:00', '14:00'),
+    ('anouk', array[2, 3, 4, 5, 6], '09:00', '17:00', '13:00', '14:00'),
+    ('malo', array[2, 3, 4, 5, 6], '10:00', '18:00', '13:00', '14:00')
+) as s (staff_id, days, starts_at, ends_at, break_starts_at, break_ends_at)
+cross join unnest(s.days) as d;
 
 insert into public.service_categories (id, title, note, image, position) values
     ('coupe', 'Coupe & coiffage', 'diagnostic et shampooing rituel inclus', '/images/cards/coupe.webp', 1),
