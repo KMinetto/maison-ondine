@@ -1,6 +1,6 @@
 <template>
     <div class="manage-page">
-        <BookingHeader exit-to="/" :exit-label="booking?.status === 'annulee' ? 'Retour au site' : 'Quitter'" />
+        <BookingHeader exit-to="/" :exit-label="booking?.status === 'cancelled' ? 'Retour au site' : 'Quitter'" />
 
         <main class="manage">
             <p v-if="loading" class="manage-muted" role="status">Chargement…</p>
@@ -13,7 +13,7 @@
             </div>
 
             <!-- Annulé (maquette 13c) -->
-            <div v-else-if="booking.status === 'annulee'" class="manage-center">
+            <div v-else-if="booking.status === 'cancelled'" class="manage-center">
                 <p class="overline">{{ manageTexts.overline }}</p>
                 <h1 ref="heading" class="manage-title" tabindex="-1">{{ manageTexts.cancelled.title }}</h1>
                 <p class="manage-text">{{ manageTexts.cancelled.text(slotLabel) }}</p>
@@ -104,9 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { bookingRules, confirmationTexts, manageTexts } from '~/data/booking';
-import { getMember } from '~/data/equipe';
-import { getPrestation } from '~/data/prestations';
+import { confirmationTexts, manageTexts } from '~/data/booking';
 import { site } from '~/data/site';
 import type { Booking, DayAvailability } from '~/composables/useBooking';
 import { BookingConflictError } from '~/composables/useBooking';
@@ -120,6 +118,7 @@ useSeoMeta({
 
 const route = useRoute();
 const { getRendezVous, getDisponibilites, deplacer, annuler } = useBooking();
+const { loadCatalog, getPrestation, getStylist, rules } = useCatalog();
 const token = String(route.params.token);
 
 const booking = ref<Booking | null>(null);
@@ -130,12 +129,13 @@ const dialog = ref<HTMLDialogElement | null>(null);
 const cancelButton = ref<{ $el: HTMLElement } | null>(null);
 
 const prestation = computed(() => (booking.value ? getPrestation(booking.value.prestationId) : null));
-const stylistName = computed(() => (booking.value ? getMember(booking.value.stylistId)?.name ?? '' : ''));
+const stylistName = computed(() => (booking.value ? getStylist(booking.value.stylistId)?.name ?? '' : ''));
+const active = computed(() => booking.value?.status === 'confirmed' || booking.value?.status === 'pending');
 const slotLabel = computed(() => (booking.value ? `${dayMedium(booking.value.day)} à ${booking.value.time}` : ''));
 
 /* Délai de gratuité : jusqu'à 24 h avant */
 const deadline = computed(() => (booking.value
-    ? new Date(atTime(booking.value.day, booking.value.time).getTime() - bookingRules.freeCancellationHours * 3_600_000)
+    ? new Date(atTime(booking.value.day, booking.value.time).getTime() - rules.value.freeCancellationHours * 3_600_000)
     : null));
 const late = computed(() => !!deadline.value && Date.now() > deadline.value.getTime());
 const freeText = computed(() => {
@@ -223,6 +223,9 @@ async function cancel() {
         await nextTick();
         heading.value?.focus({ preventScroll: true });
         window.scrollTo({ top: 0 });
+    } catch {
+        dialog.value?.close();
+        moveError.value = `L'annulation n'a pas abouti. Appelez-nous au ${site.phone.label}.`;
     } finally {
         busy.value = false;
     }
@@ -230,14 +233,15 @@ async function cancel() {
 
 onMounted(async () => {
     try {
-        booking.value = await getRendezVous(token);
-        if (booking.value.status === 'confirmee' && !late.value) await loadDays();
+        const [found] = await Promise.all([getRendezVous(token), loadCatalog()]);
+        booking.value = found;
+        if (active.value && !late.value) await loadDays();
     } catch {
         booking.value = null;
     } finally {
         loading.value = false;
         await nextTick();
-        if (route.query.action === 'annuler' && booking.value?.status === 'confirmee' && !late.value) {
+        if (route.query.action === 'annuler' && active.value && !late.value) {
             cancelButton.value?.$el?.scrollIntoView({ block: 'center' });
             cancelButton.value?.$el?.focus();
         } else {

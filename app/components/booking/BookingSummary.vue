@@ -47,7 +47,6 @@
 
 <script setup lang="ts">
 import { bookingTexts } from '~/data/booking';
-import { getCategoryOf, getPrestation } from '~/data/prestations';
 import { site } from '~/data/site';
 
 const props = withDefaults(
@@ -64,8 +63,9 @@ const props = withDefaults(
 );
 
 const texts = bookingTexts.summary;
-const prestation = computed(() => (props.prestationId ? getPrestation(props.prestationId) : null));
-const category = computed(() => (props.prestationId ? getCategoryOf(props.prestationId) : null));
+const { findPrestation, getCategoryOf } = useCatalog();
+const prestation = computed(() => findPrestation(props.prestationId) ?? null);
+const category = computed(() => (prestation.value ? getCategoryOf(prestation.value.id) : null));
 
 const timeLabel = computed(() => {
     if (!props.time) return texts.toChoose;
