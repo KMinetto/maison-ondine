@@ -13,7 +13,11 @@
 </template>
 
 <script setup lang="ts">
-import { equipePage, team } from '~/data/equipe';
+import { equipePage } from '~/data/equipe';
+
+/* Membres lus dans la base (administrables) ; page régénérée toutes les heures */
+const { data } = await useFetch('/api/team', { key: 'equipe' });
+const team = computed(() => data.value ?? []);
 
 const root = ref<HTMLElement | null>(null);
 useSectionAnimation(root);

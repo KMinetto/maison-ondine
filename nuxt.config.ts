@@ -26,7 +26,7 @@ export default defineNuxtConfig({
     types: false,
   },
   sitemap: {
-    exclude: ['/styleguide', '/reservation', '/reservation/**', '/connexion', '/connexion/**', '/mot-de-passe', '/compte', '/compte/**']
+    exclude: ['/styleguide', '/reservation', '/reservation/**', '/connexion', '/connexion/**', '/mot-de-passe', '/compte', '/compte/**', '/admin', '/admin/**']
   },
   app: {
     head: {
@@ -54,11 +54,12 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
-    // Pages publiques prérendues (SSG) ; compte et admin resteront en SSR/CSR
+    // Pages publiques prérendues (SSG) ; compte et administration rendus à la demande
     '/': { prerender: true },
-    '/prestations': { prerender: true },
+    // Carte et équipe lues dans la base : page régénérée au plus toutes les heures (ISR Vercel)
+    '/prestations': { isr: 3600 },
     '/salon': { prerender: true },
-    '/equipe': { prerender: true },
+    '/equipe': { isr: 3600 },
     '/contact': { prerender: true },
     '/cartes-cadeaux': { prerender: true },
     '/mentions-legales': { prerender: true },

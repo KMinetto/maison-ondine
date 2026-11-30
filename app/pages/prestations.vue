@@ -44,7 +44,11 @@
 
 <script setup lang="ts">
 import type { ChipOption } from '~/components/ui/ChipFilter.vue';
-import { categories, prestationsPage } from '~/data/prestations';
+import { prestationsPage } from '~/data/prestations';
+
+/* Carte lue dans la base (administrable) ; page régénérée toutes les heures */
+const { data } = await useFetch('/api/services', { key: 'carte-prestations' });
+const categories = computed(() => data.value ?? []);
 
 const { $ScrollTrigger } = useNuxtApp();
 const root = ref<HTMLElement | null>(null);
@@ -52,7 +56,7 @@ const active = ref<string | null>(null);
 
 const filterOptions: ChipOption[] = [
     { value: null, label: 'Tout voir' },
-    ...categories.map((category) => ({ value: category.id, label: category.title })),
+    ...categories.value.map((category) => ({ value: category.id, label: category.title })),
 ];
 
 useSectionAnimation(root);
