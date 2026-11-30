@@ -8,7 +8,8 @@
         <p v-if="appointment" class="form-context">{{ appointment.customerName }} · {{ appointment.serviceName }}</p>
 
         <!-- Client : recherche ou nouveau client (création seulement) -->
-        <fieldset v-if="!appointment" class="form-group">
+        <p v-if="!appointment && customer" class="form-context">{{ texts.customer }} : {{ customer.firstName }} {{ customer.lastName }}</p>
+        <fieldset v-else-if="!appointment" class="form-group">
             <legend class="form-legend">{{ texts.customer }}</legend>
             <div class="form-switch" role="group">
                 <button type="button" :aria-pressed="!newCustomer" @click="newCustomer = false">{{ texts.existingCustomer }}</button>
@@ -64,6 +65,8 @@ const props = defineProps<{
     appointment?: AdminAppointment | null
     /** Valeurs proposées à la création (clic sur le planning) */
     initial?: { day?: string, time?: string, staffId?: string }
+    /** Client déjà choisi (depuis sa fiche) */
+    customer?: { id: string, firstName: string, lastName: string } | null
     titleId?: string
 }>();
 
@@ -76,7 +79,7 @@ const newCustomer = ref(false);
 const search = ref('');
 const searching = ref(false);
 const results = ref<AdminCustomerRow[]>([]);
-const customerId = ref('');
+const customerId = ref(props.customer?.id ?? '');
 const customer = reactive({ firstName: '', lastName: '', email: '', phone: '' });
 const serviceId = ref(props.appointment?.serviceId ?? '');
 const staffId = ref(props.appointment?.staffId ?? props.initial?.staffId ?? '');
