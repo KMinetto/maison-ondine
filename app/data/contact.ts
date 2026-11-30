@@ -25,6 +25,7 @@ export const contactErrors = {
     email: "Adresse e-mail invalide — il manque l'extension (.fr, .com…).",
     message: 'Écrivez-nous quelques mots.',
     consent: "Merci d'accepter l'utilisation de vos informations pour que nous puissions répondre.",
+    server: "Le message n'est pas parti. Réessayez dans un instant, ou appelez-nous au 01 84 22 09 17.",
 };
 
 export const faq = [
