@@ -59,7 +59,8 @@ export default defineEventHandler(async (event): Promise<Booking> => {
         if (error?.message === 'service_unavailable' || error?.message === 'staff_not_qualified') throw bookingError(404, 'service_unavailable');
         if (error || !data) throw createError({ statusCode: 500, statusMessage: 'database_error', message: error?.message });
 
-        const row = data as { created_at: string, status: Booking['status'] };
+        const row = data as { id: string, created_at: string, status: Booking['status'] };
+        await notifyAppointment(event, row.id, 'confirmation');
         setResponseStatus(event, 201);
         return {
             token,

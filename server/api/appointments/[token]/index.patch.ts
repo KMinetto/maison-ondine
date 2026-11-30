@@ -30,5 +30,6 @@ export default defineEventHandler(async (event): Promise<Booking> => {
     if (error?.code === OVERLAP) throw await conflict(true);
     if (error) throw createError({ statusCode: 500, statusMessage: 'database_error', message: error.message });
 
+    await notifyAppointment(event, row.id, 'moved');
     return toBooking(await findAppointment(event, row.token));
 });

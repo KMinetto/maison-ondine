@@ -5,9 +5,10 @@ import type { H3Event } from 'h3';
 import { serverSupabaseServiceRole } from '#supabase/server';
 import type { Booking, BookingStatus, Customer } from '#shared/types/booking';
 
-export const APPOINTMENT_FIELDS = 'token, service_id, staff_id, starts_at, status, created_at, customer_note, sms_reminder, customer:customers(email, full_name, phone)';
+export const APPOINTMENT_FIELDS = 'id, token, service_id, staff_id, starts_at, status, created_at, customer_note, sms_reminder, customer:customers(email, full_name, phone)';
 
 interface AppointmentRow {
+    id: string
     token: string
     service_id: string
     staff_id: string
