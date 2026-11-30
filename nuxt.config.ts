@@ -26,7 +26,7 @@ export default defineNuxtConfig({
     types: false,
   },
   sitemap: {
-    exclude: ['/styleguide', '/reservation', '/reservation/**']
+    exclude: ['/styleguide', '/reservation', '/reservation/**', '/connexion', '/connexion/**', '/mot-de-passe', '/compte', '/compte/**']
   },
   app: {
     head: {

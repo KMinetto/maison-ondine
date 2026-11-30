@@ -64,6 +64,12 @@ export function newToken() {
     return Array.from(values, (value) => alphabet[value % alphabet.length]).join('');
 }
 
+/** Numéro français : 10 chiffres, ou 11 avec l'indicatif 33 */
+export function isPhone(phone: string) {
+    const digits = phone.replace(/\D/g, '');
+    return digits.length === 10 || (digits.length === 11 && digits.startsWith('33'));
+}
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 /** Mêmes règles que le formulaire (CustomerForm.vue) ; renvoie null si la saisie est invalide */
@@ -80,9 +86,7 @@ export function parseCustomer(value: unknown): Customer | null {
         smsReminder: input.smsReminder === true,
     };
 
-    const digits = customer.phone.replace(/\D/g, '');
-    const phoneOk = digits.length === 10 || (digits.length === 11 && digits.startsWith('33'));
-    if (!customer.name || !phoneOk || !EMAIL.test(customer.email)) return null;
+    if (!customer.name || !isPhone(customer.phone) || !EMAIL.test(customer.email)) return null;
     return customer;
 }
 

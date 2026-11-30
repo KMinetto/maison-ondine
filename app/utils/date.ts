@@ -63,6 +63,21 @@ export const dayLong = (day: string) => capitalize(fmt({ weekday: 'long', day: '
 /** « mercredi 9 septembre » */
 export const dayMedium = (day: string) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(fromIsoDay(day));
 
+/** « 2 juillet 2026 » */
+export const dateLong = (day: string) => fmt({ day: 'numeric', month: 'long', year: 'numeric' }).format(fromIsoDay(day));
+
+/** « 2 juil. 2026 » */
+export const dateShort = (day: string) => fmt({ day: 'numeric', month: 'short', year: 'numeric' }).format(fromIsoDay(day));
+
+/** « 21 octobre » */
+export const dateDayMonth = (day: string) => fmt({ day: 'numeric', month: 'long' }).format(fromIsoDay(day));
+
+/** « Sept. », « Juil. », « Mai » */
+export function monthShort(day: string) {
+    const month = fmt({ month: 'short' }).format(fromIsoDay(day));
+    return capitalize(month);
+}
+
 /** « Septembre 2026 » */
 export const monthLabel = (day: string) => capitalize(fmt({ month: 'long', year: 'numeric' }).format(fromIsoDay(day)));
 

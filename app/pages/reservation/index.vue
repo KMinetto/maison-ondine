@@ -146,6 +146,28 @@ if (draft.value.stylistId !== ANY_STYLIST && !getStylist(draft.value.stylistId))
     }
 }
 
+/* Compte connecté : coordonnées préremplies, coiffeur préféré présélectionné sur un tunnel neuf */
+if (useSupabaseUser().value) {
+    const { loadAccount } = useAccount();
+    const account = await loadAccount().catch(() => null);
+    if (account) {
+        const customer = draft.value.customer;
+        if (!customer.name && !customer.email) {
+            Object.assign(customer, {
+                name: `${account.firstName} ${account.lastName}`.trim(),
+                email: account.email,
+                phone: account.phone,
+                smsReminder: account.preferences.smsReminders,
+            });
+        }
+        const preferred = account.preferences.preferredStylistId;
+        if (preferred && draft.value.stylistId === ANY_STYLIST && !draft.value.day && typeof route.query.coiffeur !== 'string'
+            && getStylist(preferred)) {
+            draft.value.stylistId = preferred;
+        }
+    }
+}
+
 /* Coiffeur conservé mais non habilité pour la prestation présélectionnée : retour à « Peu importe » */
 if (draft.value.stylistId !== ANY_STYLIST && draft.value.prestationId
     && !findPrestation(draft.value.prestationId)?.stylists.includes(draft.value.stylistId)) {
