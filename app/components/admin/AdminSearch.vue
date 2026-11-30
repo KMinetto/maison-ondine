@@ -15,7 +15,8 @@ const model = defineModel<string>({ default: '' });
 .search {
     position: relative;
     display: block;
-    width: min(300px, 100%);
+    width: 300px;
+    max-width: 100%;
 }
 
 .search-icon {

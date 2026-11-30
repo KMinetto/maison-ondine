@@ -92,10 +92,12 @@ const fromMember = (member: AdminMember) => ({
 const form = reactive(fromMember(props.member));
 const absence = reactive({ startsOn: '', endsOn: '', reason: '' });
 
-watch(() => props.member, (member) => {
+watch(() => props.member, (member, previous) => {
     Object.assign(form, fromMember(member));
-    message.value = '';
-    adding.value = false;
+    if (member.id !== previous?.id) {
+        message.value = '';
+        adding.value = false;
+    }
 });
 
 /** « 12 — 20 oct. 2026 » ou « 3 déc. 2026 » */

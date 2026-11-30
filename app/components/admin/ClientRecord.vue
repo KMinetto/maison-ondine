@@ -82,9 +82,9 @@ const pick = (client: AdminCustomer) => ({
     newsletter: client.newsletter,
 });
 const form = reactive(pick(props.client));
-watch(() => props.client, (client) => {
+watch(() => props.client, (client, previous) => {
     Object.assign(form, pick(client));
-    message.value = '';
+    if (client.id !== previous?.id) message.value = '';
 });
 
 const stylistOptions = computed(() => [

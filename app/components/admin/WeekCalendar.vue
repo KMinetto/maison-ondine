@@ -73,12 +73,14 @@ const emit = defineEmits<{ open: [AdminAppointment] }>();
 const HOUR = 78;
 const { session, staffById } = useAdmin();
 
+/* Plage affichée : horaires d'ouverture, élargie aux rendez-vous saisis hors horaires par le salon */
+const origin = computed(() => Math.floor(Math.min(props.opensAt, ...props.appointments.map((item) => toMinutes(item.time))) / 60) * 60);
+const lastMinute = computed(() => Math.max(props.closesAt, ...props.appointments.map((item) => toMinutes(item.time) + item.duration)));
 const hours = computed(() => {
     const list = [];
-    for (let minutes = Math.floor(props.opensAt / 60) * 60; minutes < props.closesAt; minutes += 60) list.push(fromMinutes(minutes));
+    for (let minutes = origin.value; minutes < lastMinute.value; minutes += 60) list.push(fromMinutes(minutes));
     return list;
 });
-const origin = computed(() => Math.floor(props.opensAt / 60) * 60);
 
 function position(start: number, end: number) {
     return {
@@ -117,7 +119,7 @@ function layout(list: AdminAppointment[]): Placed[] {
     return placed;
 }
 
-const fullDay = computed(() => ({ start: origin.value, end: props.closesAt }));
+const fullDay = computed(() => ({ start: origin.value, end: lastMinute.value }));
 
 const columns = computed(() => {
     if (props.mode === 'week') {
@@ -152,7 +154,7 @@ const columns = computed(() => {
         else if (!shift) blocks.push({ ...fullDay.value, label: planningTexts.off });
         else {
             if (shift.start > origin.value) blocks.push({ start: origin.value, end: shift.start, label: '' });
-            if (shift.end < props.closesAt) blocks.push({ start: shift.end, end: props.closesAt, label: '' });
+            if (shift.end < lastMinute.value) blocks.push({ start: shift.end, end: lastMinute.value, label: '' });
             if (shift.breakStart !== null && shift.breakEnd !== null) blocks.push({ start: shift.breakStart, end: shift.breakEnd, label: planningTexts.pause });
         }
         return {

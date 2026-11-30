@@ -64,9 +64,9 @@ const note = ref(props.appointment.internalNote);
 const busy = ref(false);
 const message = ref('');
 
-watch(() => props.appointment, (value) => {
+watch(() => props.appointment, (value, previous) => {
     note.value = value.internalNote;
-    message.value = '';
+    if (value.id !== previous?.id) message.value = '';
 });
 
 const status = computed(() => statusLabels[props.appointment.status]);

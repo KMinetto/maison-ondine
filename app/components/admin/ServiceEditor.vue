@@ -77,9 +77,10 @@ const form = reactive(props.service ? fromService(props.service) : empty());
 const busy = ref(false);
 const message = ref('');
 
-watch(() => props.service, (service) => {
+watch(() => props.service, (service, previous) => {
     Object.assign(form, service ? fromService(service) : empty());
-    message.value = '';
+    // Même prestation rechargée après enregistrement : on garde le message
+    if (service?.id !== previous?.id) message.value = '';
 });
 
 const stylists = computed(() => (session.value?.staff ?? []).filter((member) => member.bookable));

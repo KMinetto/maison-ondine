@@ -4,6 +4,7 @@
         class="block"
         :class="{ 'is-pending': appointment.status === 'pending', 'is-faded': faded }"
         :style="staffTint(appointment.staffColor)"
+        :title="`${appointment.time} – ${appointment.endTime} · ${appointment.customerName} · ${appointment.serviceName}`"
         @click="emit('open')"
     >
         <span class="block-time">{{ appointment.time }} – {{ appointment.endTime }}</span>
