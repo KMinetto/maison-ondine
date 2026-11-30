@@ -118,6 +118,19 @@ const submitting = ref(false);
 /* Créneau pris entre-temps (maquette 24b) */
 const conflict = ref<{ day: string, time: string, suggestions: SlotSuggestion[] } | null>(null);
 
+/* Présélection depuis le site : ?prestation=…&coiffeur=… (page rendue côté navigateur) */
+{
+    const { prestation: wanted, coiffeur } = route.query;
+    if (typeof wanted === 'string' && wanted !== draft.value.prestationId && allPrestations.some((item) => item.id === wanted)) {
+        draft.value.prestationId = wanted;
+        clearSlot();
+    }
+    if (typeof coiffeur === 'string' && coiffeur !== draft.value.stylistId && bookableTeam.some((member) => member.id === coiffeur)) {
+        draft.value.stylistId = coiffeur;
+        clearSlot();
+    }
+}
+
 /* ── Étape courante (dans l'URL, pour le bouton retour du navigateur) ── */
 
 const step = computed(() => Math.min(3, Math.max(1, Number(route.query.etape) || 1)));
@@ -128,8 +141,11 @@ const reachable = computed(() => {
 
 function goTo(value: number, extra: Record<string, string | undefined> = {}) {
     stepError.value = '';
-    const query = { ...route.query, ...extra, etape: value > 1 ? String(value) : undefined };
-    router.push({ query });
+    const query: Record<string, string> = {};
+    for (const [key, entry] of Object.entries({ ...route.query, ...extra, etape: value > 1 ? String(value) : undefined })) {
+        if (typeof entry === 'string') query[key] = entry;
+    }
+    return router.push({ query });
 }
 
 watch([step, reachable], ([current, max]) => {
@@ -145,12 +161,6 @@ const stylistLabel = computed(() => {
     return id === ANY_STYLIST ? bookingTexts.step1.anyStylist : getMember(id)?.name ?? '—';
 });
 
-/* Présélection depuis le site : ?prestation=…&coiffeur=… */
-onMounted(() => {
-    const { prestation: wanted, coiffeur } = route.query;
-    if (typeof wanted === 'string' && allPrestations.some((item) => item.id === wanted)) draft.value.prestationId = wanted;
-    if (typeof coiffeur === 'string' && bookableTeam.some((member) => member.id === coiffeur)) draft.value.stylistId = coiffeur;
-});
 
 let keepSlot = false;
 watch(() => draft.value.prestationId, (id) => {
@@ -180,7 +190,8 @@ async function loadDays() {
     }
     days.value = await booking.getDisponibilites(draft.value.prestationId, draft.value.stylistId, windowStart.value);
     loading.value = false;
-    if (!days.value.some((item) => item.day === draft.value.day)) {
+    const current = days.value.find((item) => item.day === draft.value.day);
+    if (!current || (!draft.value.time && !current.freeCount)) {
         draft.value.day = days.value.find((item) => item.freeCount)?.day ?? days.value[0]?.day ?? null;
         draft.value.time = null;
     }
@@ -222,6 +233,7 @@ function pickDay(day: string | null) {
 }
 
 function pickSlot(slot: Slot) {
+    draft.value.time = slot.time;
     draft.value.assignedStylistId = draft.value.stylistId === ANY_STYLIST ? slot.stylistId ?? null : null;
     stepError.value = '';
 }
@@ -307,13 +319,14 @@ async function submit() {
             customer: { ...customer },
             simulateConflict: route.query.simuler === 'conflit',
         });
-        reset();
         await navigateTo({ path: '/reservation/confirmation', query: { rdv: result.token } });
+        reset();
     } catch (error) {
         if (error instanceof BookingConflictError) {
             conflict.value = { day, time, suggestions: error.suggestions };
+            /* Naviguer d'abord : sinon la garde d'étape réécrirait l'URL avec l'ancienne requête */
+            await goTo(2, { simuler: undefined });
             draft.value.time = null;
-            goTo(2, { simuler: undefined });
         } else {
             stepError.value = `Une erreur est survenue. Réessayez, ou appelez-nous au ${site.phone.label}.`;
         }

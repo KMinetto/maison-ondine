@@ -68,6 +68,7 @@ withDefaults(
 }
 
 .day-count {
+    display: none;
     white-space: nowrap;
 }
 
@@ -92,6 +93,10 @@ withDefaults(
 
     .day-num {
         font-size: 28px;
+    }
+
+    .day-count {
+        display: block;
     }
 }
 </style>

@@ -129,10 +129,11 @@ function busyBlocks(stylistId: string, day: string, store: Store): Busy[] {
     const random = seeded(`${stylistId}-${day}`);
     const open = toMinutes(schedule.start);
     const close = toMinutes(schedule.end);
-    const durations = [45, 60, 75, 90, 120, 180];
+    const durations = [45, 60, 75, 90, 120];
     const blocks: Busy[] = [];
 
-    const count = 1 + Math.floor(random() * 3);
+    /* 0 à 2 rendez-vous déjà pris par jour et par coiffeur */
+    const count = Math.floor(random() * 3);
     for (let i = 0; i < count; i++) {
         const duration = durations[Math.floor(random() * durations.length)]!;
         const latest = close - duration;
@@ -174,7 +175,7 @@ function isOffered(stylistId: string, day: string, start: number, duration: numb
 function isFree(stylistId: string, day: string, start: number, duration: number, store: Store, ignoreToken?: string) {
     const { bufferMinutes } = bookingRules;
     return busyBlocks(stylistId, day, store)
-        .filter((block) => block.token !== ignoreToken)
+        .filter((block) => !ignoreToken || block.token !== ignoreToken)
         .every((block) => start >= block.end + bufferMinutes || start + duration + bufferMinutes <= block.start);
 }
 

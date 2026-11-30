@@ -48,8 +48,8 @@ export const bookingTexts = {
     exit: 'Quitter',
     back: 'Retour',
     step1: {
-        title: 'Quel geste souhaitez-vous ?',
-        stylists: 'Avec quel coiffeur ?',
+        title: 'Quel geste souhaitez-vous ?',
+        stylists: 'Avec quel coiffeur ?',
         anyStylist: 'Peu importe',
         missing: 'Choisissez une prestation pour continuer.',
     },
@@ -67,7 +67,7 @@ export const bookingTexts = {
     },
     step3: {
         title: 'Vos coordonnées',
-        notes: 'Une précision pour votre coiffeur ?',
+        notes: 'Une précision pour votre coiffeur ?',
         notesPlaceholder: 'Cheveux colorés il y a trois mois, envie de garder la longueur…',
         terms: "J'accepte les conditions d'annulation : gratuite jusqu'à 24 h avant le rendez-vous.",
         termsShort: "J'accepte les conditions d'annulation : gratuite jusqu'à 24 h avant.",
@@ -98,7 +98,7 @@ export const bookingTexts = {
         nearby: 'Créneaux proches',
         choose: (time: string) => `Choisir ${time}`,
         calendar: '← Voir tout le calendrier',
-        help: "Besoin d'aide ?",
+        help: "Besoin d'aide ?",
     },
 };
 
@@ -123,7 +123,7 @@ export const confirmationTexts = {
 
 export const manageTexts = {
     overline: 'Gérer mon rendez-vous',
-    title: 'Un changement de programme ?',
+    title: 'Un changement de programme ?',
     free: (days: string, deadline: string) => ({ before: 'Votre rendez-vous est ', strong: days, after: ` : le déplacement et l'annulation sont gratuits jusqu'au ${deadline}.` }),
     late: "Le rendez-vous a lieu dans moins de 24 h : pour le déplacer ou l'annuler, merci de nous appeler au ",
     move: {
@@ -138,7 +138,7 @@ export const manageTexts = {
         title: 'Annuler ce rendez-vous',
         text: "Annulation gratuite. Le créneau sera immédiatement proposé à d'autres clients.",
         cta: 'Annuler le rendez-vous',
-        dialogTitle: 'Annuler ce rendez-vous ?',
+        dialogTitle: 'Annuler ce rendez-vous ?',
         dialogText: (label: string) => `Votre rendez-vous du ${label} sera annulé. Cette action est définitive.`,
         keep: 'Garder mon rendez-vous',
         confirm: 'Oui, annuler',
