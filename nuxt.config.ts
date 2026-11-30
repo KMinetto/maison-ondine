@@ -20,7 +20,7 @@ export default defineNuxtConfig({
     name: 'Maison Ondine'
   },
   sitemap: {
-    exclude: ['/styleguide']
+    exclude: ['/styleguide', '/reservation', '/reservation/**']
   },
   app: {
     head: {
@@ -56,10 +56,13 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/cartes-cadeaux': { prerender: true },
     '/mentions-legales': { prerender: true },
+    // Tunnel : rendu dans le navigateur (données simulées en localStorage au lot 3)
+    '/reservation': { ssr: false },
+    '/reservation/**': { ssr: false },
   },
   nitro: {
     prerender: {
-      // Le tunnel (/reservation) et l'espace client (/connexion) arrivent aux lots 3 et 5
+      // Liens vers l'espace client (/connexion, lot 5) : pas d'exploration automatique
       crawlLinks: false,
     },
   }

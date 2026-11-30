@@ -12,3 +12,9 @@ export function formatDuration(minutes: number) {
 export function formatPrice(price: number | null) {
     return price === null ? 'offert' : `${price}${NBSP}€`;
 };
+
+/** Prix affiché dans le tunnel : « dès 180 € » pour les prestations au prix variable */
+export function formatServicePrice(service: { price: number | null, priceFrom?: boolean }) {
+    const price = formatPrice(service.price);
+    return service.priceFrom && service.price !== null ? `dès${NBSP}${price}` : price;
+};
