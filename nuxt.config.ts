@@ -19,6 +19,18 @@ export default defineNuxtConfig({
     url: 'https://maison-ondine.fr',
     name: 'Maison Ondine'
   },
+  runtimeConfig: {
+    // E-mails (lot 6) : NUXT_BREVO_API_KEY, NUXT_MAIL_FROM… — voir .env.example
+    brevoApiKey: '',
+    mailFrom: '',
+    mailFromName: 'Maison Ondine',
+    mailReplyTo: '',
+    contactTo: '',
+    public: {
+      // Adresse publique du site, utilisée dans les liens des e-mails et SMS (NUXT_PUBLIC_SITE_URL)
+      siteUrl: '',
+    },
+  },
   supabase: {
     // Pas de redirection vers une page de connexion tant que l'espace client n'existe pas (lot 5)
     redirect: false,

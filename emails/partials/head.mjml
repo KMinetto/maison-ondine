@@ -1,0 +1,26 @@
+<mjml>
+<mj-head>
+  <mj-title>%%subject%%</mj-title>
+  <mj-preview>%%preview%%</mj-preview>
+  <mj-font name="Cormorant Garamond" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&amp;display=swap" />
+  <mj-font name="Jost" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;display=swap" />
+  <mj-attributes>
+    <mj-all font-family="Jost, Helvetica, Arial, sans-serif" />
+    <mj-text color="#241F1B" font-size="15px" line-height="1.7" align="center" padding="0" />
+    <mj-section padding="0" />
+    <mj-column padding="0" />
+    <mj-button background-color="#1D5B63" color="#FFFDF9" border="1px solid #1D5B63" border-radius="3px" font-size="13px" letter-spacing=".1em" text-transform="uppercase" inner-padding="16px 32px" padding="0" />
+    <mj-class name="display" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" />
+  </mj-attributes>
+  <mj-style>
+    a { color: inherit; }
+    .link a { text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid #C4BAAD; }
+    .footer a { color: #CFC5B7; text-decoration: none; border-bottom: 1px solid #6B6054; }
+    @media only screen and (max-width: 480px) {
+      .content { padding-left: 24px !important; padding-right: 24px !important; }
+      .title div { font-size: 34px !important; }
+      .details-box { padding-left: 16px !important; padding-right: 16px !important; }
+    }
+  </mj-style>
+</mj-head>
+</mjml>

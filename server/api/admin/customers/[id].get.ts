@@ -1,7 +1,7 @@
 /*
  * GET /api/admin/customers/:id — fiche client complète (panneau « ClientRecord »).
  */
-import type { AdminCustomer } from '#shared/types/admin';
+import type { AdminCustomer, AdminMessage } from '#shared/types/admin';
 
 export default defineEventHandler(async (event): Promise<AdminCustomer> => {
     const { db } = await requireStaff(event, ['owner']);
@@ -10,10 +10,12 @@ export default defineEventHandler(async (event): Promise<AdminCustomer> => {
     const customer = must(await db.from('customers').select('*').eq('id', id!).is('deleted_at', null).maybeSingle()) as CustomerRow | null;
     if (!customer) throw bookingError(404, 'not_found');
 
-    const [appointments, cards] = await Promise.all([
+    const [appointments, cards, messages] = await Promise.all([
         db.from('appointments').select('id, starts_at, status, price, customer_id, service:services(name), staff:staff_members(name)')
             .eq('customer_id', customer.id).order('starts_at', { ascending: false }),
         db.from('gift_cards').select('balance').eq('customer_id', customer.id).gte('expires_on', parisToday()),
+        db.from('messages').select('id, created_at, channel, kind, status')
+            .eq('customer_id', customer.id).order('created_at', { ascending: false }).limit(6),
     ]);
     type Row = VisitRow & { id: string, service: { name: string } | null, staff: { name: string } | null };
     const rows = must(appointments) as unknown as Row[];
@@ -45,5 +47,7 @@ export default defineEventHandler(async (event): Promise<AdminCustomer> => {
             staffName: row.staff?.name ?? '',
             status: row.status,
         })),
+        messages: (must(messages) as { id: string, created_at: string, channel: AdminMessage['channel'], kind: AdminMessage['kind'], status: AdminMessage['status'] }[])
+            .map((row) => ({ id: row.id, sentAt: row.created_at, channel: row.channel, kind: row.kind, status: row.status })),
     };
 });

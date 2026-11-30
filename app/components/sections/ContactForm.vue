@@ -18,8 +18,8 @@
         <form v-else class="contact-form" novalidate @submit.prevent="submit">
             <div class="contact-form-head">
                 <h2 class="contact-form-title">Écrivez-nous</h2>
-                <div v-if="errorCount" ref="summary" class="contact-alert" role="alert" tabindex="-1">
-                    {{ errorSummary }}
+                <div v-if="errorCount || serverError" ref="summary" class="contact-alert" role="alert" tabindex="-1">
+                    {{ errorCount ? errorSummary : serverError }}
                 </div>
             </div>
 
@@ -59,9 +59,13 @@
                 <NuxtLink to="/mentions-legales#confidentialite">Politique de confidentialité</NuxtLink>
             </CheckField>
 
+            <div class="contact-trap" aria-hidden="true">
+                <label>Site web <input v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
             <div class="contact-span contact-submit">
                 <span class="contact-delay">{{ site.responseTime }}</span>
-                <BaseButton type="submit">Envoyer le message</BaseButton>
+                <BaseButton type="submit" :disabled="sending">{{ sending ? 'Envoi…' : 'Envoyer le message' }}</BaseButton>
             </div>
         </form>
     </div>
@@ -71,7 +75,7 @@
 import { contactErrors, contactSubjects } from '~/data/contact';
 import { site } from '~/data/site';
 
-/* Formulaire non branché (lot 2) : validation dans le navigateur, envoi simulé. */
+/* Validation dans le navigateur, puis envoi au salon par /api/contact (e-mail Brevo). */
 const emptyForm = () => ({
     name: '',
     phone: '',
@@ -79,11 +83,15 @@ const emptyForm = () => ({
     subject: contactSubjects[0]!.value,
     message: '',
     consent: false,
+    /* Champ piège, invisible : rempli seulement par les robots */
+    website: '',
 });
 
 const form = reactive(emptyForm());
 const errors = reactive<Partial<Record<keyof ReturnType<typeof emptyForm>, string>>>({});
 const sent = ref(false);
+const sending = ref(false);
+const serverError = ref('');
 const summary = ref<HTMLElement | null>(null);
 const successPanel = ref<HTMLElement | null>(null);
 
@@ -119,6 +127,19 @@ async function submit() {
         return;
     }
 
+    sending.value = true;
+    serverError.value = '';
+    try {
+        await $fetch('/api/contact', { method: 'POST', body: { ...form } });
+    } catch {
+        serverError.value = contactErrors.server;
+        await nextTick();
+        summary.value?.focus();
+        return;
+    } finally {
+        sending.value = false;
+    }
+
     sent.value = true;
     await nextTick();
     successPanel.value?.focus();
@@ -126,6 +147,7 @@ async function submit() {
 
 function reset() {
     Object.assign(form, emptyForm());
+    serverError.value = '';
     sent.value = false;
 }
 </script>
@@ -174,6 +196,15 @@ function reset() {
 .contact-delay {
     font-size: var(--fs-ui);
     color: var(--color-text-muted);
+}
+
+/* Champ piège hors écran */
+.contact-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 /* Succès */

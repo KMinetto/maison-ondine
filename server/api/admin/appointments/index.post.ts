@@ -40,7 +40,9 @@ export default defineEventHandler(async (event) => {
     if (error?.message === 'service_unavailable' || error?.message === 'staff_not_qualified') throw bookingError(400, 'invalid_request');
     if (error || !data) throw dbError(error?.message);
 
-    const fresh = await db.from('appointments').select(ADMIN_APPOINTMENT_FIELDS).eq('id', (data as { id: string }).id).single();
+    const id = (data as { id: string }).id;
+    await notifyAppointment(event, id, 'confirmation');
+    const fresh = await db.from('appointments').select(ADMIN_APPOINTMENT_FIELDS).eq('id', id).single();
     setResponseStatus(event, 201);
     return toAdminAppointment(must(fresh) as unknown as AdminAppointmentRow);
 });

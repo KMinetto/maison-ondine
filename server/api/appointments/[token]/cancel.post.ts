@@ -18,5 +18,6 @@ export default defineEventHandler(async (event): Promise<Booking> => {
         .eq('token', row.token);
     if (error) throw createError({ statusCode: 500, statusMessage: 'database_error', message: error.message });
 
+    await notifyAppointment(event, row.id, 'cancellation');
     return toBooking({ ...row, status: 'cancelled' });
 });

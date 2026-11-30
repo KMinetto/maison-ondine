@@ -25,3 +25,6 @@ logs
 
 # Photos sources (PNG) avant conversion
 photos-originales/
+
+# Gabarits e-mail compilés (npm run emails)
+server/emails/templates.generated.ts

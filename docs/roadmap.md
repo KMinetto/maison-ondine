@@ -50,4 +50,4 @@ Chaque lot = une branche Git, une session Claude Code, un déploiement de préve
 
 ## Lot 6 — E-mails, SMS, mise en production
 
-> Lot 6, branche `lot-6-messages`. Gabarits e-mail de Emails-sms.dc.html (HTML compatible clients mail), envoi via Brevo (confirmation, rappel J-1 par tâche planifiée, annulation), SMS de rappel. Puis checklist de mise en production : variables d'environnement, SEO (meta, sitemap, données structurées HairSalon), performances Lighthouse ≥ 90, accessibilité, textes légaux complétés. Plan d'abord.
+> Lot 6, branche `lot-6-messages`. Gabarits e-mail de Emails-sms.dc.html (HTML compatible clients mail), envoi via Brevo en plan gratuit (confirmation, rappel J-1 par tâche planifiée, annulation), SMS simulés (projet de démonstration sans budget). Puis checklist de mise en production : variables d'environnement, SEO (meta, sitemap, données structurées HairSalon), performances Lighthouse ≥ 90, accessibilité, textes légaux complétés. Plan d'abord.
