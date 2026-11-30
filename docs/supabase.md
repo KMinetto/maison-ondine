@@ -30,10 +30,10 @@ Les mêmes variables vont dans Vercel : *Settings > Environment Variables* (Prod
 ```powershell
 npx supabase login
 npx supabase link --project-ref <ref>
-npx supabase db push
+npx supabase db push --remote
 ```
 
-`<ref>` est l'identifiant du projet (le sous-domaine de l'URL). `db push` applique dans l'ordre :
+`<ref>` est l'identifiant du projet (le sous-domaine de l'URL). Sans `--remote`, la CLI vise une base locale (Docker). `db push --remote` applique dans l'ordre :
 
 1. `…_initial_schema.sql` : tables, contrainte anti-chevauchement, RLS ;
 2. `…_booking_functions.sql` : `book_appointment` et `reschedule_appointment` ;

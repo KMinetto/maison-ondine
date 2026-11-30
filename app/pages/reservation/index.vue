@@ -146,6 +146,13 @@ if (draft.value.stylistId !== ANY_STYLIST && !getStylist(draft.value.stylistId))
     }
 }
 
+/* Coiffeur conservé mais non habilité pour la prestation présélectionnée : retour à « Peu importe » */
+if (draft.value.stylistId !== ANY_STYLIST && draft.value.prestationId
+    && !findPrestation(draft.value.prestationId)?.stylists.includes(draft.value.stylistId)) {
+    draft.value.stylistId = ANY_STYLIST;
+    clearSlot();
+}
+
 /* ── Étape courante (dans l'URL, pour le bouton retour du navigateur) ── */
 
 const step = computed(() => Math.min(3, Math.max(1, Number(route.query.etape) || 1)));

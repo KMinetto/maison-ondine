@@ -18,13 +18,16 @@ export default defineEventHandler(async (event): Promise<Booking> => {
 
     const { day } = body;
     const start = clockToMinutes(body.time);
-    const conflict = () => bookingError(409, 'slot_taken', { suggestions: suggestionsAfter(agenda, day, start, [row.staff_id], row.token) });
+    const conflict = async (stale: boolean) => {
+        const fresh = stale ? await loadAgenda(event, row.service_id) : agenda;
+        return bookingError(409, 'slot_taken', { suggestions: suggestionsAfter(fresh, day, start, [row.staff_id], row.token) });
+    };
 
-    if (!isOffered(agenda, row.staff_id, day, start) || !isFree(agenda, row.staff_id, day, start, row.token)) throw conflict();
+    if (!isOffered(agenda, row.staff_id, day, start) || !isFree(agenda, row.staff_id, day, start, row.token)) throw await conflict(false);
 
     const db = serverSupabaseServiceRole(event);
     const { error } = await db.rpc('reschedule_appointment', { p_token: row.token, p_starts_at: parisInstant(day, start).toISOString() });
-    if (error?.code === OVERLAP) throw conflict();
+    if (error?.code === OVERLAP) throw await conflict(true);
     if (error) throw createError({ statusCode: 500, statusMessage: 'database_error', message: error.message });
 
     return toBooking(await findAppointment(event, row.token));

@@ -22,12 +22,17 @@ export default defineEventHandler(async (event): Promise<Booking> => {
 
     const { day } = body;
     const start = clockToMinutes(body.time);
-    const conflict = () => bookingError(409, 'slot_taken', { suggestions: suggestionsAfter(agenda, day, start) });
+    /* Après un refus de la base, l'agenda chargé est périmé : on le relit pour ne proposer que des créneaux vraiment libres */
+    const conflict = async (stale: boolean) => {
+        const fresh = stale ? await loadAgenda(event, agenda.serviceId) : agenda;
+        return bookingError(409, 'slot_taken', { suggestions: suggestionsAfter(fresh, day, start) });
+    };
 
-    if (import.meta.dev && body.simulateConflict) throw conflict();
+    if (import.meta.dev && body.simulateConflict) throw await conflict(false);
 
     const db = serverSupabaseServiceRole(event);
     const startsAt = parisInstant(day, start).toISOString();
+    let collided = false;
 
     for (const staffId of candidates) {
         if (!isOffered(agenda, staffId, day, start) || !isFree(agenda, staffId, day, start)) continue;
@@ -46,7 +51,10 @@ export default defineEventHandler(async (event): Promise<Booking> => {
         });
 
         // Pris par quelqu'un d'autre à l'instant : on essaie le coiffeur suivant (« Peu importe »)
-        if (error?.code === OVERLAP) continue;
+        if (error?.code === OVERLAP) {
+            collided = true;
+            continue;
+        }
         if (error?.message === 'too_many_active') throw bookingError(409, 'too_many_active');
         if (error?.message === 'service_unavailable' || error?.message === 'staff_not_qualified') throw bookingError(404, 'service_unavailable');
         if (error || !data) throw createError({ statusCode: 500, statusMessage: 'database_error', message: error?.message });
@@ -65,5 +73,5 @@ export default defineEventHandler(async (event): Promise<Booking> => {
         };
     }
 
-    throw conflict();
+    throw await conflict(collided);
 });
