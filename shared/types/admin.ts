@@ -178,6 +178,19 @@ export interface AdminCustomer {
     newsletter: boolean
     hasAccount: boolean
     recent: { id: string, day: string, serviceName: string, staffName: string, status: BookingStatus }[]
+    messages: AdminMessage[]
+}
+
+export type MessageChannel = 'email' | 'sms';
+export type MessageKind = 'confirmation' | 'moved' | 'reminder' | 'cancellation' | 'contact';
+
+/** E-mail ou SMS envoyé au client (SMS toujours simulés) */
+export interface AdminMessage {
+    id: string
+    sentAt: string
+    channel: MessageChannel
+    kind: MessageKind
+    status: 'sent' | 'simulated' | 'failed'
 }
 
 /* ── Prestations ──────────────────────────────────────────── */
@@ -253,7 +266,6 @@ export interface AdminSettings {
     notifyConfirmation: boolean
     notifySmsReminder: boolean
     notifyCancellation: boolean
-    notifyTouchUp: boolean
     openingHours: AdminOpeningDay[]
     closures: AdminAbsence[]
 }

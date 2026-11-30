@@ -119,7 +119,6 @@ async function save() {
                 notifyConfirmation: form.value.notifyConfirmation,
                 notifySmsReminder: form.value.notifySmsReminder,
                 notifyCancellation: form.value.notifyCancellation,
-                notifyTouchUp: form.value.notifyTouchUp,
                 openingHours: form.value.openingHours.map((day) => ({ ...day, opensAt: fromMinutes(toMinutes(day.opensAt)), closesAt: fromMinutes(toMinutes(day.closesAt)) })),
             },
         });

@@ -25,7 +25,6 @@ export default defineEventHandler(async (event): Promise<AdminSettings> => {
         notifyConfirmation: row.notify_confirmation as boolean,
         notifySmsReminder: row.notify_sms_reminder as boolean,
         notifyCancellation: row.notify_cancellation as boolean,
-        notifyTouchUp: row.notify_touch_up as boolean,
         // Lundi → dimanche
         openingHours: [1, 2, 3, 4, 5, 6, 0].map((weekday) => {
             const day = hours.find((item) => item.weekday === weekday);
