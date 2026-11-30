@@ -19,11 +19,16 @@
 
 <script setup lang="ts">
 /* Layout public : en-tête fixe, contenu dans ScrollSmoother, footer. */
-const { $ScrollTrigger } = useNuxtApp();
+const { $ScrollTrigger, $ScrollSmoother } = useNuxtApp();
 
 onMounted(() => {
     useSmoother();
     document.fonts.ready.then(() => $ScrollTrigger.refresh());
+});
+
+/* En quittant le site public (tunnel, compte), le défilement redevient natif */
+onBeforeUnmount(() => {
+    $ScrollSmoother.get()?.kill();
 });
 </script>
 
