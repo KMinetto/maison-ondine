@@ -1,0 +1,13 @@
+<mjml>
+<mj-body>
+<mj-section background-color="#241F1B" padding="24px 40px">
+  <mj-column>
+    <mj-text css-class="footer" color="#CFC5B7" font-size="12px" line-height="1.8">
+      <span style="font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#FBF7F1">Ondine</span><br>
+      %%address%% · %%phone%%<br>
+      <a href="%%privacyUrl%%">Politique de confidentialité</a>
+    </mj-text>
+  </mj-column>
+</mj-section>
+</mj-body>
+</mjml>

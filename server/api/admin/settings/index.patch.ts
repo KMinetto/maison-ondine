@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
         if (!Number.isInteger(body.maxActiveAppointments) || body.maxActiveAppointments < 1 || body.maxActiveAppointments > 20) throw bookingError(400, 'invalid_request');
         update.max_active_appointments = body.maxActiveAppointments;
     }
-    const flags = { notifyConfirmation: 'notify_confirmation', notifySmsReminder: 'notify_sms_reminder', notifyCancellation: 'notify_cancellation', notifyTouchUp: 'notify_touch_up' } as const;
+    const flags = { notifyConfirmation: 'notify_confirmation', notifySmsReminder: 'notify_sms_reminder', notifyCancellation: 'notify_cancellation' } as const;
     for (const [key, column] of Object.entries(flags)) {
         const value = body[key as keyof typeof flags];
         if (typeof value === 'boolean') update[column] = value;

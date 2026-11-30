@@ -8,7 +8,7 @@ Maison de coiffure fictive / réelle à Paris 3ᵉ (14 rue de Saintonge). Site v
 - **GSAP** (+ ScrollTrigger, ScrollSmoother, SplitText) pour les animations — uniquement côté client, dans `onMounted`, nettoyées avec `gsap.context()` / `ctx.revert()` au démontage.
 - **@nuxt/fonts** : Cormorant Garamond (display) et Jost (texte).
 - **Supabase** (Postgres + Auth, région UE) à partir du lot 4 — pas avant.
-- **Brevo** pour les e-mails et SMS transactionnels (lot 6).
+- **Brevo** (plan gratuit) pour les e-mails transactionnels (lot 6) ; SMS simulés (journalisés, jamais envoyés). Gabarits MJML dans `emails/`, voir `docs/emails.md`.
 - Déploiement : Vercel, branché sur GitHub (préversion à chaque branche, production sur `main`).
 - CSS : CSS natif + variables de `assets/css/tokens.css`. Pas de Tailwind, pas de bibliothèque UI.
 

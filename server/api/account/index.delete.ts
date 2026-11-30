@@ -11,8 +11,11 @@ export default defineEventHandler(async (event) => {
         .update({ status: 'cancelled', cancelled_at: now })
         .eq('customer_id', customer.id)
         .in('status', ['pending', 'confirmed'])
-        .gt('starts_at', now);
+        .gt('starts_at', now)
+        .select('id');
     if (cancel.error) throw dbError(cancel.error.message);
+    // Messages préparés avant l'anonymisation de la fiche
+    for (const { id } of cancel.data as { id: string }[]) await notifyAppointment(event, id, 'cancellation');
 
     const anonymize = await db.from('customers').update({
         user_id: null,

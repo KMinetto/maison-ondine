@@ -53,9 +53,18 @@
             </div>
         </div>
 
+        <div class="rec-recent">
+            <span class="rec-label">{{ texts.messages }}</span>
+            <p v-if="!client.messages.length" class="rec-empty">{{ texts.noMessage }}</p>
+            <div v-for="item in client.messages" :key="item.id" class="rec-visit">
+                <span class="rec-muted">{{ dateShort(toIsoDay(new Date(item.sentAt))) }}</span>
+                <span>{{ texts.channels[item.channel] }} · {{ texts.kinds[item.kind] }}</span>
+                <span :class="item.status === 'failed' ? 'rec-failed' : 'rec-muted'">{{ texts.messageStatus[item.status] }}</span>
+            </div>
+        </div>
+
         <div class="rec-actions">
             <BaseButton size="sm" @click="emit('book', client)">{{ texts.book }}</BaseButton>
-            <BaseButton variant="outline" size="sm" disabled :title="texts.messageSoon">{{ texts.message }}</BaseButton>
         </div>
     </div>
 </template>
@@ -295,6 +304,10 @@ async function save() {
     padding: 10px 0;
     border-top: var(--line);
     font-size: var(--fs-body-s);
+}
+
+.rec-failed {
+    color: var(--color-danger);
 }
 
 .rec-muted,

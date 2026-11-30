@@ -1,0 +1,30 @@
+<mjml lang="fr">
+  <mj-head>
+    <mj-include path="./partials/head.mjml" />
+  </mj-head>
+  <mj-body width="592px" background-color="#F4EDE3">
+    <mj-section padding="32px 0 0"><mj-column><mj-spacer height="0px" /></mj-column></mj-section>
+    <mj-wrapper padding="0" border="1px solid #E2D9CC" border-radius="4px" background-color="#FBF7F1">
+      <mj-include path="./partials/header.mjml" />
+      <mj-section css-class="content" padding="40px 40px 34px">
+        <mj-column>
+          <mj-text font-size="11px" line-height="1.4" letter-spacing=".24em" text-transform="uppercase" color="#1D5B63" padding="0 0 20px">%%overline%%</mj-text>
+          <mj-text css-class="title" mj-class="display" font-size="40px" line-height="1.02" letter-spacing="-.015em" padding="0 0 20px">%%title%%</mj-text>
+          <mj-table padding="0 0 20px" cellpadding="0" cellspacing="0" width="100%" border="none">
+            <tr><td style="padding:22px 24px;border:1px solid #1D5B63;border-radius:4px;background:#EAF1F0;text-align:center">
+              <div style="font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#241F1B">%%serviceName%%</div>
+              <div style="font-family:Jost,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#4A4238;margin-top:6px">%%when%%</div>
+            </td></tr>
+          </mj-table>
+          <mj-text color="#4A4238" padding="0 0 20px">%%intro%%</mj-text>
+          <mj-text css-class="link" font-size="13px" letter-spacing=".06em" padding="0 0 20px">
+            <a href="%%manageUrl%%" style="color:#1D5B63">Déplacer</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="%%manageUrl%%" style="color:#6B6054">Annuler</a>
+          </mj-text>
+          <mj-text font-size="12px" line-height="1.6" color="#6B6054">%%note%%</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-include path="./partials/footer.mjml" />
+    </mj-wrapper>
+    <mj-section padding="32px 0 0"><mj-column><mj-spacer height="0px" /></mj-column></mj-section>
+  </mj-body>
+</mjml>
