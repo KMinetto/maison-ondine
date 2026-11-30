@@ -56,7 +56,7 @@ Dans le tableau de bord Supabase, **Authentication** :
    - *Site URL* : l'adresse de production (ex. `https://maison-ondine.vercel.app`).
    - *Redirect URLs* : ajouter `http://localhost:3000/**` et l'adresse des préversions Vercel (ex. `https://maison-ondine-*.vercel.app/**`).
 2. **Providers → Email** : laisser *Confirm email* activé ; longueur minimale du mot de passe : 12.
-3. **Emails → Templates** : traduire les gabarits (confirmation, lien magique, réinitialisation, changement d'adresse) en français. L'envoi intégré de Supabase est limité à quelques e-mails par heure ; Brevo prendra le relais au lot 6.
+3. **Emails** : gabarits et envoi par Brevo, voir [`emails.md`](emails.md) (lot 6).
 
 Les liens reçus reviennent sur `/connexion/retour` (connexion, confirmation) ou `/mot-de-passe?etape=nouveau` (réinitialisation).
 
