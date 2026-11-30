@@ -1,5 +1,5 @@
 /*
- * « Rester connecté·e » décoché : à la première page d'une nouvelle session du navigateur,
+ * « Rester connecté » décoché : à la première page d'une nouvelle session du navigateur,
  * la session Supabase est fermée.
  */
 import { sessionKeys } from '~/composables/useAuth';

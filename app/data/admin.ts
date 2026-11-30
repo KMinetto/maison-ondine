@@ -37,7 +37,7 @@ export const statusLabels = {
     confirmed: { label: 'Confirmé', tone: 'ondine' },
     completed: { label: 'Terminé', tone: 'neutre' },
     cancelled: { label: 'Annulé', tone: 'prune' },
-    no_show: { label: 'Absent·e', tone: 'prune' },
+    no_show: { label: 'Absent', tone: 'prune' },
 } as const;
 
 export const planningTexts = {
@@ -95,13 +95,13 @@ export const appointmentPanelTexts = {
     internalPlaceholder: "Visible de l'équipe uniquement",
     noteSaved: 'Note enregistrée.',
     move: 'Déplacer',
-    noShow: 'Marquer absent·e',
+    noShow: 'Marquer absent',
     cancel: 'Annuler',
     complete: 'Marquer terminé',
     restore: 'Rétablir',
     customer: 'Voir la fiche client →',
     cancelConfirm: (name: string) => `Annuler le rendez-vous de ${name} ? Le créneau sera libéré.`,
-    noShowConfirm: (name: string) => `Marquer ${name} absent·e à ce rendez-vous ?`,
+    noShowConfirm: (name: string) => `Marquer ${name} absent à ce rendez-vous ?`,
 };
 
 export const appointmentFormTexts = {
@@ -147,8 +147,8 @@ export const clientTexts = {
     empty: 'Aucun client ne correspond.',
     hint: 'Sélectionnez un client pour afficher sa fiche.',
     tags: {
-        regular: { label: 'Régulier·e', tone: 'ondine' },
-        new: { label: 'Nouveau·elle', tone: 'prune' },
+        regular: { label: 'Régulier', tone: 'ondine' },
+        new: { label: 'Nouveau', tone: 'prune' },
         lapsed: { label: 'À relancer', tone: 'ocre' },
         gift: { label: 'Carte cadeau', tone: 'neutre' },
     },
@@ -156,7 +156,7 @@ export const clientTexts = {
 
 export const clientRecordTexts = {
     overline: 'Fiche client',
-    since: (month: string) => `Client·e depuis ${month}`,
+    since: (month: string) => `Client depuis ${month}`,
     visits: 'rendez-vous',
     spent: 'cumulés',
     gift: 'carte cadeau',
