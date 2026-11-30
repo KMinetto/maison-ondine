@@ -18,8 +18,6 @@
 
 <script setup lang="ts">
 import { ANY_STYLIST, bookingTexts } from '~/data/booking';
-import { bookableTeam } from '~/data/equipe';
-import { getPrestation } from '~/data/prestations';
 
 const props = defineProps<{
     /** Prestation choisie : seuls les coiffeurs habilités sont proposés */
@@ -27,11 +25,12 @@ const props = defineProps<{
 }>();
 
 const model = defineModel<string>({ required: true });
+const { stylists, findPrestation } = useCatalog();
 
 const options = computed(() => {
-    const allowed = props.prestationId ? getPrestation(props.prestationId).stylists : bookableTeam.map((member) => member.id);
+    const allowed = findPrestation(props.prestationId)?.stylists ?? stylists.value.map((member) => member.id);
     return [
-        ...bookableTeam.filter((member) => allowed.includes(member.id)).map((member) => ({ id: member.id, name: member.name, image: member.image })),
+        ...stylists.value.filter((member) => allowed.includes(member.id)).map((member) => ({ id: member.id, name: member.name, image: member.image })),
         { id: ANY_STYLIST, name: bookingTexts.step1.anyStylist, image: undefined },
     ];
 });

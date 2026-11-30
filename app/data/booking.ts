@@ -1,47 +1,14 @@
 /*
- * Règles de réservation (maquette Admin-reglages) et horaires de l'équipe (Admin-equipe).
- * Au lot 4, ces valeurs viendront de la table « réglages » et des horaires des membres.
+ * Textes du tunnel de réservation. Les règles (battement, délais, horizon) et les horaires
+ * de l'équipe sont dans la base depuis le lot 4 (tables settings et staff_schedules).
  */
 
+export { ANY_STYLIST } from '#shared/types/booking';
+
 export const bookingRules = {
-    /** Délai conservé entre deux clients */
-    bufferMinutes: 30,
-    /** Délai minimum avant un rendez-vous */
-    minNoticeMinutes: 120,
-    /** Réservation ouverte jusqu'à… */
-    horizonWeeks: 8,
-    /** Pas de la grille de créneaux (15 ou 30 min dans les réglages) */
-    slotStepMinutes: 30,
-    /** Annulation et déplacement gratuits jusqu'à… */
-    freeCancellationHours: 24,
-    /** Heure de début la plus tardive */
-    lastStart: '18:15',
-    /** Séparation matin / après-midi dans l'affichage */
+    /** Séparation matin / après-midi dans l'affichage des créneaux */
     afternoonFrom: '13:00',
 };
-
-export interface WorkSchedule {
-    /** Jours travaillés : 0 = dimanche … 6 = samedi */
-    days: number[]
-    start: string
-    end: string
-    breakStart: string
-    breakEnd: string
-}
-
-const TUESDAY_TO_SATURDAY = [2, 3, 4, 5, 6];
-
-export const schedules: Record<string, WorkSchedule> = {
-    lea: { days: TUESDAY_TO_SATURDAY, start: '09:00', end: '19:00', breakStart: '13:00', breakEnd: '14:00' },
-    nour: { days: TUESDAY_TO_SATURDAY, start: '10:00', end: '18:00', breakStart: '13:00', breakEnd: '14:00' },
-    basile: { days: TUESDAY_TO_SATURDAY, start: '12:00', end: '19:00', breakStart: '15:00', breakEnd: '15:30' },
-    ines: { days: [3, 4, 5, 6], start: '09:00', end: '17:00', breakStart: '13:00', breakEnd: '14:00' },
-};
-
-/** Jours d'ouverture du salon */
-export const openingDays = TUESDAY_TO_SATURDAY;
-
-export const ANY_STYLIST = 'any';
 
 export const bookingTexts = {
     steps: ['Prestation', 'Créneau', 'Confirmation'],
@@ -73,6 +40,7 @@ export const bookingTexts = {
         termsShort: "J'accepte les conditions d'annulation : gratuite jusqu'à 24 h avant.",
         termsError: "Merci d'accepter les conditions d'annulation.",
         sms: 'Recevoir un rappel par SMS la veille.',
+        limit: 'Vous avez déjà plusieurs rendez-vous à venir. Pour en prendre un nouveau, appelez-nous au',
     },
     next: 'Continuer',
     nextFromStep1Mobile: 'Choisir un créneau',
