@@ -52,8 +52,6 @@
 
 <script setup lang="ts">
 import { confirmationTexts } from '~/data/booking';
-import { getMember } from '~/data/equipe';
-import { getPrestation } from '~/data/prestations';
 import { accountLink, site } from '~/data/site';
 import type { Booking } from '~/composables/useBooking';
 
@@ -66,6 +64,7 @@ useSeoMeta({
 
 const route = useRoute();
 const { getRendezVous } = useBooking();
+const { loadCatalog, getPrestation, getStylist } = useCatalog();
 
 const booking = ref<Booking | null>(null);
 const loading = ref(true);
@@ -74,8 +73,9 @@ const heading = ref<HTMLElement | null>(null);
 onMounted(async () => {
     const token = String(route.query.rdv ?? '');
     try {
-        booking.value = token ? await getRendezVous(token) : null;
-        if (booking.value?.status === 'annulee') return navigateTo(`/reservation/${token}`, { replace: true });
+        const [found] = await Promise.all([token ? getRendezVous(token) : null, loadCatalog()]);
+        booking.value = found;
+        if (booking.value?.status === 'cancelled') return navigateTo(`/reservation/${token}`, { replace: true });
     } catch {
         booking.value = null;
     } finally {
@@ -93,7 +93,7 @@ function addToCalendar() {
     if (!booking.value) return;
     const prestation = getPrestation(booking.value.prestationId);
     const start = atTime(booking.value.day, booking.value.time);
-    const stylist = getMember(booking.value.stylistId)?.name ?? '';
+    const stylist = getStylist(booking.value.stylistId)?.name ?? '';
     downloadIcs({
         uid: booking.value.token,
         title: `${prestation.name} — ${site.name}`,

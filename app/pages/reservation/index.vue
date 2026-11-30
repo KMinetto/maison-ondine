@@ -54,6 +54,7 @@
                             ref="form"
                             v-model:customer="draft.customer"
                             v-model:accept-terms="draft.acceptTerms"
+                            v-model:website="website"
                         />
 
                         <p v-if="stepError" class="tunnel-error" role="alert">{{ stepError }}</p>
@@ -91,10 +92,8 @@
 
 <script setup lang="ts">
 import { ANY_STYLIST, bookingTexts } from '~/data/booking';
-import { bookableTeam, getMember } from '~/data/equipe';
-import { allPrestations, getPrestation } from '~/data/prestations';
 import { site } from '~/data/site';
-import { BookingConflictError, type DayAvailability, type Slot, type SlotSuggestion } from '~/composables/useBooking';
+import { BookingConflictError, BookingLimitError, type DayAvailability, type Slot, type SlotSuggestion } from '~/composables/useBooking';
 
 definePageMeta({ layout: 'booking' });
 
@@ -107,6 +106,7 @@ const route = useRoute();
 const router = useRouter();
 const { draft, clearSlot, reset } = useBookingDraft();
 const booking = useBooking();
+const { loadCatalog, services, stylists, findPrestation, getStylist } = useCatalog();
 
 const heading = ref<HTMLElement | null>(null);
 const form = ref<{ validate: () => boolean } | null>(null);
@@ -114,21 +114,43 @@ const headingId = useId();
 
 const stepError = ref('');
 const submitting = ref(false);
+/* Champ piège invisible (anti-robots) */
+const website = ref('');
 
 /* Créneau pris entre-temps (maquette 24b) */
 const conflict = ref<{ day: string, time: string, suggestions: SlotSuggestion[] } | null>(null);
 
+/* Catalogue lu dans la base avant tout le reste : la présélection et la garde d'étape en dépendent */
+await loadCatalog();
+
+/* Choix conservés d'une visite précédente mais plus proposés (prestation retirée, coiffeur absent du catalogue) */
+if (draft.value.prestationId && !findPrestation(draft.value.prestationId)) {
+    draft.value.prestationId = null;
+    clearSlot();
+}
+if (draft.value.stylistId !== ANY_STYLIST && !getStylist(draft.value.stylistId)) {
+    draft.value.stylistId = ANY_STYLIST;
+    clearSlot();
+}
+
 /* Présélection depuis le site : ?prestation=…&coiffeur=… (page rendue côté navigateur) */
 {
     const { prestation: wanted, coiffeur } = route.query;
-    if (typeof wanted === 'string' && wanted !== draft.value.prestationId && allPrestations.some((item) => item.id === wanted)) {
+    if (typeof wanted === 'string' && wanted !== draft.value.prestationId && services.value.some((item) => item.id === wanted)) {
         draft.value.prestationId = wanted;
         clearSlot();
     }
-    if (typeof coiffeur === 'string' && coiffeur !== draft.value.stylistId && bookableTeam.some((member) => member.id === coiffeur)) {
+    if (typeof coiffeur === 'string' && coiffeur !== draft.value.stylistId && stylists.value.some((member) => member.id === coiffeur)) {
         draft.value.stylistId = coiffeur;
         clearSlot();
     }
+}
+
+/* Coiffeur conservé mais non habilité pour la prestation présélectionnée : retour à « Peu importe » */
+if (draft.value.stylistId !== ANY_STYLIST && draft.value.prestationId
+    && !findPrestation(draft.value.prestationId)?.stylists.includes(draft.value.stylistId)) {
+    draft.value.stylistId = ANY_STYLIST;
+    clearSlot();
 }
 
 /* ── Étape courante (dans l'URL, pour le bouton retour du navigateur) ── */
@@ -154,17 +176,17 @@ watch([step, reachable], ([current, max]) => {
 
 /* ── Choix ── */
 
-const prestation = computed(() => (draft.value.prestationId ? getPrestation(draft.value.prestationId) : null));
+const prestation = computed(() => findPrestation(draft.value.prestationId) ?? null);
 
 const stylistLabel = computed(() => {
     const id = draft.value.assignedStylistId ?? draft.value.stylistId;
-    return id === ANY_STYLIST ? bookingTexts.step1.anyStylist : getMember(id)?.name ?? '—';
+    return id === ANY_STYLIST ? bookingTexts.step1.anyStylist : getStylist(id)?.name ?? '—';
 });
 
 
 let keepSlot = false;
 watch(() => draft.value.prestationId, (id) => {
-    if (id && draft.value.stylistId !== ANY_STYLIST && !getPrestation(id).stylists.includes(draft.value.stylistId)) {
+    if (id && draft.value.stylistId !== ANY_STYLIST && !findPrestation(id)?.stylists.includes(draft.value.stylistId)) {
         draft.value.stylistId = ANY_STYLIST;
     }
 });
@@ -222,7 +244,7 @@ const availabilityLabel = computed(() => {
     const first = days.value[0]?.day ?? draft.value.day;
     const who = draft.value.stylistId === ANY_STYLIST
         ? bookingTexts.step2.availabilityAll
-        : bookingTexts.step2.availabilityOf(getMember(draft.value.stylistId)?.name ?? '');
+        : bookingTexts.step2.availabilityOf(getStylist(draft.value.stylistId)?.name ?? '');
     return first ? `${monthLabel(first)} · ${who}` : who;
 });
 
@@ -317,6 +339,7 @@ async function submit() {
             day,
             time,
             customer: { ...customer },
+            website: website.value,
             simulateConflict: route.query.simuler === 'conflit',
         });
         await navigateTo({ path: '/reservation/confirmation', query: { rdv: result.token } });
@@ -327,6 +350,8 @@ async function submit() {
             /* Naviguer d'abord : sinon la garde d'étape réécrirait l'URL avec l'ancienne requête */
             await goTo(2, { simuler: undefined });
             draft.value.time = null;
+        } else if (error instanceof BookingLimitError) {
+            stepError.value = `${bookingTexts.step3.limit} ${site.phone.label}.`;
         } else {
             stepError.value = `Une erreur est survenue. Réessayez, ou appelez-nous au ${site.phone.label}.`;
         }

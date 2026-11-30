@@ -39,8 +39,6 @@
 
 <script setup lang="ts">
 import { bookingTexts } from '~/data/booking';
-import { getMember } from '~/data/equipe';
-import { getCategoryOf, getPrestation } from '~/data/prestations';
 import { site } from '~/data/site';
 import type { Booking } from '~/composables/useBooking';
 
@@ -53,9 +51,10 @@ const props = withDefaults(
 );
 
 const texts = bookingTexts.summary;
+const { getPrestation, getCategoryOf, getStylist } = useCatalog();
 const prestation = computed(() => getPrestation(props.booking.prestationId));
 const category = computed(() => getCategoryOf(props.booking.prestationId));
-const stylist = computed(() => getMember(props.booking.stylistId));
+const stylist = computed(() => getStylist(props.booking.stylistId));
 const endTime = computed(() => fromMinutes(toMinutes(props.booking.time) + prestation.value.duration));
 </script>
 

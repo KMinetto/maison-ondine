@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { categories } from '~/data/prestations';
+const { categories } = useCatalog();
 
 const model = defineModel<string | null>({ default: null });
 </script>

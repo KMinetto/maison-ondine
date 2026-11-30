@@ -46,6 +46,10 @@
             </CheckField>
             <CheckField v-model="customer.smsReminder" :label="bookingTexts.step3.sms" />
         </div>
+        <!-- Champ piège : invisible et hors du parcours clavier, seuls les robots le remplissent -->
+        <div class="customer-trap" aria-hidden="true">
+            <label>Site web <input v-model="website" type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
     </div>
 </template>
 
@@ -56,6 +60,7 @@ import type { Customer } from '~/composables/useBooking';
 
 const customer = defineModel<Customer>('customer', { required: true });
 const acceptTerms = defineModel<boolean>('acceptTerms', { required: true });
+const website = defineModel<string>('website', { default: '' });
 
 const errors = reactive<Partial<Record<'name' | 'phone' | 'email' | 'terms', string>>>({});
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
@@ -98,6 +103,14 @@ defineExpose({ validate });
     gap: 12px;
     padding-top: 24px;
     border-top: var(--line-soft);
+}
+
+.customer-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 @media (min-width: 640px) {

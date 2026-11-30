@@ -13,12 +13,12 @@
                 <li v-for="item in suggestions" :key="`${item.day}-${item.time}-${item.stylistId}`" class="conflict-item">
                     <span class="conflict-when">
                         <span class="conflict-day">{{ dayLabel(item.day) }}</span>
-                        <span class="conflict-who">avec {{ getMember(item.stylistId)?.name }}</span>
+                        <span class="conflict-who">avec {{ getStylist(item.stylistId)?.name }}</span>
                     </span>
                     <BaseButton
                         variant="outline"
                         size="sm"
-                        :aria-label="`Choisir ${dayLabel(item.day)} à ${item.time} avec ${getMember(item.stylistId)?.name}`"
+                        :aria-label="`Choisir ${dayLabel(item.day)} à ${item.time} avec ${getStylist(item.stylistId)?.name}`"
                         @click="emit('choose', item)"
                     >
                         {{ texts.choose(item.time) }}
@@ -36,13 +36,12 @@
 
 <script setup lang="ts">
 import { bookingTexts } from '~/data/booking';
-import { getMember } from '~/data/equipe';
-import type { Prestation } from '~/data/prestations';
+import type { CatalogService } from '#shared/types/booking';
 import { site } from '~/data/site';
 import type { SlotSuggestion } from '~/composables/useBooking';
 
 defineProps<{
-    prestation: Prestation
+    prestation: CatalogService
     day: string
     time: string
     suggestions: SlotSuggestion[]
@@ -54,6 +53,7 @@ const emit = defineEmits<{
 }>();
 
 const texts = bookingTexts.conflict;
+const { getStylist } = useCatalog();
 </script>
 
 <style scoped>

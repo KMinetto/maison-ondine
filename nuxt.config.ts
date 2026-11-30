@@ -13,11 +13,17 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css', '~/assets/css/utilities.css'],
-  modules: ['@nuxt/fonts', '@nuxt/image', '@nuxtjs/sitemap'],
+  modules: ['@nuxt/fonts', '@nuxt/image', '@nuxtjs/sitemap', '@nuxtjs/supabase'],
   components: [{ path: '~/components', pathPrefix: false }],
   site: {
     url: 'https://maison-ondine.fr',
     name: 'Maison Ondine'
+  },
+  supabase: {
+    // Pas de redirection vers une page de connexion tant que l'espace client n'existe pas (lot 5)
+    redirect: false,
+    // Types générés plus tard avec `npx supabase gen types` ; en attendant, lignes typées dans server/utils
+    types: false,
   },
   sitemap: {
     exclude: ['/styleguide', '/reservation', '/reservation/**']
@@ -56,7 +62,7 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/cartes-cadeaux': { prerender: true },
     '/mentions-legales': { prerender: true },
-    // Tunnel : rendu dans le navigateur (données simulées en localStorage au lot 3)
+    // Tunnel : rendu dans le navigateur, données via server/api
     '/reservation': { ssr: false },
     '/reservation/**': { ssr: false },
   },
