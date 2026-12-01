@@ -17,6 +17,7 @@
 <script setup lang="ts">
 import { bookingBand, featuredServices, features, house } from '~/data/home';
 import { site as contact } from '~/data/site';
+import { contactPage } from '~/data/contact';
 
 const site = useSiteConfig();
 
@@ -43,7 +44,10 @@ useHead({
                 description,
                 url: site.url,
                 image: `${site.url}/images/og/ondine.jpg`,
-                telephone: '+33184220917',
+                telephone: contact.phone.href.replace('tel:', ''),
+                priceRange: '€€',
+                currenciesAccepted: 'EUR',
+                paymentAccepted: 'Carte bancaire, espèces, carte cadeau',
                 email: contact.email,
                 address: {
                     '@type': 'PostalAddress',
@@ -52,6 +56,12 @@ useHead({
                     addressLocality: contact.address.city,
                     addressCountry: 'FR',
                 },
+                geo: {
+                    '@type': 'GeoCoordinates',
+                    longitude: contactPage.map.center[0],
+                    latitude: contactPage.map.center[1],
+                },
+                hasMap: `${site.url}/contact`,
                 openingHoursSpecification: [
                     {
                         '@type': 'OpeningHoursSpecification',
@@ -60,7 +70,10 @@ useHead({
                         closes: '19:00',
                     },
                 ],
-                sameAs: [contact.instagram.url],
+                potentialAction: {
+                    '@type': 'ReserveAction',
+                    target: `${site.url}/reservation`,
+                },
             }),
         },
     ],

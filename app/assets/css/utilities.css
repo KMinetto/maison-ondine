@@ -22,6 +22,17 @@
     will-change: transform;
 }
 
+/*
+ * Photo d'en-tête avec parallaxe (useSectionAnimation › parallax) : agrandie dès le premier
+ * affichage, comme au départ de l'animation. Sans cela, l'agrandissement appliqué au chargement
+ * du JavaScript retarde la mesure du plus grand élément affiché (LCP).
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .parallax-media img {
+        transform: translateY(-5%) scale(1.12);
+    }
+}
+
 /* Éléments animés par GSAP : masqués tant que l'animation n'est pas prête */
 .js [data-animate] {
     visibility: hidden;

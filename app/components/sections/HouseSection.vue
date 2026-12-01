@@ -1,6 +1,6 @@
 <template>
     <section ref="root" class="house" aria-labelledby="house-title">
-        <ImagePlaceholder class="house-media" :src="content.image" :alt="content.alt" sizes="100vw lg:45vw" />
+        <ImagePlaceholder class="house-media" :src="content.image" :alt="content.alt" sizes="xs:100vw md:100vw lg:45vw" />
         <div class="house-content">
             <p class="overline" data-animate>{{ content.overline }}</p>
             <h2 id="house-title" class="house-title" data-animate>{{ content.title }}</h2>

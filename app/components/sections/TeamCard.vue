@@ -5,15 +5,16 @@
             :src="member.image"
             :alt="`Portrait de ${member.fullName ?? member.name}`"
             :label="`portrait ${member.name} — 4:5`"
-            sizes="100vw md:50vw lg:33vw"
+            sizes="xs:100vw sm:100vw md:50vw lg:33vw"
             focus="center 15%"
+            :loading="eager ? 'eager' : 'lazy'"
         />
         <div class="team-content">
             <p class="team-role">
                 <span class="team-dot" :style="{ backgroundColor: member.color }" aria-hidden="true" />
                 {{ member.role }}
             </p>
-            <h3 class="team-name">{{ member.fullName ?? member.name }}</h3>
+            <h2 class="team-name">{{ member.fullName ?? member.name }}</h2>
             <p class="team-text">{{ member.specialties }}</p>
             <div class="team-footer">
                 <TextLink :to="{ path: '/reservation', query: { coiffeur: member.id } }" class="team-link">
@@ -29,6 +30,8 @@ import type { TeamMember } from '~/data/equipe';
 
 defineProps<{
     member: TeamMember
+    /** Premier portrait de la page : chargé tout de suite (plus grand élément affiché sur mobile) */
+    eager?: boolean
 }>();
 </script>
 

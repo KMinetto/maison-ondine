@@ -2,7 +2,7 @@
     <div class="manage-page">
         <BookingHeader exit-to="/" :exit-label="booking?.status === 'cancelled' ? 'Retour au site' : 'Quitter'" />
 
-        <main class="manage">
+        <main id="contenu" tabindex="-1" class="manage">
             <p v-if="loading" class="manage-muted" role="status">Chargement…</p>
 
             <!-- Lien inconnu -->

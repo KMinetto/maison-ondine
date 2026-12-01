@@ -1,5 +1,6 @@
 <template>
     <div class="booking-layout">
+        <SkipLink />
         <slot />
         <ClientOnly>
             <CookieBanner />

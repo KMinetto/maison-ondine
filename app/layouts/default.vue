@@ -1,11 +1,12 @@
 <template>
     <div class="layout">
+        <SkipLink />
         <div class="layout-header">
             <AppHeader />
         </div>
         <div id="smooth-wrapper">
             <div id="smooth-content">
-                <main class="layout-main">
+                <main id="contenu" class="layout-main" tabindex="-1">
                     <slot />
                 </main>
                 <AppFooter />

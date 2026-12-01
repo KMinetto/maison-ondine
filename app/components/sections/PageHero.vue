@@ -11,12 +11,12 @@
             </div>
         </div>
         <ImagePlaceholder
-            class="page-hero-media"
+            class="page-hero-media parallax-media"
             :src="image"
             :alt="alt"
             :label="imageLabel"
-            sizes="100vw lg:50vw"
-            loading="eager"
+            sizes="xs:100vw md:100vw lg:50vw"
+            priority
         />
     </header>
 </template>

@@ -5,7 +5,9 @@
             :src="src"
             :alt="alt"
             :sizes="sizes"
-            :loading="loading"
+            :loading="priority ? 'eager' : loading"
+            :fetchpriority="priority ? 'high' : undefined"
+            :preload="priority ? { fetchPriority: 'high' } : undefined"
             class="media-img"
             :style="focus ? { objectPosition: focus } : undefined"
         />
@@ -30,6 +32,8 @@ withDefaults(
         loading?: 'lazy' | 'eager'
         /** Point de cadrage CSS (object-position), ex. « center 20% » pour un portrait */
         focus?: string
+        /** Photo principale en haut de page : préchargée en priorité (plus grand élément affiché) */
+        priority?: boolean
     }>(),
     { alt: '', sizes: '100vw', loading: 'lazy' },
 );

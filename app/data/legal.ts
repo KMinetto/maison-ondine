@@ -1,6 +1,7 @@
 /*
- * Pages légales (maquette 23). Les valeurs entre crochets sont à compléter :
- * elles s'affichent comme des étiquettes « à compléter ».
+ * Pages légales (maquette 23). Maison Ondine est un salon fictif (projet de portfolio) :
+ * société, SIRET et responsable sont fictifs. Une valeur entre crochets s'afficherait
+ * comme une étiquette « à compléter ».
  */
 export interface LegalRow {
     label: string
@@ -23,7 +24,7 @@ export interface LegalChapter {
 export const legalPage = {
     overline: 'Informations légales',
     title: 'Mentions légales',
-    notice: "Projet de démonstration : les champs entre crochets sont à compléter et l'ensemble des textes est à faire valider avant une mise en ligne réelle.",
+    notice: "Projet de démonstration : Maison Ondine est un salon fictif. La société, le SIRET et les personnes citées sont fictifs, et les rendez-vous pris sur ce site ne sont pas honorés.",
     manageCookies: 'Gérer mes cookies',
 };
 
@@ -35,11 +36,11 @@ export const legalChapters: LegalChapter[] = [
             {
                 title: 'Éditeur du site',
                 rows: [
-                    { label: 'Dénomination', value: '[raison sociale]' },
-                    { label: 'Forme & capital', value: '[SAS / SARL / EI — capital]' },
-                    { label: 'SIRET', value: '[14 chiffres]' },
+                    { label: 'Dénomination', value: 'Maison Ondine SAS (société fictive)' },
+                    { label: 'Forme & capital', value: 'SAS au capital de 10 000 €' },
+                    { label: 'SIRET', value: '000 000 000 00000 (fictif)' },
                     { label: 'Siège', value: '14 rue de Saintonge, 75003 Paris' },
-                    { label: 'Directeur de la publication', value: '[nom]' },
+                    { label: 'Directeur de la publication', value: 'Léa Vanneau, gérante (personnage fictif)' },
                     { label: 'Contact', value: 'bonjour@maison-ondine.fr · 01 84 22 09 17' },
                 ],
             },
@@ -47,7 +48,8 @@ export const legalChapters: LegalChapter[] = [
                 title: 'Hébergeur',
                 rows: [
                     { label: 'Dénomination', value: 'Vercel Inc.' },
-                    { label: 'Adresse', value: '[adresse de l\'hébergeur — à vérifier sur vercel.com/legal]' },
+                    { label: 'Adresse', value: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis' },
+                    { label: 'Site', value: 'vercel.com' },
                 ],
             },
         ],
@@ -62,13 +64,13 @@ export const legalChapters: LegalChapter[] = [
                     { label: 'Annulation', value: "Gratuite jusqu'à 24 h avant le rendez-vous, par lien e-mail, espace client ou téléphone." },
                     { label: 'Retard', value: 'Au-delà de quinze minutes, le geste peut être adapté ou reporté.' },
                     { label: 'Paiement', value: "En salon, à l'issue de la prestation." },
-                    { label: 'Absence', value: '[règle en cas d\'absence — à définir]' },
+                    { label: 'Absence', value: "Une absence sans prévenir est notée sur la fiche client. Merci d'annuler en ligne ou de nous appeler." },
                 ],
             },
             {
                 title: 'Médiation de la consommation',
                 rows: [
-                    { label: 'Médiateur', value: '[coordonnées du médiateur de la consommation]' },
+                    { label: 'Médiateur', value: 'Sans objet : salon fictif, aucune prestation vendue.' },
                 ],
             },
         ],
@@ -80,9 +82,10 @@ export const legalChapters: LegalChapter[] = [
             {
                 title: 'Données personnelles',
                 rows: [
-                    { label: 'Responsable', value: '[identité du responsable de traitement]' },
+                    { label: 'Responsable', value: 'Maison Ondine SAS (fictive), 14 rue de Saintonge, 75003 Paris' },
                     { label: 'Finalités', value: 'Gestion des rendez-vous, rappels, relation client, cartes cadeaux.' },
-                    { label: 'Durée', value: '[durée de conservation par finalité]' },
+                    { label: 'Durée', value: 'Fiche client et rendez-vous : 3 ans après le dernier rendez-vous. Messages envoyés et demandes de contact : 1 an.' },
+                    { label: 'Sous-traitants', value: 'Supabase (base de données, Union européenne), Vercel (hébergement), Brevo (envoi des e-mails, France).' },
                     { label: 'Vos droits', value: "Accès, rectification, effacement, portabilité, opposition — par e-mail ou depuis l'espace client." },
                     { label: 'Réclamation', value: 'CNIL — cnil.fr' },
                 ],
@@ -111,9 +114,9 @@ export const legalChapters: LegalChapter[] = [
                 title: 'Déclaration d\'accessibilité',
                 intro: 'Maison Ondine s\'engage à rendre son site accessible conformément au RGAA 4.1.',
                 rows: [
-                    { label: 'État de conformité', value: 'Partiellement conforme — [audit à réaliser]' },
-                    { label: 'Date de l\'audit', value: '[date]' },
-                    { label: 'Contenus non accessibles', value: '[liste issue de l\'audit]' },
+                    { label: 'État de conformité', value: 'Partiellement conforme (auto-évaluation, sans audit externe).' },
+                    { label: 'Date de l\'évaluation', value: 'Décembre 2026' },
+                    { label: 'Contenus non accessibles', value: "Carte interactive de la page Contact : l'adresse et l'accès y sont aussi donnés en texte." },
                     { label: 'Signaler un défaut', value: 'bonjour@maison-ondine.fr · 01 84 22 09 17' },
                     { label: 'Recours', value: 'Défenseur des droits — defenseurdesdroits.fr' },
                 ],

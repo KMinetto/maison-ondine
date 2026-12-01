@@ -55,10 +55,7 @@ import { site } from '~/data/site';
 const root = ref<HTMLElement | null>(null);
 useSectionAnimation(root);
 
-useSeoMeta({
-    title: 'Contact',
-    description: 'Contacter Maison Ondine, 14 rue de Saintonge (Paris 3e) : téléphone, e-mail, formulaire, plan d\'accès et questions fréquentes.',
-});
+usePageSeo('Contact', 'Contacter Maison Ondine, 14 rue de Saintonge (Paris 3e) : téléphone, e-mail, formulaire, plan d\'accès et questions fréquentes.');
 </script>
 
 <style scoped>

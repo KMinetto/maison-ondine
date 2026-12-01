@@ -63,10 +63,7 @@ useSectionAnimation(root, (el) => {
     return () => mm.revert();
 });
 
-useSeoMeta({
-    title: 'Cartes cadeaux',
-    description: 'Offrir une carte cadeau Maison Ondine : montant libre ou prestation, envoyée par e-mail, à imprimer ou à retirer au salon (Paris 3e).',
-});
+usePageSeo('Cartes cadeaux', 'Offrir une carte cadeau Maison Ondine : montant libre ou prestation, envoyée par e-mail, à imprimer ou à retirer au salon (Paris 3e).');
 </script>
 
 <style scoped>

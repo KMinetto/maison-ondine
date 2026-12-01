@@ -1,5 +1,6 @@
 <template>
     <div class="acc-layout">
+        <SkipLink />
         <header class="acc-header">
             <NuxtLink to="/" class="acc-brand" :aria-label="`${site.name} — accueil`">{{ site.brand }}</NuxtLink>
             <nav class="acc-nav hide-mobile" aria-label="Espace client">
@@ -12,7 +13,7 @@
                 <button type="button" class="acc-logout" @click="signOut">{{ accountTexts.logout }}</button>
             </div>
         </header>
-        <main class="acc-main">
+        <main id="contenu" class="acc-main" tabindex="-1">
             <slot />
         </main>
         <nav class="acc-tabs only-mobile" aria-label="Espace client">
