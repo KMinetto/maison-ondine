@@ -19,6 +19,11 @@ const revealFallback = `
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  experimental: {
+    // Pages liées préchargées au survol ou au toucher, et non dès qu'un lien est visible :
+    // moins de requêtes au chargement sur mobile
+    defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } },
+  },
   devtools: { enabled: true },
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css', '~/assets/css/utilities.css'],
   modules: ['@nuxt/fonts', '@nuxt/image', '@nuxtjs/sitemap', '@nuxtjs/supabase'],
@@ -89,6 +94,8 @@ export default defineNuxtConfig({
     '/reservation/**': { ssr: false },
   },
   nitro: {
+    // Fichiers statiques précompressés (gzip, brotli) : servis tels quels quand le navigateur les accepte
+    compressPublicAssets: true,
     prerender: {
       // Liens vers l'espace client (/connexion, lot 5) : pas d'exploration automatique
       crawlLinks: false,
