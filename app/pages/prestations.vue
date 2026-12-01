@@ -65,10 +65,7 @@ function refresh() {
     nextTick(() => $ScrollTrigger.refresh());
 }
 
-useSeoMeta({
-    title: 'Prestations et tarifs',
-    description: "Carte et tarifs de Maison Ondine (Paris 3e) : coupes, couleurs végétales, balayages, soins et chignons d'occasion. Diagnostic du cuir chevelu offert.",
-});
+usePageSeo('Prestations et tarifs', "Carte et tarifs de Maison Ondine (Paris 3e) : coupes, couleurs végétales, balayages, soins et chignons d'occasion. Diagnostic du cuir chevelu offert.");
 </script>
 
 <style scoped>

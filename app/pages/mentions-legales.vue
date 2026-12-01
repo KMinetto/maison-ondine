@@ -100,10 +100,7 @@ function goTo(id: string) {
     target?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
 }
 
-useSeoMeta({
-    title: 'Mentions légales',
-    description: 'Mentions légales, conditions de réservation, confidentialité, cookies et accessibilité de Maison Ondine.',
-});
+usePageSeo('Mentions légales', 'Mentions légales, conditions de réservation, confidentialité, cookies et accessibilité de Maison Ondine.');
 </script>
 
 <style scoped>

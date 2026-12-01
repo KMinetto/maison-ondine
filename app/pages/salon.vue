@@ -26,8 +26,5 @@ import { bookingBand } from '~/data/home';
 import { salonPage } from '~/data/salon';
 import { bookingLink } from '~/data/site';
 
-useSeoMeta({
-    title: 'Le salon',
-    description: "Maison Ondine, salon de coiffure installé dans un ancien atelier de passementerie rue de Saintonge (Paris 3e) : dix fauteuils, lumière du nord, couleurs végétales.",
-});
+usePageSeo('Le salon', "Maison Ondine, salon de coiffure installé dans un ancien atelier de passementerie rue de Saintonge (Paris 3e) : dix fauteuils, lumière du nord, couleurs végétales.");
 </script>

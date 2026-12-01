@@ -22,10 +22,7 @@ const team = computed(() => data.value ?? []);
 const root = ref<HTMLElement | null>(null);
 useSectionAnimation(root);
 
-useSeoMeta({
-    title: "L'équipe",
-    description: "Les six coiffeurs et coloristes de Maison Ondine (Paris 3e) : balayage main levée, couleurs végétales, coupes, chignons d'occasion et rituels de soin.",
-});
+usePageSeo("L'équipe", "Les six coiffeurs et coloristes de Maison Ondine (Paris 3e) : balayage main levée, couleurs végétales, coupes, chignons d'occasion et rituels de soin.");
 </script>
 
 <style scoped>
