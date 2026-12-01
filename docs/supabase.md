@@ -53,8 +53,8 @@ le relancer depuis le tableau de bord Supabase (*Restore project*).
 Dans le tableau de bord Supabase, **Authentication** :
 
 1. **URL Configuration**
-   - *Site URL* : l'adresse de production (ex. `https://maison-ondine.vercel.app`).
-   - *Redirect URLs* : ajouter `http://localhost:3000/**` et l'adresse des préversions Vercel (ex. `https://maison-ondine-*.vercel.app/**`).
+   - *Site URL* : l'adresse de production (ex. `https://maison-ondine-eta.vercel.app`).
+   - *Redirect URLs* : ajouter `http://localhost:3000/**` et l'adresse des préversions Vercel (ex. `https://maison-ondine-*-kilian-minettos-projects.vercel.app/**`).
 2. **Providers → Email** : laisser *Confirm email* activé ; longueur minimale du mot de passe : 12.
 3. **Emails** : gabarits et envoi par Brevo, voir [`emails.md`](emails.md) (lot 6).
 
