@@ -45,22 +45,27 @@ Le plan gratuit de Vercel lance chaque tâche une fois par jour, à l'heure prè
 - `/robots.txt` et `/sitemap.xml` pointent vers l'adresse de production.
 - Lighthouse (onglet navigation privée, mode mobile puis ordinateur) sur la préversion.
 
-## 5. Mesures Lighthouse (lot 6, build local)
+## 5. Mesures Lighthouse
 
-Ordinateur : 98 à 100 en performances ; 100 en accessibilité, bonnes pratiques et SEO sur toutes les pages publiques.
-Mobile (simulation 4G lente, serveur local HTTP/1.1) : 82 à 92 en performances ; 100 ailleurs.
+Production : `https://maison-ondine-eta.vercel.app` (le nom `maison-ondine.vercel.app` appartient à un autre site).
+Les préversions sont protégées par l'authentification Vercel : Lighthouse en ligne de commande ne peut les mesurer.
+
+Mesures du 1ᵉʳ décembre 2026 en production (Lighthouse 12, mobile = simulation 4G lente) :
 
 | Page | Mobile | Ordinateur |
 |---|---|---|
-| Accueil | 86 | 99 |
-| Le salon | 82 | 99 |
-| Prestations | 90 | 99 |
-| L'équipe | 85 | 99 |
-| Contact | 92 | 98 |
-| Cartes cadeaux | 89 | 100 |
-| Mentions légales | 92 | 100 |
+| Accueil | 94 | 100 |
+| Le salon | 91 | 100 |
+| Prestations | 95 | 100 |
+| L'équipe | 92 | 100 |
+| Contact | 97 | 99 |
+| Cartes cadeaux | 94 | 100 |
+| Mentions légales | 97 | 100 |
 
-Les pages `/reservation`, `/connexion` et `/mot-de-passe` ont un SEO à ~60 par choix (`noindex`).
+Accessibilité, bonnes pratiques et SEO : 100 partout. Les pages `/reservation`, `/connexion` et `/mot-de-passe`
+ont un SEO à ~60 par choix (`noindex`).
+
+Une première mesure juste après un déploiement peut être plus basse (cache Vercel encore vide) : relancer.
 
 Ce qui pèse encore sur mobile : le JavaScript commun (Nuxt, GSAP, client Supabase ≈ 175 Ko compressés) et
 les titres animés, masqués jusqu'au chargement du JavaScript (`[data-animate]`).
