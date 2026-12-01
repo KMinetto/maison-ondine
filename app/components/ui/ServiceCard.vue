@@ -5,7 +5,7 @@
             :src="image"
             :alt="alt"
             :label="imageLabel"
-            sizes="100vw md:33vw"
+            sizes="xs:100vw sm:100vw md:33vw"
             focus="center 25%"
         />
         <div class="card-content">

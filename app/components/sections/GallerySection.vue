@@ -14,7 +14,7 @@
                     :src="photo.image"
                     :alt="photo.alt"
                     :label="photo.label"
-                    sizes="100vw md:50vw lg:33vw"
+                    sizes="xs:100vw sm:100vw md:50vw lg:33vw"
                 />
             </li>
         </ul>

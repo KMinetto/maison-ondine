@@ -24,12 +24,11 @@
             </p>
         </div>
         <ImagePlaceholder
-            class="hero-media"
-            data-animate
+            class="hero-media parallax-media"
             :src="hero.image"
             :alt="hero.alt"
-            sizes="100vw lg:50vw"
-            loading="eager"
+            sizes="xs:100vw md:100vw lg:50vw"
+            priority
         />
     </section>
 </template>
@@ -41,15 +40,13 @@ import { bookingLink, site } from '~/data/site';
 const { $gsap } = useNuxtApp();
 const root = ref<HTMLElement | null>(null);
 
-useSectionAnimation(root, (el, { claim, parallax }) => {
+useSectionAnimation(root, (_el, { claim, parallax }) => {
     claim('[data-animate]');
-    const media = el.querySelector<HTMLElement>('.hero-media');
 
     $gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.hero-overline', { autoAlpha: 0, y: 16, duration: .8 })
         .from('.hero-line > *', { yPercent: 105, duration: 1, stagger: .1 }, '<.1')
-        .from('.hero-lead, .hero-actions > *, .hero-info', { autoAlpha: 0, y: 16, duration: .9, stagger: .1 }, '-=.6')
-        .from(media ?? [], { autoAlpha: 0, duration: 1.4, ease: 'power2.out' }, 0);
+        .from('.hero-lead, .hero-actions > *, .hero-info', { autoAlpha: 0, y: 16, duration: .9, stagger: .1 }, '-=.6');
 
     parallax('.hero-media', 'top top');
 });

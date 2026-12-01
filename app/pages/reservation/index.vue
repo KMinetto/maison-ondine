@@ -3,7 +3,7 @@
         <BookingHeader :step="step" :reachable="reachable" exit-to="/" @back="back" @go="goTo" />
 
         <div class="tunnel-body">
-            <main class="tunnel-main">
+            <main id="contenu" tabindex="-1" class="tunnel-main">
                 <Transition name="step" mode="out-in" @after-enter="focusHeading">
                     <section :key="conflict ? 'conflit' : step" class="tunnel-step" :aria-labelledby="headingId">
                         <div class="tunnel-head">

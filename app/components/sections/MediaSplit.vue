@@ -5,7 +5,7 @@
             :src="image"
             :alt="alt"
             :label="imageLabel"
-            sizes="100vw lg:45vw"
+            sizes="xs:100vw md:100vw lg:45vw"
         />
         <div class="split-content">
             <p class="overline" data-animate>{{ overline }}</p>

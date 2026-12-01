@@ -2,7 +2,7 @@
     <div class="confirm-page">
         <BookingHeader done exit-to="/" exit-label="Fermer" />
 
-        <main class="confirm">
+        <main id="contenu" tabindex="-1" class="confirm">
             <p v-if="loading" class="confirm-loading" role="status">Chargement…</p>
 
             <div v-else-if="!booking" class="confirm-missing">
