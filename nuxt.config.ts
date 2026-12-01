@@ -1,4 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+/*
+ * Adresse publique du site (liens canoniques, sitemap, Open Graph, liens des e-mails) :
+ * NUXT_PUBLIC_SITE_URL, sinon le domaine de production Vercel, sinon le serveur local.
+ */
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000'))
+  .replace(/\/$/, '');
 const revealFallback = `
 (function (root) {
   root.classList.add('js');
@@ -16,7 +24,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/fonts', '@nuxt/image', '@nuxtjs/sitemap', '@nuxtjs/supabase'],
   components: [{ path: '~/components', pathPrefix: false }],
   site: {
-    url: 'https://maison-ondine.fr',
+    url: siteUrl,
     name: 'Maison Ondine'
   },
   runtimeConfig: {
@@ -28,7 +36,7 @@ export default defineNuxtConfig({
     contactTo: '',
     public: {
       // Adresse publique du site, utilisée dans les liens des e-mails et SMS (NUXT_PUBLIC_SITE_URL)
-      siteUrl: '',
+      siteUrl,
     },
   },
   supabase: {
@@ -75,6 +83,7 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/cartes-cadeaux': { prerender: true },
     '/mentions-legales': { prerender: true },
+    '/robots.txt': { prerender: true },
     // Tunnel : rendu dans le navigateur, données via server/api
     '/reservation': { ssr: false },
     '/reservation/**': { ssr: false },
