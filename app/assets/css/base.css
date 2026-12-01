@@ -44,3 +44,8 @@ h1, h2, h3, h4, blockquote, .display {
     outline: var(--focus-ring);
     outline-offset: 3px;
 }
+
+/* Zone principale : reçoit le focus du lien d'évitement, sans contour */
+main[tabindex="-1"]:focus {
+    outline: none;
+}

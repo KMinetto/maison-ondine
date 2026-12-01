@@ -1,5 +1,6 @@
 <template>
     <div class="adm">
+        <SkipLink />
         <aside class="adm-side">
             <div class="adm-brand">
                 <NuxtLink to="/admin" class="adm-logo">{{ site.brand }}</NuxtLink>
@@ -26,7 +27,7 @@
                 <button type="button" class="adm-link" @click="signOut">{{ adminTexts.logout }}</button>
             </div>
         </aside>
-        <main class="adm-main">
+        <main id="contenu" class="adm-main" tabindex="-1">
             <slot />
         </main>
     </div>

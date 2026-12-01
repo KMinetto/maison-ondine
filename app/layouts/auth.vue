@@ -1,5 +1,6 @@
 <template>
     <div class="auth-layout">
+        <SkipLink />
         <header class="auth-header">
             <NuxtLink to="/" class="auth-brand" :aria-label="`${site.name} — accueil`">{{ site.brand }}</NuxtLink>
             <NuxtLink to="/" class="auth-back">{{ authTexts.backToSite }}</NuxtLink>
@@ -9,7 +10,7 @@
                 <ImagePlaceholder class="auth-photo-media" src="/images/connexion/salon-vertical.webp" :label="authPhotoLabel" sizes="50vw" loading="eager" />
                 <p class="auth-quote">{{ authQuote }}</p>
             </div>
-            <main class="auth-main">
+            <main id="contenu" class="auth-main" tabindex="-1">
                 <slot />
             </main>
         </div>

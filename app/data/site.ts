@@ -70,3 +70,6 @@ export const legalNav: NavLink[] = [
     { label: 'Cookies', to: '/mentions-legales#cookies' },
     { label: 'Accessibilité', to: '/mentions-legales#accessibilite' },
 ];
+
+/** Lien d'évitement en tête de chaque page */
+export const skipLinkLabel = 'Aller au contenu';
