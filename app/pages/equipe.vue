@@ -4,8 +4,8 @@
             {{ equipePage.intro }}
         </PageHeader>
         <ul ref="root" class="team-grid" aria-label="Les membres de l'équipe">
-            <li v-for="member in team" :key="member.id" data-animate>
-                <TeamCard :member="member" />
+            <li v-for="(member, index) in team" :key="member.id" data-animate>
+                <TeamCard :member="member" :eager="index === 0" />
             </li>
         </ul>
         <InfoBand v-bind="equipePage.noPreference" />
