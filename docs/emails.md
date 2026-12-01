@@ -45,7 +45,7 @@ les données de démonstration ne consomment pas le quota Brevo.
 5. Dans `.env` (local) puis dans Vercel (*Settings → Environment Variables*, Production et Preview) :
 
    ```
-   NUXT_PUBLIC_SITE_URL=https://maison-ondine.vercel.app
+   NUXT_PUBLIC_SITE_URL=https://maison-ondine.vercel.app   (facultatif, voir production.md)
    NUXT_BREVO_API_KEY=xkeysib-…
    NUXT_MAIL_FROM=l'adresse vérifiée à l'étape 2
    NUXT_CONTACT_TO=l'adresse qui reçoit les messages du formulaire
